@@ -1,0 +1,8 @@
+{
+  "label": "Quick Translate",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "Translate selected text from any app, reply in another language using live context, and configure Wayland and macOS permissions."
+  }
+}

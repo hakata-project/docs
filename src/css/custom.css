@@ -1,0 +1,101 @@
+:root {
+  /* Amber & Zinc light tokens */
+  --ifm-color-primary: #b88600;
+  --ifm-color-primary-dark: #a37600;
+  --ifm-color-primary-darker: #966d00;
+  --ifm-color-primary-darkest: #7a5800;
+  --ifm-color-primary-light: #ce9700;
+  --ifm-color-primary-lighter: #db9f00;
+  --ifm-color-primary-lightest: #f5c518;
+
+  --ifm-background-color: #fafafa;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-navbar-background-color: rgba(255, 255, 255, 0.9);
+  --ifm-footer-background-color: #141416;
+  --ifm-code-font-size: 92%;
+  --ifm-global-radius: 0.625rem;
+  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ifm-heading-font-weight: 700;
+
+  --hakata-amber: #f5c518;
+  --hakata-amber-bright: #ffd93b;
+  --hakata-amber-ink: #18181b;
+  --hakata-surface: #ffffff;
+  --hakata-surface-muted: #f4f4f5;
+  --hakata-border: #e4e4e7;
+  --hakata-text-muted: #52525b;
+  --hakata-ring: rgba(245, 197, 24, 0.35);
+
+  --docusaurus-highlighted-code-line-bg: rgba(245, 197, 24, 0.14);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #f5c518;
+  --ifm-color-primary-dark: #e6b50a;
+  --ifm-color-primary-darker: #d9aa09;
+  --ifm-color-primary-darkest: #b38c08;
+  --ifm-color-primary-light: #f7cd35;
+  --ifm-color-primary-lighter: #f8d247;
+  --ifm-color-primary-lightest: #fae07a;
+
+  --ifm-background-color: #141416;
+  --ifm-background-surface-color: #18181b;
+  --ifm-navbar-background-color: rgba(20, 20, 22, 0.88);
+  --ifm-footer-background-color: #0e0e10;
+  --ifm-toc-border-color: #27272a;
+  --ifm-hr-border-color: #27272a;
+
+  --hakata-amber: #f5c518;
+  --hakata-amber-bright: #ffd93b;
+  --hakata-amber-ink: #18181b;
+  --hakata-surface: #18181b;
+  --hakata-surface-muted: #202024;
+  --hakata-border: #27272a;
+  --hakata-text-muted: #a1a1aa;
+  --hakata-ring: rgba(245, 197, 24, 0.28);
+
+  --docusaurus-highlighted-code-line-bg: rgba(245, 197, 24, 0.12);
+}
+
+.navbar {
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hakata-border);
+  box-shadow: none;
+}
+
+.navbar__title {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.footer--dark {
+  border-top: 1px solid #27272a;
+}
+
+.menu__link {
+  border-radius: 0.45rem;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  background-color: rgba(245, 197, 24, 0.12);
+}
+
+[data-theme='light'] .menu__link--active:not(.menu__link--sublist) {
+  background-color: rgba(245, 197, 24, 0.2);
+  color: #7a5800;
+}
+
+.theme-doc-markdown table {
+  display: table;
+  width: 100%;
+}
+
+.theme-doc-markdown kbd {
+  background-color: var(--hakata-surface-muted);
+  border: 1px solid var(--hakata-border);
+  border-bottom-width: 2px;
+  border-radius: 0.35rem;
+  box-shadow: none;
+  font-size: 0.82em;
+  padding: 0.12rem 0.42rem;
+}

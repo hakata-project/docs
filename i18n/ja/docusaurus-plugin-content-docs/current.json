@@ -1,0 +1,42 @@
+{
+  "version.label": {
+    "message": "最新",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Getting Started": {
+    "message": "はじめに",
+    "description": "The label for category 'Getting Started' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Getting Started.link.generated-index.description": {
+    "message": "Windows、Linux、または macOS に Hakata をインストールし、初回セットアップウィザードを完了して OpenAI 互換プロバイダーを接続するか、ソースからビルドします。",
+    "description": "The generated-index page description for category 'Getting Started' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Translation Workspace": {
+    "message": "翻訳ワークスペース",
+    "description": "The label for category 'Translation Workspace' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Translation Workspace.link.generated-index.description": {
+    "message": "Hakata のメインワークスペース、言語選択、品質ティア、プリセット、用語集、別の翻訳案、語句のニュアンス、長文分割、音訳の使い方を説明します。",
+    "description": "The generated-index page description for category 'Translation Workspace' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Quick Translate": {
+    "message": "クイック翻訳",
+    "description": "The label for category 'Quick Translate' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Quick Translate.link.generated-index.description": {
+    "message": "あらゆるアプリから選択テキストを翻訳し、コンテキストを活用して他言語で返信し、Wayland および macOS の権限を設定します。",
+    "description": "The generated-index page description for category 'Quick Translate' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Speech, History & Profiles": {
+    "message": "音声、履歴、プロファイル",
+    "description": "The label for category 'Speech, History & Profiles' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Privacy, Security & Updates": {
+    "message": "プライバシー、セキュリティ、アップデート",
+    "description": "The label for category 'Privacy, Security & Updates' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Reference & Troubleshooting": {
+    "message": "リファレンスとトラブルシューティング",
+    "description": "The label for category 'Reference & Troubleshooting' in sidebar 'docsSidebar'"
+  }
+}

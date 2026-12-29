@@ -1,0 +1,30 @@
+{
+  "title": {
+    "message": "Hakata",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Логотип Hakata",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Docs": {
+    "message": "Документация",
+    "description": "Navbar item with label Docs"
+  },
+  "item.label.Shortcuts": {
+    "message": "Горячие клавиши",
+    "description": "Navbar item with label Shortcuts"
+  },
+  "item.label.Website": {
+    "message": "Сайт",
+    "description": "Navbar item with label Website"
+  },
+  "item.label.Releases": {
+    "message": "Релизы",
+    "description": "Navbar item with label Releases"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}

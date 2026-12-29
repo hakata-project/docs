@@ -1,0 +1,50 @@
+{
+  "link.title.Documentation": {
+    "message": "ドキュメント",
+    "description": "The title of the footer links column with title=Documentation in the footer"
+  },
+  "link.title.Downloads": {
+    "message": "ダウンロード",
+    "description": "The title of the footer links column with title=Downloads in the footer"
+  },
+  "link.title.Project": {
+    "message": "プロジェクト",
+    "description": "The title of the footer links column with title=Project in the footer"
+  },
+  "link.item.label.Welcome & Overview": {
+    "message": "はじめに・概要",
+    "description": "The label of footer link with label=Welcome & Overview linking to /docs/intro"
+  },
+  "link.item.label.Installation": {
+    "message": "インストール",
+    "description": "The label of footer link with label=Installation linking to /docs/getting-started/installation"
+  },
+  "link.item.label.Quick Translate": {
+    "message": "クイック翻訳",
+    "description": "The label of footer link with label=Quick Translate linking to /docs/quick-translate/overview-and-triggers"
+  },
+  "link.item.label.Troubleshooting": {
+    "message": "トラブルシューティング",
+    "description": "The label of footer link with label=Troubleshooting linking to /docs/reference/troubleshooting"
+  },
+  "link.item.label.Latest Releases": {
+    "message": "最新リリース",
+    "description": "The label of footer link with label=Latest Releases linking to https://github.com/hakata-project/hakata/releases"
+  },
+  "link.item.label.Website": {
+    "message": "公式サイト",
+    "description": "The label of footer link with label=Website linking to https://gethakata.com"
+  },
+  "link.item.label.GitHub Repository": {
+    "message": "GitHub リポジトリ",
+    "description": "The label of footer link with label=GitHub Repository linking to https://github.com/hakata-project/hakata"
+  },
+  "link.item.label.AGPL-3.0 License": {
+    "message": "AGPL-3.0 ライセンス",
+    "description": "The label of footer link with label=AGPL-3.0 License linking to https://github.com/hakata-project/hakata/blob/main/LICENSE"
+  },
+  "copyright": {
+    "message": "Hakata ユーザードキュメント · AGPL-3.0-or-later",
+    "description": "The footer copyright"
+  }
+}

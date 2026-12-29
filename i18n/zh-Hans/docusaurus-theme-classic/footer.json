@@ -1,0 +1,50 @@
+{
+  "link.title.Documentation": {
+    "message": "文档",
+    "description": "The title of the footer links column with title=Documentation in the footer"
+  },
+  "link.title.Downloads": {
+    "message": "下载",
+    "description": "The title of the footer links column with title=Downloads in the footer"
+  },
+  "link.title.Project": {
+    "message": "项目",
+    "description": "The title of the footer links column with title=Project in the footer"
+  },
+  "link.item.label.Welcome & Overview": {
+    "message": "欢迎与概览",
+    "description": "The label of footer link with label=Welcome & Overview linking to /docs/intro"
+  },
+  "link.item.label.Installation": {
+    "message": "安装",
+    "description": "The label of footer link with label=Installation linking to /docs/getting-started/installation"
+  },
+  "link.item.label.Quick Translate": {
+    "message": "快速翻译",
+    "description": "The label of footer link with label=Quick Translate linking to /docs/quick-translate/overview-and-triggers"
+  },
+  "link.item.label.Troubleshooting": {
+    "message": "故障排除",
+    "description": "The label of footer link with label=Troubleshooting linking to /docs/reference/troubleshooting"
+  },
+  "link.item.label.Latest Releases": {
+    "message": "最新发布",
+    "description": "The label of footer link with label=Latest Releases linking to https://github.com/hakata-project/hakata/releases"
+  },
+  "link.item.label.Website": {
+    "message": "官网",
+    "description": "The label of footer link with label=Website linking to https://gethakata.com"
+  },
+  "link.item.label.GitHub Repository": {
+    "message": "GitHub 仓库",
+    "description": "The label of footer link with label=GitHub Repository linking to https://github.com/hakata-project/hakata"
+  },
+  "link.item.label.AGPL-3.0 License": {
+    "message": "AGPL-3.0 许可证",
+    "description": "The label of footer link with label=AGPL-3.0 License linking to https://github.com/hakata-project/hakata/blob/main/LICENSE"
+  },
+  "copyright": {
+    "message": "Hakata 用户文档 · AGPL-3.0-or-later",
+    "description": "The footer copyright"
+  }
+}

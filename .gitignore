@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Production build & Docusaurus cache
+build/
+.docusaurus/
+
+# Environment & local overrides
+.env
+.env.local
+.env.*.local
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log

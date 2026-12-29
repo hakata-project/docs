@@ -1,0 +1,42 @@
+{
+  "version.label": {
+    "message": "当前版本",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Getting Started": {
+    "message": "快速开始",
+    "description": "The label for category 'Getting Started' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Getting Started.link.generated-index.description": {
+    "message": "在 Windows、Linux 或 macOS 上安装 Hakata，完成首次运行配置向导，连接 OpenAI 兼容提供商，或从源码构建。",
+    "description": "The generated-index page description for category 'Getting Started' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Translation Workspace": {
+    "message": "翻译工作区",
+    "description": "The label for category 'Translation Workspace' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Translation Workspace.link.generated-index.description": {
+    "message": "了解如何使用 Hakata 的主工作区、语言选择器、质量档位、预设、术语表、备选译文、词汇解析、长文本分段及音译功能。",
+    "description": "The generated-index page description for category 'Translation Workspace' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Quick Translate": {
+    "message": "快速翻译",
+    "description": "The label for category 'Quick Translate' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Quick Translate.link.generated-index.description": {
+    "message": "从任意应用翻译选中文本，结合实时上下文用其他语言回复，并配置 Wayland 与 macOS 权限。",
+    "description": "The generated-index page description for category 'Quick Translate' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Speech, History & Profiles": {
+    "message": "语音、历史记录与配置文件",
+    "description": "The label for category 'Speech, History & Profiles' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Privacy, Security & Updates": {
+    "message": "隐私、安全与更新",
+    "description": "The label for category 'Privacy, Security & Updates' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Reference & Troubleshooting": {
+    "message": "参考与故障排除",
+    "description": "The label for category 'Reference & Troubleshooting' in sidebar 'docsSidebar'"
+  }
+}

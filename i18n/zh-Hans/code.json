@@ -1,0 +1,613 @@
+{
+  "homepage.capabilities.providers.tag": {
+    "message": "提供商",
+    "description": "Tag for Providers capability card"
+  },
+  "homepage.capabilities.providers.title": {
+    "message": "使用您自己的 OpenAI 兼容 API",
+    "description": "Title for Providers capability card"
+  },
+  "homepage.capabilities.providers.description": {
+    "message": "连接 OpenAI、OpenRouter、Gemini、DeepSeek、本地 Ollama 或 LM Studio，或任意 /chat/completions 接口。为不同质量档位分别指定不同的提供商和模型。",
+    "description": "Description for Providers capability card"
+  },
+  "homepage.capabilities.providers.linkLabel": {
+    "message": "配置提供商",
+    "description": "Link label for Providers capability card"
+  },
+  "homepage.capabilities.workspace.tag": {
+    "message": "工作区",
+    "description": "Tag for Workspace capability card"
+  },
+  "homepage.capabilities.workspace.title": {
+    "message": "备选译文、词汇解析与差异对比",
+    "description": "Title for Workspace capability card"
+  },
+  "homepage.capabilities.workspace.description": {
+    "message": "对比多达五个备选表达方案，就地查看带下划线标注的词语细微差别，让模型微调短语，或运行带差异高亮的回译验证。",
+    "description": "Description for Workspace capability card"
+  },
+  "homepage.capabilities.workspace.linkLabel": {
+    "message": "探索主工作区",
+    "description": "Link label for Workspace capability card"
+  },
+  "homepage.capabilities.quickTranslate.tag": {
+    "message": "快速翻译",
+    "description": "Tag for Quick Translate capability card"
+  },
+  "homepage.capabilities.quickTranslate.title": {
+    "message": "随时随地即选即译",
+    "description": "Title for Quick Translate capability card"
+  },
+  "homepage.capabilities.quickTranslate.description": {
+    "message": "通过全局热键（Ctrl+Alt+T）或双击 Ctrl+C 唤起光标旁的紧凑弹窗或直接粘贴译文。抓取周围文本作为上下文（Ctrl+Alt+J），精准生成多语言回复。",
+    "description": "Description for Quick Translate capability card"
+  },
+  "homepage.capabilities.quickTranslate.linkLabel": {
+    "message": "配置快速翻译",
+    "description": "Link label for Quick Translate capability card"
+  },
+  "homepage.capabilities.control.tag": {
+    "message": "可控性",
+    "description": "Tag for Control capability card"
+  },
+  "homepage.capabilities.control.title": {
+    "message": "155 种语言、预设与术语表",
+    "description": "Title for Control capability card"
+  },
+  "homepage.capabilities.control.description": {
+    "message": "支持 155 种语言并具备自动检测与语言路由规则。将语气、正式度和上下文保存为预设（Ctrl+1–9），并通过分语言对术语表统一专有名词译法。",
+    "description": "Description for Control capability card"
+  },
+  "homepage.capabilities.control.linkLabel": {
+    "message": "选项与预设",
+    "description": "Link label for Control capability card"
+  },
+  "homepage.capabilities.speech.tag": {
+    "message": "语音",
+    "description": "Tag for Speech capability card"
+  },
+  "homepage.capabilities.speech.title": {
+    "message": "语音听写与朗读",
+    "description": "Title for Speech capability card"
+  },
+  "homepage.capabilities.speech.description": {
+    "message": "通过 /audio/transcriptions 进行单次最长 5 分钟的语音转写，或通过 /audio/speech 朗读译文，并支持加密本地音频缓存和音频文件导出。",
+    "description": "Description for Speech capability card"
+  },
+  "homepage.capabilities.speech.linkLabel": {
+    "message": "语音与听写",
+    "description": "Link label for Speech capability card"
+  },
+  "homepage.capabilities.privacy.tag": {
+    "message": "隐私",
+    "description": "Tag for Privacy capability card"
+  },
+  "homepage.capabilities.privacy.title": {
+    "message": "SecretGuard 与加密存储",
+    "description": "Title for Privacy capability card"
+  },
+  "homepage.capabilities.privacy.description": {
+    "message": "零网络请求的本地扫描器会在数据离开本机前检测 API 密钥、令牌与凭据。设置、历史记录与缓存音频均采用 AES-256-GCM 加密保存。",
+    "description": "Description for Privacy capability card"
+  },
+  "homepage.capabilities.privacy.linkLabel": {
+    "message": "SecretGuard 与隐私",
+    "description": "Link label for Privacy capability card"
+  },
+  "homepage.platforms.windows.name": {
+    "message": "Windows",
+    "description": "Windows platform card title"
+  },
+  "homepage.platforms.windows.requirement": {
+    "message": "Windows 10 或更高版本（x64）",
+    "description": "Windows platform system requirement"
+  },
+  "homepage.platforms.windows.details": {
+    "message": "提供支持自动就地更新的独立 Velopack 安装程序（Hakata-win-Setup.exe）及便携式 .zip 压缩包。无需安装 .NET 运行时或管理员权限。",
+    "description": "Windows platform details"
+  },
+  "homepage.platforms.windows.linkLabel": {
+    "message": "Windows 安装指南",
+    "description": "Windows platform link label"
+  },
+  "homepage.platforms.linux.name": {
+    "message": "Linux",
+    "description": "Linux platform card title"
+  },
+  "homepage.platforms.linux.requirement": {
+    "message": "AppImage（x64）· X11 与原生 Wayland",
+    "description": "Linux platform system requirement"
+  },
+  "homepage.platforms.linux.details": {
+    "message": "自包含且支持自动更新的 AppImage 包。内置原生 Wayland 支持，集成 KDE Plasma 6 KWin 并自带 GNOME 49/50 Shell 扩展。",
+    "description": "Linux platform details"
+  },
+  "homepage.platforms.linux.linkLabel": {
+    "message": "Wayland 与 Linux 配置",
+    "description": "Linux platform link label"
+  },
+  "homepage.platforms.macos.name": {
+    "message": "macOS",
+    "description": "macOS platform card title"
+  },
+  "homepage.platforms.macos.requirement": {
+    "message": "macOS 15 或更高版本（Apple Silicon 与 Intel）",
+    "description": "macOS platform system requirement"
+  },
+  "homepage.platforms.macos.details": {
+    "message": "提供自包含 .pkg 安装程序及 -Portable.zip 压缩包，支持原生 CoreAudio 语音、钥匙串保护加密以及贴合 Cmd 习惯的快捷键操作。",
+    "description": "macOS platform details"
+  },
+  "homepage.platforms.macos.linkLabel": {
+    "message": "macOS 安装指南",
+    "description": "macOS platform link label"
+  },
+  "homepage.hero.quickLinks.installation": {
+    "message": "安装",
+    "description": "Hero quick link label for Installation"
+  },
+  "homepage.hero.quickLinks.firstRun": {
+    "message": "首次运行配置",
+    "description": "Hero quick link label for First-Run Setup"
+  },
+  "homepage.hero.quickLinks.providers": {
+    "message": "提供商",
+    "description": "Hero quick link label for Providers"
+  },
+  "homepage.hero.quickLinks.shortcuts": {
+    "message": "快捷键",
+    "description": "Hero quick link label for Keyboard Shortcuts"
+  },
+  "homepage.hero.quickLinks.troubleshooting": {
+    "message": "故障排除",
+    "description": "Hero quick link label for Troubleshooting"
+  },
+  "homepage.meta.title": {
+    "message": "Hakata 用户文档",
+    "description": "The homepage HTML title"
+  },
+  "homepage.meta.description": {
+    "message": "Hakata 用户指南：一款支持接入您自己的 OpenAI 兼容 API 或本地模型的跨平台桌面文本翻译工具。",
+    "description": "The homepage meta description"
+  },
+  "homepage.hero.badge.byom": {
+    "message": "自带模型 (BYOM)",
+    "description": "Hero accent badge"
+  },
+  "homepage.hero.badge.platforms": {
+    "message": "Windows · Linux · macOS",
+    "description": "Supported operating systems badge"
+  },
+  "homepage.hero.title": {
+    "message": "由您掌控的桌面文本翻译。",
+    "description": "Hero main heading"
+  },
+  "homepage.hero.lead": {
+    "message": "Hakata 是基于 Avalonia UI 和 .NET 10 构建的跨平台桌面翻译应用。可连接 OpenAI、OpenRouter、Gemini、DeepSeek、本地 Ollama 或 LM Studio，或任意兼容 OpenAI 的 {endpoint} 服务——无强制订阅，无按词加价。",
+    "description": "Hero lead paragraph"
+  },
+  "homepage.hero.cta.docs": {
+    "message": "阅读文档",
+    "description": "Hero primary CTA"
+  },
+  "homepage.hero.cta.install": {
+    "message": "安装指南",
+    "description": "Hero installation CTA"
+  },
+  "homepage.hero.cta.download": {
+    "message": "下载 Hakata",
+    "description": "Hero download CTA"
+  },
+  "homepage.hero.meta": {
+    "message": "本地优先的加密历史记录、发送前 SecretGuard 扫描、快速翻译悬浮窗、语音听写及多配置文件隔离。",
+    "description": "Hero summary feature line"
+  },
+  "homepage.hero.quickLinks.ariaLabel": {
+    "message": "快速入门链接",
+    "description": "Aria label for hero quick start links navigation"
+  },
+  "homepage.showcase.label": {
+    "message": "Hakata 主工作区（{theme}主题）",
+    "description": "Showcase card header showing active preview theme"
+  },
+  "homepage.showcase.theme.dark": {
+    "message": "深色",
+    "description": "Dark theme name in showcase label"
+  },
+  "homepage.showcase.theme.light": {
+    "message": "浅色",
+    "description": "Light theme name in showcase label"
+  },
+  "homepage.showcase.themeToggle.ariaLabel": {
+    "message": "界面截图主题预览",
+    "description": "Aria label for theme preview toggle button group"
+  },
+  "homepage.showcase.toggle.dark": {
+    "message": "深色",
+    "description": "Dark theme toggle button"
+  },
+  "homepage.showcase.toggle.light": {
+    "message": "浅色",
+    "description": "Light theme toggle button"
+  },
+  "homepage.showcase.img.alt.dark": {
+    "message": "深色主题下的 Hakata 桌面翻译器主窗口",
+    "description": "Alt text for dark theme workspace screenshot"
+  },
+  "homepage.showcase.img.alt.light": {
+    "message": "浅色主题下的 Hakata 桌面翻译器主窗口",
+    "description": "Alt text for light theme workspace screenshot"
+  },
+  "homepage.capabilities.eyebrow": {
+    "message": "核心功能",
+    "description": "Core capabilities section eyebrow"
+  },
+  "homepage.capabilities.title": {
+    "message": "专为日常阅读、写作与快速回复而打造",
+    "description": "Core capabilities section title"
+  },
+  "homepage.capabilities.subtitle": {
+    "message": "Hakata 的每一项工作流都围绕您对模型、语气、术语及本地数据的完全掌控而设计。",
+    "description": "Core capabilities section subtitle"
+  },
+  "homepage.platforms.eyebrow": {
+    "message": "跨平台支持",
+    "description": "Cross-platform section eyebrow"
+  },
+  "homepage.platforms.title": {
+    "message": "面向桌面系统的独立打包版本",
+    "description": "Cross-platform section title"
+  },
+  "homepage.platforms.subtitle": {
+    "message": "预构建安装包已包含运行时环境，无需单独配置 .NET 即可安装或运行 Hakata。",
+    "description": "Cross-platform section subtitle"
+  },
+  "homepage.bottomCta.title": {
+    "message": "准备好配置您的第一个提供商了吗？",
+    "description": "Bottom CTA heading"
+  },
+  "homepage.bottomCta.body": {
+    "message": "按操作系统查看安装指南，跟随三步配置向导完成初始化，或查阅完整的快捷键与故障排除参考。",
+    "description": "Bottom CTA description"
+  },
+  "homepage.bottomCta.install": {
+    "message": "安装 Hakata",
+    "description": "Bottom CTA install button"
+  },
+  "homepage.bottomCta.welcome": {
+    "message": "打开欢迎指南",
+    "description": "Bottom CTA welcome guide button"
+  },
+  "homepage.bottomCta.troubleshooting": {
+    "message": "故障排除",
+    "description": "Bottom CTA troubleshooting button"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "页面已崩溃。",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "回到顶部",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "历史博文",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "历史博文",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "博文列表分页导航",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "较新的博文",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "较旧的博文",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "博文分页导航",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "较新一篇",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "较旧一篇",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "查看所有标签",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "跟随系统模式",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "浅色模式",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "深色模式",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "切换浅色/深色模式（当前为{mode}）",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "页面路径",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "文件选项卡",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "上一页",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "下一页",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "{count} 篇文档带有标签",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged}「{tagName}」",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "版本：{versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "此为 {siteTitle} {versionLabel} 版尚未发行的文档。",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "此为 {siteTitle} {versionLabel} 版的文档，现已不再积极维护。",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "最新的文档请参阅 {latestVersionLink} ({versionLabel})。",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "最新版本",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "编辑此页",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "{heading}的直接链接",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": "于 {date} ",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": "由 {user} ",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "最后{byUser}{atDate}更新",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.NotFound.title": {
+    "message": "找不到页面",
+    "description": "The title of the 404 page"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "选择版本",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "标签：",
+    "description": "The label alongside a tag list"
+  },
+  "theme.admonition.caution": {
+    "message": "警告",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "危险",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "信息",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "备注",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "提示",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "注意",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "关闭",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "最近博文导航",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "展开侧边栏分类 '{label}'",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "折叠侧边栏分类 '{label}'",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "（在新标签页中打开）",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "主导航",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.NotFound.p1": {
+    "message": "我们找不到您要找的页面。",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "请联系原始链接来源网站的所有者，并告知他们链接已损坏。",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "选择语言",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "本页总览",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "阅读更多",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "阅读 {title} 的全文",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "阅读需 {readingTime} 分钟",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "复制",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "复制成功",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "复制代码到剪贴板",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "切换自动换行",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "主页面",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "收起侧边栏",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "收起侧边栏",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "文档侧边栏",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "关闭导航栏",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "切换导航栏",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← 回到主菜单",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "展开下拉菜单",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "收起下拉菜单",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "展开侧边栏",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "展开侧边栏",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.blog.post.plurals": {
+    "message": "{count} 篇博文",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} 含有标签「{tagName}」",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "作者",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "查看所有作者",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "该作者尚未撰写任何文章。",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "未列出页",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "此页面未列出。搜索引擎不会对其索引，只有拥有直接链接的用户才能访问。",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "草稿页",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "此页面是草稿，仅在开发环境中可见，不会包含在正式版本中。",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count} 个项目",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "重试",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "跳到主要内容",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "标签",
+    "description": "The title of the tag list page"
+  }
+}

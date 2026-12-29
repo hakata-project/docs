@@ -1,0 +1,30 @@
+{
+  "title": {
+    "message": "Hakata",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Hakata ロゴ",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Docs": {
+    "message": "ドキュメント",
+    "description": "Navbar item with label Docs"
+  },
+  "item.label.Shortcuts": {
+    "message": "ショートカット",
+    "description": "Navbar item with label Shortcuts"
+  },
+  "item.label.Website": {
+    "message": "公式サイト",
+    "description": "Navbar item with label Website"
+  },
+  "item.label.Releases": {
+    "message": "リリース",
+    "description": "Navbar item with label Releases"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}

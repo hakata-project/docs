@@ -1,0 +1,613 @@
+{
+  "homepage.capabilities.providers.tag": {
+    "message": "Провайдеры",
+    "description": "Tag for Providers capability card"
+  },
+  "homepage.capabilities.providers.title": {
+    "message": "Ваш собственный OpenAI-совместимый API",
+    "description": "Title for Providers capability card"
+  },
+  "homepage.capabilities.providers.description": {
+    "message": "Подключайте OpenAI, OpenRouter, Gemini, DeepSeek, локальные Ollama или LM Studio, либо любую конечную точку /chat/completions. Назначайте разных провайдеров и модели для каждого уровня качества.",
+    "description": "Description for Providers capability card"
+  },
+  "homepage.capabilities.providers.linkLabel": {
+    "message": "Настроить провайдеров",
+    "description": "Link label for Providers capability card"
+  },
+  "homepage.capabilities.workspace.tag": {
+    "message": "Рабочая область",
+    "description": "Tag for Workspace capability card"
+  },
+  "homepage.capabilities.workspace.title": {
+    "message": "Альтернативные переводы, разбор слов и отличия",
+    "description": "Title for Workspace capability card"
+  },
+  "homepage.capabilities.workspace.description": {
+    "message": "Сравнивайте до пяти вариантов перевода, изучайте нюансы подчёркнутых слов на месте, просите модель подправить фразу или запускайте обратный перевод с подсветкой отличий.",
+    "description": "Description for Workspace capability card"
+  },
+  "homepage.capabilities.workspace.linkLabel": {
+    "message": "Обзор главного окна",
+    "description": "Link label for Workspace capability card"
+  },
+  "homepage.capabilities.quickTranslate.tag": {
+    "message": "Быстрый перевод",
+    "description": "Tag for Quick Translate capability card"
+  },
+  "homepage.capabilities.quickTranslate.title": {
+    "message": "Перевод из любого приложения",
+    "description": "Title for Quick Translate capability card"
+  },
+  "homepage.capabilities.quickTranslate.description": {
+    "message": "Вызывайте компактное окно у курсора или прямую вставку глобальной горячей клавишей (Ctrl+Alt+T) или двойным Ctrl+C. Захватывайте окружающий текст как контекст (Ctrl+Alt+J) для точных ответов.",
+    "description": "Description for Quick Translate capability card"
+  },
+  "homepage.capabilities.quickTranslate.linkLabel": {
+    "message": "Настроить Быстрый перевод",
+    "description": "Link label for Quick Translate capability card"
+  },
+  "homepage.capabilities.control.tag": {
+    "message": "Контроль",
+    "description": "Tag for Control capability card"
+  },
+  "homepage.capabilities.control.title": {
+    "message": "155 языков, пресеты и глоссарий",
+    "description": "Title for Control capability card"
+  },
+  "homepage.capabilities.control.description": {
+    "message": "Выбирайте из 155 языков с автоматическим определением и правилами маршрутизации. Сохраняйте тон, официальность и контекст в пресеты (Ctrl+1–9) и закрепляйте терминологию в глоссариях для языковых пар.",
+    "description": "Description for Control capability card"
+  },
+  "homepage.capabilities.control.linkLabel": {
+    "message": "Параметры и пресеты",
+    "description": "Link label for Control capability card"
+  },
+  "homepage.capabilities.speech.tag": {
+    "message": "Речь",
+    "description": "Tag for Speech capability card"
+  },
+  "homepage.capabilities.speech.title": {
+    "message": "Диктовка и озвучивание",
+    "description": "Title for Speech capability card"
+  },
+  "homepage.capabilities.speech.description": {
+    "message": "Записывайте до 5 минут за раз через /audio/transcriptions или прослушивайте переводы через /audio/speech с зашифрованным локальным кэшем аудио и экспортом в аудиофайл.",
+    "description": "Description for Speech capability card"
+  },
+  "homepage.capabilities.speech.linkLabel": {
+    "message": "Речь и диктовка",
+    "description": "Link label for Speech capability card"
+  },
+  "homepage.capabilities.privacy.tag": {
+    "message": "Приватность",
+    "description": "Tag for Privacy capability card"
+  },
+  "homepage.capabilities.privacy.title": {
+    "message": "SecretGuard и зашифрованное хранилище",
+    "description": "Title for Privacy capability card"
+  },
+  "homepage.capabilities.privacy.description": {
+    "message": "Локальный сканер без сетевых запросов обнаруживает API-ключи, токены и учётные данные до отправки с вашего устройства. Настройки, история и кэш аудио шифруются с помощью AES-256-GCM.",
+    "description": "Description for Privacy capability card"
+  },
+  "homepage.capabilities.privacy.linkLabel": {
+    "message": "SecretGuard и приватность",
+    "description": "Link label for Privacy capability card"
+  },
+  "homepage.platforms.windows.name": {
+    "message": "Windows",
+    "description": "Windows platform card title"
+  },
+  "homepage.platforms.windows.requirement": {
+    "message": "Windows 10 или новее (x64)",
+    "description": "Windows platform system requirement"
+  },
+  "homepage.platforms.windows.details": {
+    "message": "Автономный установщик Velopack (Hakata-win-Setup.exe) с автоматическим обновлением на месте или портативный .zip-архив. Установка среды .NET и права администратора не требуются.",
+    "description": "Windows platform details"
+  },
+  "homepage.platforms.windows.linkLabel": {
+    "message": "Установка на Windows",
+    "description": "Windows platform link label"
+  },
+  "homepage.platforms.linux.name": {
+    "message": "Linux",
+    "description": "Linux platform card title"
+  },
+  "homepage.platforms.linux.requirement": {
+    "message": "AppImage (x64) · X11 и нативный Wayland",
+    "description": "Linux platform system requirement"
+  },
+  "homepage.platforms.linux.details": {
+    "message": "Автономный и самообновляемый образ AppImage. Включает нативную поддержку Wayland с интеграцией KDE Plasma 6 KWin и встроенным расширением оболочки GNOME 49/50.",
+    "description": "Linux platform details"
+  },
+  "homepage.platforms.linux.linkLabel": {
+    "message": "Настройка Wayland и Linux",
+    "description": "Linux platform link label"
+  },
+  "homepage.platforms.macos.name": {
+    "message": "macOS",
+    "description": "macOS platform card title"
+  },
+  "homepage.platforms.macos.requirement": {
+    "message": "macOS 15 или новее (Apple Silicon и Intel)",
+    "description": "macOS platform system requirement"
+  },
+  "homepage.platforms.macos.details": {
+    "message": "Автономные установщики .pkg и архивы -Portable.zip с нативной обработкой речи CoreAudio, шифрованием под защитой Связки ключей и удобными сочетаниями клавиш Cmd.",
+    "description": "macOS platform details"
+  },
+  "homepage.platforms.macos.linkLabel": {
+    "message": "Установка на macOS",
+    "description": "macOS platform link label"
+  },
+  "homepage.hero.quickLinks.installation": {
+    "message": "Установка",
+    "description": "Hero quick link label for Installation"
+  },
+  "homepage.hero.quickLinks.firstRun": {
+    "message": "Первоначальная настройка",
+    "description": "Hero quick link label for First-Run Setup"
+  },
+  "homepage.hero.quickLinks.providers": {
+    "message": "Провайдеры",
+    "description": "Hero quick link label for Providers"
+  },
+  "homepage.hero.quickLinks.shortcuts": {
+    "message": "Горячие клавиши",
+    "description": "Hero quick link label for Keyboard Shortcuts"
+  },
+  "homepage.hero.quickLinks.troubleshooting": {
+    "message": "Устранение неполадок",
+    "description": "Hero quick link label for Troubleshooting"
+  },
+  "homepage.meta.title": {
+    "message": "Документация пользователя Hakata",
+    "description": "The homepage HTML title"
+  },
+  "homepage.meta.description": {
+    "message": "Руководство пользователя Hakata — кроссплатформенного настольного переводчика текста на базе вашего собственного OpenAI-совместимого API или локальных моделей.",
+    "description": "The homepage meta description"
+  },
+  "homepage.hero.badge.byom": {
+    "message": "Подключайте свою модель",
+    "description": "Hero accent badge"
+  },
+  "homepage.hero.badge.platforms": {
+    "message": "Windows · Linux · macOS",
+    "description": "Supported operating systems badge"
+  },
+  "homepage.hero.title": {
+    "message": "Настольный перевод текста на ваших условиях.",
+    "description": "Hero main heading"
+  },
+  "homepage.hero.lead": {
+    "message": "Hakata — это кроссплатформенный настольный переводчик на базе Avalonia UI и .NET 10. Подключите его к OpenAI, OpenRouter, Gemini, DeepSeek, локальным Ollama или LM Studio, либо к любому OpenAI-совместимому серверу {endpoint} — без навязанных подписок и наценок за каждое слово.",
+    "description": "Hero lead paragraph"
+  },
+  "homepage.hero.cta.docs": {
+    "message": "Открыть документацию",
+    "description": "Hero primary CTA"
+  },
+  "homepage.hero.cta.install": {
+    "message": "Руководство по установке",
+    "description": "Hero installation CTA"
+  },
+  "homepage.hero.cta.download": {
+    "message": "Скачать Hakata",
+    "description": "Hero download CTA"
+  },
+  "homepage.hero.meta": {
+    "message": "Локальная зашифрованная история, проверка SecretGuard перед отправкой, оверлей Быстрого перевода, голосовой ввод и изоляция профилей.",
+    "description": "Hero summary feature line"
+  },
+  "homepage.hero.quickLinks.ariaLabel": {
+    "message": "Ссылки быстрого старта",
+    "description": "Aria label for hero quick start links navigation"
+  },
+  "homepage.showcase.label": {
+    "message": "Главное окно Hakata ({theme} тема)",
+    "description": "Showcase card header showing active preview theme"
+  },
+  "homepage.showcase.theme.dark": {
+    "message": "Тёмная",
+    "description": "Dark theme name in showcase label"
+  },
+  "homepage.showcase.theme.light": {
+    "message": "Светлая",
+    "description": "Light theme name in showcase label"
+  },
+  "homepage.showcase.themeToggle.ariaLabel": {
+    "message": "Переключение темы скриншота",
+    "description": "Aria label for theme preview toggle button group"
+  },
+  "homepage.showcase.toggle.dark": {
+    "message": "Тёмная",
+    "description": "Dark theme toggle button"
+  },
+  "homepage.showcase.toggle.light": {
+    "message": "Светлая",
+    "description": "Light theme toggle button"
+  },
+  "homepage.showcase.img.alt.dark": {
+    "message": "Главное окно настольного переводчика Hakata в тёмной теме",
+    "description": "Alt text for dark theme workspace screenshot"
+  },
+  "homepage.showcase.img.alt.light": {
+    "message": "Главное окно настольного переводчика Hakata в светлой теме",
+    "description": "Alt text for light theme workspace screenshot"
+  },
+  "homepage.capabilities.eyebrow": {
+    "message": "Основные возможности",
+    "description": "Core capabilities section eyebrow"
+  },
+  "homepage.capabilities.title": {
+    "message": "Создано для повседневного чтения, письма и быстрых ответов",
+    "description": "Core capabilities section title"
+  },
+  "homepage.capabilities.subtitle": {
+    "message": "Каждый сценарий работы в Hakata построен вокруг полного контроля над моделями, тоном, терминологией и локальными данными.",
+    "description": "Core capabilities section subtitle"
+  },
+  "homepage.platforms.eyebrow": {
+    "message": "Кроссплатформенность",
+    "description": "Cross-platform section eyebrow"
+  },
+  "homepage.platforms.title": {
+    "message": "Автономные сборки для настольных систем",
+    "description": "Cross-platform section title"
+  },
+  "homepage.platforms.subtitle": {
+    "message": "Готовые пакеты уже включают среду выполнения, поэтому вы можете установить или запустить Hakata без отдельной настройки .NET.",
+    "description": "Cross-platform section subtitle"
+  },
+  "homepage.bottomCta.title": {
+    "message": "Готовы настроить своего первого провайдера?",
+    "description": "Bottom CTA heading"
+  },
+  "homepage.bottomCta.body": {
+    "message": "Следуйте руководству по установке для вашей ОС, пройдите трёхшаговый мастер настройки или изучите полные справочники по горячим клавишам и устранению неполадок.",
+    "description": "Bottom CTA description"
+  },
+  "homepage.bottomCta.install": {
+    "message": "Установить Hakata",
+    "description": "Bottom CTA install button"
+  },
+  "homepage.bottomCta.welcome": {
+    "message": "Открыть обзорное руководство",
+    "description": "Bottom CTA welcome guide button"
+  },
+  "homepage.bottomCta.troubleshooting": {
+    "message": "Устранение неполадок",
+    "description": "Bottom CTA troubleshooting button"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "На странице произошёл сбой.",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Прокрутка к началу",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "Архив",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "Архив",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Навигация по странице списка блогов",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Следующие записи",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Предыдущие записи",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Навигация по странице поста блога",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Следующий пост",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Предыдущий пост",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Посмотреть все теги",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "Системный режим",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "Светлый режим",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "Тёмный режим",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Переключение между тёмным и светлым режимом (сейчас используется {mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Навигационная цепочка текущей страницы",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Страница документа",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Предыдущая страница",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Следующая страница",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Одна страница|{count} страницы|{count} страниц",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} с тегом \"{tagName}\"",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Версия: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Это документация для будущей версии {siteTitle} {versionLabel}.",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Это документация {siteTitle} для версии {versionLabel}, которая уже не поддерживается.",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Актуальная документация находится на странице {latestVersionLink} ({versionLabel}).",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "последней версии",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "Отредактировать эту страницу",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Прямая ссылка на {heading}",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " {date}",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " от {user}",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Последнее обновление{atDate}{byUser}",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Версии",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.NotFound.title": {
+    "message": "Страница не найдена",
+    "description": "The title of the 404 page"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Теги:",
+    "description": "The label alongside a tag list"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Закрыть",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.admonition.caution": {
+    "message": "предупреждение",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "осторожно",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "к сведению",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "примечание",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "подсказка",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "внимание",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Навигация по последним постам в блоге",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Развернуть категорию боковой панели «{label}»",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Свернуть категорию боковой панели «{label}»",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(открывается в новой вкладке)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Основная навигация",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.NotFound.p1": {
+    "message": "К сожалению, мы не смогли найти запрашиваемую вами страницу.",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "Пожалуйста, обратитесь к владельцу сайта, с которого вы перешли на эту ссылку, чтобы сообщить ему, что ссылка не работает.",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Языки",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Содержание этой страницы",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "Читать дальше",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Подробнее о {title}",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "{readingTime} мин. чтения|{readingTime} мин. чтения|{readingTime} мин. чтения",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Скопировать",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Скопировано",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Скопировать в буфер обмена",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Переключить перенос по строкам",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Главная страница",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Свернуть сайдбар",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Свернуть сайдбар",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Боковая панель документации",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Закрыть панель навигации",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Переключить навигационную панель",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Перейти к главному меню",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Развернуть выпадающее меню",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Свернуть выпадающее меню",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Развернуть сайдбар",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Развернуть сайдбар",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.blog.post.plurals": {
+    "message": "{count} запись|{count} записи|{count} записей",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} с тегом \"{tagName}\"",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Авторы",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "Посмотреть всех авторов",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Этот автор ещё не опубликовал ни одной записи.",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Скрытая страница",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Эта страница скрыта из списков. Поисковые системы не индексируют её, и открыть её можно только по прямой ссылке.",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Черновик страницы",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Эта страница является черновиком. Она видна только в режиме разработки и не попадает в финальную сборку.",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count} элемент|{count} элемента|{count} элементов",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Попробуйте ещё раз",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Перейти к основному содержимому",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Теги",
+    "description": "The title of the tag list page"
+  }
+}

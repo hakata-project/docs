@@ -1,0 +1,8 @@
+{
+  "label": "Translation Workspace",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Learn how to use Hakata's main workspace, language pickers, quality tiers, presets, glossaries, alternatives, Word Insights, long-text chunking, and transliteration."
+  }
+}

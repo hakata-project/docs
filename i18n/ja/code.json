@@ -1,0 +1,613 @@
+{
+  "homepage.capabilities.providers.tag": {
+    "message": "プロバイダー",
+    "description": "Tag for Providers capability card"
+  },
+  "homepage.capabilities.providers.title": {
+    "message": "自分だけの OpenAI 互換 API",
+    "description": "Title for Providers capability card"
+  },
+  "homepage.capabilities.providers.description": {
+    "message": "OpenAI、OpenRouter、Gemini、DeepSeek、ローカルの Ollama や LM Studio、または任意の /chat/completions エンドポイントを接続できます。品質ティアごとに異なるプロバイダーとモデルを割り当てられます。",
+    "description": "Description for Providers capability card"
+  },
+  "homepage.capabilities.providers.linkLabel": {
+    "message": "プロバイダーを設定",
+    "description": "Link label for Providers capability card"
+  },
+  "homepage.capabilities.workspace.tag": {
+    "message": "ワークスペース",
+    "description": "Tag for Workspace capability card"
+  },
+  "homepage.capabilities.workspace.title": {
+    "message": "別の翻訳案、語句のニュアンス、差分表示",
+    "description": "Title for Workspace capability card"
+  },
+  "homepage.capabilities.workspace.description": {
+    "message": "最大 5 つの言い換え案を比較し、下線付きの語句のニュアンスをその場で確認したり、AI にフレーズ調整を依頼したり、差分ハイライト付きの逆翻訳を実行できます。",
+    "description": "Description for Workspace capability card"
+  },
+  "homepage.capabilities.workspace.linkLabel": {
+    "message": "メインワークスペースを見る",
+    "description": "Link label for Workspace capability card"
+  },
+  "homepage.capabilities.quickTranslate.tag": {
+    "message": "クイック翻訳",
+    "description": "Tag for Quick Translate capability card"
+  },
+  "homepage.capabilities.quickTranslate.title": {
+    "message": "どこからでもすぐ翻訳",
+    "description": "Title for Quick Translate capability card"
+  },
+  "homepage.capabilities.quickTranslate.description": {
+    "message": "グローバルホットキー（Ctrl+Alt+T）または Ctrl+C 2回押しで、カーソル位置のコンパクトなポップアップ表示や直接貼り付けを実行できます。周囲のテキストをコンテキストとして取得し（Ctrl+Alt+J）、自然な返信を作成できます。",
+    "description": "Description for Quick Translate capability card"
+  },
+  "homepage.capabilities.quickTranslate.linkLabel": {
+    "message": "クイック翻訳を設定",
+    "description": "Link label for Quick Translate capability card"
+  },
+  "homepage.capabilities.control.tag": {
+    "message": "コントロール",
+    "description": "Tag for Control capability card"
+  },
+  "homepage.capabilities.control.title": {
+    "message": "155 言語、プリセット、用語集",
+    "description": "Title for Control capability card"
+  },
+  "homepage.capabilities.control.description": {
+    "message": "自動検出と言語ルーティングルールを備えた 155 言語に対応。トーン、丁寧さ、コンテキストをプリセット（Ctrl+1–9）に保存し、言語ペアごとの用語集で用語を統一できます。",
+    "description": "Description for Control capability card"
+  },
+  "homepage.capabilities.control.linkLabel": {
+    "message": "オプションとプリセット",
+    "description": "Link label for Control capability card"
+  },
+  "homepage.capabilities.speech.tag": {
+    "message": "音声",
+    "description": "Tag for Speech capability card"
+  },
+  "homepage.capabilities.speech.title": {
+    "message": "音声入力と読み上げ",
+    "description": "Title for Speech capability card"
+  },
+  "homepage.capabilities.speech.description": {
+    "message": "/audio/transcriptions で 1 回最大 5 分の音声入力を行ったり、/audio/speech で訳文を読み上げたりできます。暗号化されたローカル音声キャッシュと音声ファイル書き出しに対応しています。",
+    "description": "Description for Speech capability card"
+  },
+  "homepage.capabilities.speech.linkLabel": {
+    "message": "音声認識と音声合成",
+    "description": "Link label for Speech capability card"
+  },
+  "homepage.capabilities.privacy.tag": {
+    "message": "プライバシー",
+    "description": "Tag for Privacy capability card"
+  },
+  "homepage.capabilities.privacy.title": {
+    "message": "SecretGuard と暗号化ストレージ",
+    "description": "Title for Privacy capability card"
+  },
+  "homepage.capabilities.privacy.description": {
+    "message": "通信を行わないローカルスキャナーが、API キーやトークン、認証情報が端末の外へ送信される前に検出します。設定、履歴、キャッシュ済み音声は AES-256-GCM で暗号化されます。",
+    "description": "Description for Privacy capability card"
+  },
+  "homepage.capabilities.privacy.linkLabel": {
+    "message": "SecretGuard とプライバシー",
+    "description": "Link label for Privacy capability card"
+  },
+  "homepage.platforms.windows.name": {
+    "message": "Windows",
+    "description": "Windows platform card title"
+  },
+  "homepage.platforms.windows.requirement": {
+    "message": "Windows 10 以降（x64）",
+    "description": "Windows platform system requirement"
+  },
+  "homepage.platforms.windows.details": {
+    "message": "自動インプレースアップデート対応の自己完結型 Velopack インストーラー（Hakata-win-Setup.exe）、またはポータブル .zip アーカイブを提供。別途 .NET ランタイムのインストールや管理者権限は不要です。",
+    "description": "Windows platform details"
+  },
+  "homepage.platforms.windows.linkLabel": {
+    "message": "Windows へのインストール",
+    "description": "Windows platform link label"
+  },
+  "homepage.platforms.linux.name": {
+    "message": "Linux",
+    "description": "Linux platform card title"
+  },
+  "homepage.platforms.linux.requirement": {
+    "message": "AppImage（x64）· X11 およびネイティブ Wayland",
+    "description": "Linux platform system requirement"
+  },
+  "homepage.platforms.linux.details": {
+    "message": "自己完結型・自動更新対応の AppImage。KDE Plasma 6 KWin 統合と内蔵 GNOME 49/50 シェル拡張機能によるネイティブ Wayland サポートを備えています。",
+    "description": "Linux platform details"
+  },
+  "homepage.platforms.linux.linkLabel": {
+    "message": "Wayland と Linux の設定",
+    "description": "Linux platform link label"
+  },
+  "homepage.platforms.macos.name": {
+    "message": "macOS",
+    "description": "macOS platform card title"
+  },
+  "homepage.platforms.macos.requirement": {
+    "message": "macOS 15 以降（Apple Silicon および Intel）",
+    "description": "macOS platform system requirement"
+  },
+  "homepage.platforms.macos.details": {
+    "message": "自己完結型 .pkg インストーラーおよび -Portable.zip アーカイブを提供。ネイティブ CoreAudio 音声処理、キーチェーン保護による暗号化、Cmd キー中心のショートカットに対応しています。",
+    "description": "macOS platform details"
+  },
+  "homepage.platforms.macos.linkLabel": {
+    "message": "macOS へのインストール",
+    "description": "macOS platform link label"
+  },
+  "homepage.hero.quickLinks.installation": {
+    "message": "インストール",
+    "description": "Hero quick link label for Installation"
+  },
+  "homepage.hero.quickLinks.firstRun": {
+    "message": "初回セットアップ",
+    "description": "Hero quick link label for First-Run Setup"
+  },
+  "homepage.hero.quickLinks.providers": {
+    "message": "プロバイダー",
+    "description": "Hero quick link label for Providers"
+  },
+  "homepage.hero.quickLinks.shortcuts": {
+    "message": "キーボードショートカット",
+    "description": "Hero quick link label for Keyboard Shortcuts"
+  },
+  "homepage.hero.quickLinks.troubleshooting": {
+    "message": "トラブルシューティング",
+    "description": "Hero quick link label for Troubleshooting"
+  },
+  "homepage.meta.title": {
+    "message": "Hakata ユーザードキュメント",
+    "description": "The homepage HTML title"
+  },
+  "homepage.meta.description": {
+    "message": "お手持ちの OpenAI 互換 API やローカルモデルで動作するクロスプラットフォームのデスクトップテキスト翻訳アプリ、Hakata のユーザーガイドです。",
+    "description": "The homepage meta description"
+  },
+  "homepage.hero.badge.byom": {
+    "message": "自分のモデルを持ち込む (BYOM)",
+    "description": "Hero accent badge"
+  },
+  "homepage.hero.badge.platforms": {
+    "message": "Windows · Linux · macOS",
+    "description": "Supported operating systems badge"
+  },
+  "homepage.hero.title": {
+    "message": "自分のルールで使えるデスクトップ翻訳。",
+    "description": "Hero main heading"
+  },
+  "homepage.hero.lead": {
+    "message": "Hakata は Avalonia UI と .NET 10 で構築されたクロスプラットフォームのデスクトップ翻訳アプリです。OpenAI、OpenRouter、Gemini、DeepSeek、ローカルの Ollama や LM Studio、あるいは任意の OpenAI 互換 {endpoint} サーバーに直接接続でき、強制的なサブスクリプションや単語ごとの上乗せ料金は一切ありません。",
+    "description": "Hero lead paragraph"
+  },
+  "homepage.hero.cta.docs": {
+    "message": "ドキュメントを読む",
+    "description": "Hero primary CTA"
+  },
+  "homepage.hero.cta.install": {
+    "message": "インストールガイド",
+    "description": "Hero installation CTA"
+  },
+  "homepage.hero.cta.download": {
+    "message": "Hakata をダウンロード",
+    "description": "Hero download CTA"
+  },
+  "homepage.hero.meta": {
+    "message": "ローカル優先の暗号化履歴、送信前 SecretGuard スキャン、クイック翻訳オーバーレイ、音声入力、マルチプロファイル分離を搭載。",
+    "description": "Hero summary feature line"
+  },
+  "homepage.hero.quickLinks.ariaLabel": {
+    "message": "クイックスタートリンク",
+    "description": "Aria label for hero quick start links navigation"
+  },
+  "homepage.showcase.label": {
+    "message": "Hakata メインワークスペース（{theme}テーマ）",
+    "description": "Showcase card header showing active preview theme"
+  },
+  "homepage.showcase.theme.dark": {
+    "message": "ダーク",
+    "description": "Dark theme name in showcase label"
+  },
+  "homepage.showcase.theme.light": {
+    "message": "ライト",
+    "description": "Light theme name in showcase label"
+  },
+  "homepage.showcase.themeToggle.ariaLabel": {
+    "message": "スクリーンショットのテーマプレビュー",
+    "description": "Aria label for theme preview toggle button group"
+  },
+  "homepage.showcase.toggle.dark": {
+    "message": "ダーク",
+    "description": "Dark theme toggle button"
+  },
+  "homepage.showcase.toggle.light": {
+    "message": "ライト",
+    "description": "Light theme toggle button"
+  },
+  "homepage.showcase.img.alt.dark": {
+    "message": "ダークテーマの Hakata デスクトップ翻訳メインウィンドウ",
+    "description": "Alt text for dark theme workspace screenshot"
+  },
+  "homepage.showcase.img.alt.light": {
+    "message": "ライトテーマの Hakata デスクトップ翻訳メインウィンドウ",
+    "description": "Alt text for light theme workspace screenshot"
+  },
+  "homepage.capabilities.eyebrow": {
+    "message": "主な機能",
+    "description": "Core capabilities section eyebrow"
+  },
+  "homepage.capabilities.title": {
+    "message": "日々の読解、執筆、素早い返信のために",
+    "description": "Core capabilities section title"
+  },
+  "homepage.capabilities.subtitle": {
+    "message": "Hakata のあらゆるワークフローは、モデル、トーン、用語、ローカルデータを自分で自在に管理できるように設計されています。",
+    "description": "Core capabilities section subtitle"
+  },
+  "homepage.platforms.eyebrow": {
+    "message": "クロスプラットフォーム",
+    "description": "Cross-platform section eyebrow"
+  },
+  "homepage.platforms.title": {
+    "message": "デスクトップ環境向けの自己完結型ビルド",
+    "description": "Cross-platform section title"
+  },
+  "homepage.platforms.subtitle": {
+    "message": "ビルド済みパッケージにはランタイムが含まれているため、別途 .NET を導入せずに Hakata をインストール・実行できます。",
+    "description": "Cross-platform section subtitle"
+  },
+  "homepage.bottomCta.title": {
+    "message": "最初のプロバイダーを設定してみませんか？",
+    "description": "Bottom CTA heading"
+  },
+  "homepage.bottomCta.body": {
+    "message": "お使いの OS に合わせたインストールガイドに進むか、3 ステップのセットアップウィザードを試すか、キーボードショートカットとトラブルシューティングの完全リファレンスをご覧ください。",
+    "description": "Bottom CTA description"
+  },
+  "homepage.bottomCta.install": {
+    "message": "Hakata をインストール",
+    "description": "Bottom CTA install button"
+  },
+  "homepage.bottomCta.welcome": {
+    "message": "はじめにガイドを開く",
+    "description": "Bottom CTA welcome guide button"
+  },
+  "homepage.bottomCta.troubleshooting": {
+    "message": "トラブルシューティング",
+    "description": "Bottom CTA troubleshooting button"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "エラーが発生しました",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "先頭へ戻る",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "アーカイブ",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "アーカイブ",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "ブログ記事一覧のナビゲーション",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "新しい記事",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "過去の記事",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "ブログ記事のナビゲーション",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "新しい記事",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "過去の記事",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "全てのタグを見る",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "システムモード",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "ライトモード",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "ダークモード",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "ダークモードを切り替える(現在は{mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "パンくずリストのナビゲーション",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "ドキュメントページ",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "前へ",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "次へ",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "{count}記事",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "「{tagName}」タグのついた{nDocsTagged}",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "これはリリース前のバージョン{versionLabel}の{siteTitle}のドキュメントです。",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "これはバージョン{versionLabel}の{siteTitle}のドキュメントで現在はメンテナンスされていません",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "最新のドキュメントは{latestVersionLink} ({versionLabel}) を見てください",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "最新バージョン",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "バージョン: {versionLabel}"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "{heading} への直接リンク",
+    "description": "Title for link to heading"
+  },
+  "theme.common.editThisPage": {
+    "message": "このページを編集",
+    "description": "The link label to edit the current page"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": "{date}に",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": "{user}が",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "{atDate}{byUser}最終更新",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "他のバージョン",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.NotFound.title": {
+    "message": "ページが見つかりません",
+    "description": "The title of the 404 page"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "タグ:",
+    "description": "The label alongside a tag list"
+  },
+  "theme.admonition.caution": {
+    "message": "注意",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "危険",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "備考",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "注記",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "ヒント",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "警告",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "閉じる",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "最近のブログ記事のナビゲーション",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "'{label}'の目次を開く",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "'{label}'の目次を隠す",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "（新しいタブで開く）",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "ナビゲーション",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.NotFound.p1": {
+    "message": "お探しのページが見つかりませんでした",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "このページにリンクしているサイトの所有者にリンクが壊れていることを伝えてください",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "他の言語",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "このページの見出し",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "もっと見る",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "{title}についてもっと見る",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "約{readingTime}分",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "コピー",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "コピーしました",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "クリップボードにコードをコピー",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "折り返し",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "ホームページ",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "サイドバーを隠す",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "サイドバーを隠す",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "ドキュメントのサイドバー",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "ナビゲーションバーを閉じる",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← メインメニューに戻る",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "ナビゲーションバーを開く",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "ドロップダウンを展開",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "ドロップダウンを折りたたむ",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "サイドバーを開く",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "サイドバーを開く",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.blog.post.plurals": {
+    "message": "{count}件",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "「{tagName}」タグの記事が{nPosts}件あります",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "著者一覧",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "すべての著者を見る",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "この著者による投稿はまだありません。",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "非公開のページ",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "このページは非公開です。 検索対象外となり、このページのリンクに直接アクセスできるユーザーのみに公開されます。",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "下書きのページ",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "このページは下書きです。開発環境でのみ表示され、本番環境のビルドには含まれません。",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count}項目",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "もう一度試してください",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "メインコンテンツまでスキップ",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "タグ",
+    "description": "The title of the tag list page"
+  }
+}

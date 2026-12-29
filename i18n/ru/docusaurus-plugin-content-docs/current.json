@@ -1,0 +1,42 @@
+{
+  "version.label": {
+    "message": "Текущая",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Getting Started": {
+    "message": "Начало работы",
+    "description": "The label for category 'Getting Started' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Getting Started.link.generated-index.description": {
+    "message": "Установите Hakata на Windows, Linux или macOS, пройдите мастер первоначальной настройки, подключите провайдеров с OpenAI-совместимым API или соберите приложение из исходного кода.",
+    "description": "The generated-index page description for category 'Getting Started' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Translation Workspace": {
+    "message": "Рабочая область перевода",
+    "description": "The label for category 'Translation Workspace' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Translation Workspace.link.generated-index.description": {
+    "message": "Узнайте, как пользоваться главным окном Hakata, выбором языков, уровнями качества, пресетами, глоссариями, альтернативными переводами, разбором слов, разбиением длинных текстов и транслитерацией.",
+    "description": "The generated-index page description for category 'Translation Workspace' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Quick Translate": {
+    "message": "Быстрый перевод",
+    "description": "The label for category 'Quick Translate' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Quick Translate.link.generated-index.description": {
+    "message": "Переводите выделенный текст из любого приложения, отвечайте на другом языке с учётом контекста и настраивайте разрешения для Wayland и macOS.",
+    "description": "The generated-index page description for category 'Quick Translate' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Speech, History & Profiles": {
+    "message": "Речь, история и профили",
+    "description": "The label for category 'Speech, History & Profiles' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Privacy, Security & Updates": {
+    "message": "Приватность, безопасность и обновления",
+    "description": "The label for category 'Privacy, Security & Updates' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Reference & Troubleshooting": {
+    "message": "Справочник и устранение неполадок",
+    "description": "The label for category 'Reference & Troubleshooting' in sidebar 'docsSidebar'"
+  }
+}

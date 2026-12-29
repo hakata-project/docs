@@ -1,0 +1,336 @@
+.pageRoot {
+  overflow-x: clip;
+}
+
+.hero {
+  position: relative;
+  padding: 4.5rem 0 3.5rem;
+  border-bottom: 1px solid var(--hakata-border);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -10%, rgba(245, 197, 24, 0.16), transparent 70%),
+    var(--ifm-background-color);
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--hakata-border);
+  background-color: var(--hakata-surface);
+  color: var(--hakata-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badgeAccent {
+  border-color: rgba(245, 197, 24, 0.45);
+  background-color: rgba(245, 197, 24, 0.12);
+  color: var(--ifm-color-primary);
+}
+
+.heroTitle {
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.1rem;
+}
+
+.heroLead {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--hakata-text-muted);
+  margin-bottom: 1.75rem;
+  max-width: 36rem;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 0.6rem;
+  background-color: var(--hakata-amber);
+  color: var(--hakata-amber-ink);
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-decoration: none;
+  border: 1px solid #d9aa09;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.primaryBtn:hover {
+  background-color: var(--hakata-amber-bright);
+  color: var(--hakata-amber-ink);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.6rem;
+  background-color: var(--hakata-surface);
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+  font-size: 0.96rem;
+  text-decoration: none;
+  border: 1px solid var(--hakata-border);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.secondaryBtn:hover {
+  border-color: var(--ifm-color-primary);
+  background-color: var(--hakata-surface-muted);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.heroMeta {
+  font-size: 0.88rem;
+  color: var(--hakata-text-muted);
+  margin: 0;
+}
+
+.showcaseCard {
+  background-color: var(--hakata-surface);
+  border: 1px solid var(--hakata-border);
+  border-radius: 0.9rem;
+  padding: 0.75rem;
+  box-shadow: 0 22px 50px -22px rgba(0, 0, 0, 0.45);
+}
+
+.showcaseHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.15rem 0.35rem 0.65rem;
+}
+
+.showcaseLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--hakata-text-muted);
+}
+
+.themeToggleGroup {
+  display: inline-flex;
+  padding: 0.18rem;
+  border-radius: 0.5rem;
+  background-color: var(--hakata-surface-muted);
+  border: 1px solid var(--hakata-border);
+}
+
+.themeToggleBtn {
+  border: 0;
+  background: transparent;
+  color: var(--hakata-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.38rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.themeToggleBtnActive {
+  background-color: var(--hakata-amber);
+  color: var(--hakata-amber-ink);
+}
+
+.screenshotFrame {
+  border-radius: 0.55rem;
+  overflow: hidden;
+  border: 1px solid var(--hakata-border);
+  background-color: #141416;
+}
+
+.screenshotImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.sectionMuted {
+  background-color: var(--hakata-surface-muted);
+  border-top: 1px solid var(--hakata-border);
+  border-bottom: 1px solid var(--hakata-border);
+}
+
+.sectionHeader {
+  max-width: 42rem;
+  margin-bottom: 2.25rem;
+}
+
+.sectionEyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.45rem;
+}
+
+.sectionTitle {
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+
+.sectionSubtitle {
+  font-size: 1rem;
+  color: var(--hakata-text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.featureCard {
+  background-color: var(--hakata-surface);
+  border: 1px solid var(--hakata-border);
+  border-radius: 0.8rem;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cardTag {
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 0.4rem;
+  background-color: rgba(245, 197, 24, 0.14);
+  color: var(--ifm-color-primary);
+}
+
+.cardTitle {
+  font-size: 1.08rem;
+  margin: 0.15rem 0 0;
+}
+
+.cardBody {
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: var(--hakata-text-muted);
+  margin: 0;
+}
+
+.platformGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.platformCard {
+  background-color: var(--hakata-surface);
+  border: 1px solid var(--hakata-border);
+  border-radius: 0.8rem;
+  padding: 1.35rem;
+}
+
+.platformTitle {
+  font-size: 1.08rem;
+  margin-bottom: 0.45rem;
+}
+
+.platformReq {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.6rem;
+}
+
+.platformNotes {
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--hakata-text-muted);
+  margin: 0;
+}
+
+.bottomCta {
+  background-color: var(--hakata-surface);
+  border: 1px solid var(--hakata-border);
+  border-radius: 0.9rem;
+  padding: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.bottomCtaTitle {
+  font-size: 1.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.bottomCtaBody {
+  color: var(--hakata-text-muted);
+  margin: 0;
+  max-width: 38rem;
+}
+
+@media (max-width: 996px) {
+  .hero {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .cardGrid,
+  .platformGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cardGrid,
+  .platformGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottomCta {
+    padding: 1.4rem;
+  }
+}

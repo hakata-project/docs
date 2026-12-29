@@ -1,0 +1,30 @@
+{
+  "title": {
+    "message": "Hakata",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Hakata 徽标",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Docs": {
+    "message": "文档",
+    "description": "Navbar item with label Docs"
+  },
+  "item.label.Shortcuts": {
+    "message": "快捷键",
+    "description": "Navbar item with label Shortcuts"
+  },
+  "item.label.Website": {
+    "message": "官网",
+    "description": "Navbar item with label Website"
+  },
+  "item.label.Releases": {
+    "message": "版本发布",
+    "description": "Navbar item with label Releases"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}
