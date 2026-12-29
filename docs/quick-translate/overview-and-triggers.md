@@ -1,125 +1,124 @@
 ---
 title: Overview & Triggers
 sidebar_position: 1
-description: Trigger Quick Translate from any application, choose between the floating popup and headless auto-paste, use popup shortcuts, and configure independent languages and models.
+description: How to open Quick Translate, what the popup does, and its language and model settings.
 ---
 
-# Quick Translate: Overview & Triggers
+# Quick Translate
 
-**Quick Translate** lets you translate text from any application without switching to Hakata's main window. Trigger it with a global shortcut or a quick double-copy, and Hakata captures your selection, detects its language locally, runs the translation through your configured provider, and either opens a compact floating popup near your cursor or pastes the result straight back over your selection.
+Quick Translate works from any application. Select text, press a shortcut, and Hakata translates it in a small popup near the cursor or pastes the translation over the selection.
 
-Quick Translate shares your **Providers**, **Glossary**, **Presets**, and **SecretGuard** protections with the main window, while keeping its own default target language, fallback language, preset, quality tier, and optional dedicated model route.
+It uses the same providers, glossary, presets and SecretGuard as the main window. The target language, fallback language, preset, quality tier and model can be set separately.
 
-## How to trigger Quick Translate
+## Ways to open it
 
-You can invoke Quick Translate in six ways:
-
-| Trigger | Default / Command | Notes |
+| Method | Shortcut or command | What it does |
 | --- | --- | --- |
-| **Global hotkey** | `Ctrl+Alt+T` (`Ctrl+Option+T` on macOS) | Captures the current selection in the active app and runs your chosen trigger action. Customizable in **Settings → Quick Translate**. |
-| **Context hotkey** | `Ctrl+Alt+J` (`Ctrl+Option+J` on macOS; **Off** by default on native Wayland) | Captures the selection as conversation context instead of translating it immediately. See [Context & Replies](/docs/quick-translate/context-and-replies). |
-| **Double-copy** | Press `Ctrl+C` twice within `80–800 ms` (`Cmd+C` twice within `40–800 ms` on macOS) | Triggers when copying the same non-empty text twice in a row. Ignores empty presses, held-key auto-repeat, and Hakata's own clipboard writes. |
-| **Main Window** | `Ctrl+Shift+Q` (`Cmd+Shift+Q` on macOS) or the **Flash** icon in the header | Opens the Quick Translate popup directly from the main workspace. |
-| **System tray / Menu bar** | **Quick translate** or **Translate clipboard** | **Quick translate** opens the popup ready for input; **Translate clipboard** immediately reads and translates the current clipboard text. |
-| **CLI** | `hakata --quick-translate` | Signals the running Hakata instance for the active profile to open Quick Translate (ideal for custom desktop shortcuts on Linux). |
+| Global hotkey | `Ctrl+Alt+T` (`Ctrl+Option+T` on macOS) | Takes the selected text and runs the action you chose below |
+| Context hotkey | `Ctrl+Alt+J` (`Ctrl+Option+J` on macOS, off by default on Wayland) | Takes the selection as [context](/docs/quick-translate/context-and-replies) without translating it |
+| Double copy | `Ctrl+C` twice within `80–800 ms` (`Cmd+C` twice within `40–800 ms` on macOS) | Works when the same non-empty text is copied twice. A held key and Hakata's own copying don't count |
+| From the main window | `Ctrl+Shift+Q` (`Cmd+Shift+Q` on macOS) or the lightning icon at the top | Opens the popup |
+| Tray or menu bar | **Quick translate** or **Translate clipboard** | The first opens an empty popup, the second translates the clipboard right away |
+| Command line | `hakata --quick-translate` | Tells the running Hakata of the current profile to open the popup. Useful for your own desktop shortcuts on Linux |
 
-### Configuring triggers
+The settings are in **Settings → Quick Translate → Triggers & behavior**:
 
-Open **Settings → Quick Translate** (`Ctrl+,`, or `Cmd+,` on macOS) under **Triggers & behavior**:
-
-- **Global hotkey**: Toggle system-wide registration on or off.
-- **Shortcut**: Type a chord directly (for example `Ctrl+Alt+T` or `Ctrl+Shift+Q`) or click **Record**, press your preferred modifier + key combination, and release (`Esc` cancels recording).
-- **Context shortcut**: Click **Record** to assign the context hotkey or click the clear button (`×`) to turn it off.
-- **Double Ctrl+C** (*Double Cmd+C* on macOS): Enable or disable double-copy detection.
+- **Global hotkey** turns the hotkey on or off.
+- **Shortcut:** type it (for example `Ctrl+Shift+Q`), or click **Record**, press the keys and release them. `Esc` cancels.
+- **Context shortcut:** **Record** assigns it, `×` turns it off.
+- **Double Ctrl+C** (**Double Cmd+C** on macOS) turns double copy on or off.
 
 :::note
-If you press the global hotkey while inside Hakata with no text captured and the Quick Translate popup is already open, Hakata focuses the existing popup instead of clearing it.
+If the popup is already open and you press the global hotkey inside Hakata with nothing selected, the popup just gets focus and keeps its text.
 :::
 
-## Trigger action: Popup vs. headless paste
+## What happens on trigger
 
-Under **Settings → Quick Translate → Triggers & behavior → On trigger**, choose what happens when you invoke the global hotkey or double-copy:
+Choose it under **On trigger** in the same settings block.
 
 ### Show quick translate popup (default)
 
-Opens a compact floating card near your cursor (or centered if cursor coordinates are unavailable on the platform). The translation streams in immediately, allowing you to inspect detected languages, switch presets or models, open **Key nuances**, edit the output, copy it, or paste it back into the app you came from.
+The popup opens near the cursor, or in the center of the screen if the system doesn't report the cursor position. The translation appears as it arrives.
 
 ### Translate and paste result
 
 ![Status toast while translating](/img/docs/en/toast.webp)
 
-Runs headlessly without opening the full popup:
+The popup doesn't open. A small toast near the cursor shows `Translating…` (`Translating (with context)…` if a pinned popup holds context), and the part number for long texts.
 
-1. A small status toast appears near the cursor (`Translating…`, or `Translating (with context)…` if a pinned popup currently holds context). For multi-chunk inputs, it displays chunk progress.
-2. Once the translation finishes, Hakata pastes the result directly over the selection in your originating window—only if you are still focused on that window, so it never steals focus back if you switched tasks while waiting.
-3. The toast briefly confirms `Pasted` (or `Pasted (with context)`) and closes automatically.
+When the translation is ready, Hakata pastes it over the selection and the toast shows `Pasted` or `Pasted (with context)`. It only pastes if you are still in the same window.
 
-If you do not have paste permissions or platform support (for example, on macOS without Accessibility or on Wayland without the GNOME extension or portal paste), Hakata copies the result to your clipboard and shows a status toast (`Translated & copied to clipboard` or `Translated & copied (enable Accessibility to auto-paste)`). If translation fails, paste fails, or **SecretGuard** pauses the request, Hakata automatically falls back to opening the popup so nothing is lost.
+If pasting isn't possible (no Accessibility permission on macOS, no GNOME extension or paste portal on Wayland), the translation is copied to the clipboard. The toast says `Translated & copied to clipboard` or `Translated & copied (enable Accessibility to auto-paste)`.
 
-## Inside the Quick Translate popup
+If translating or pasting fails, or SecretGuard stops the request, the popup opens.
+
+## The popup
 
 ![Quick Translate popup with numbered areas](/img/docs/en/quick.webp)
 
 *1 languages and window controls · 2 preset, model and quality tier · 3 source text · 4 translation · 5 action buttons*
 
-### Header & window controls
+### Window and languages
 
-- **Drag handle** and title bar: Drag anywhere on the empty header area to reposition the popup; use the bottom-right grip to resize it.
-- **Source & Target language pickers**: Searchable dropdowns with favorite pinning. When source is set to **Detect Language**, a clickable `Detected: <Language>` chip appears below the source box—click it to lock the detected language as the explicit source.
-- **Swap languages (`Ctrl+Shift+S`)**: Swaps source and target (using the detected language when source is on auto-detect) and re-translates.
-- **Pin default target (bookmark icon)**: Saves the currently selected target language as Quick Translate's default target—or unpins it to return to *Follow main window*.
-- **Pin window (pin icon)**: Keeps the popup open when you click outside it and reuses the same window on subsequent triggers. You can also turn on **Pin window by default** in **Settings → Quick Translate**.
-- **Close (`Esc` or `×`)**: Closes the popup (when unpinned, clicking outside the popup also closes it automatically).
+Drag the empty part of the header to move the popup, and the bottom-right corner to resize it.
 
-### Preset, model & tier bar
+Both language lists have search and favorites. With **Detect Language** selected, a `Detected: <Language>` label appears under the source box. Click it to fix that language as the source.
 
-- **Preset picker**: Apply one of the four built-in Quick Translate presets—**Default**, **Concise** (*Simple* complexity, *Natural* style, concise instruction), **Formal**, or **Casual**—or any custom preset you created in [Options & Presets](/docs/translation/options-and-presets).
-- **Model switcher**: Click the active model name to override the model for the current popup session across any configured provider.
-- **Quality tier buttons**: Switch between **Basic** (`Ctrl+1`), **Standard** (`Ctrl+2`), and **Best** (`Ctrl+3`)—plus **Quick** (`Ctrl+0`) whenever a dedicated Quick Translate provider, model, or reasoning effort is configured.
+- `Ctrl+Shift+S` swaps the languages and translates again.
+- The bookmark icon saves the current target language as the Quick Translate default. Click it again to go back to **Follow main window**.
+- The pin icon keeps the popup open when you click elsewhere, and the next trigger reuses it. **Pin window by default** in the settings does this every time.
+- `Esc` or `×` closes the popup. An unpinned popup also closes when you click outside it.
 
-### Source, output & footer actions
+### Preset, model and quality
 
-- **Collapsible source**: Long inputs (over 70 characters or containing line breaks) open collapsed in the source box with an expand/collapse chevron so the output remains visible.
-- **Key nuances (`Ctrl+I`)**: Opens the Word Insights card for the translation—or, if you select a word or phrase inside the source or output box and press `Ctrl+I` (or right-click → **Phrase variants**), looks up nuances for that specific phrase. See [Alternatives & Word Insights](/docs/translation/alternatives-and-insights).
-- **Read aloud (speaker icon)**: Plays the translation using your configured Text-to-sound endpoint. Hold `Ctrl` (`Cmd` on macOS) and click to bypass the local sound cache and re-render fresh audio.
-- **SecretGuard banner**: If credentials or tokens are detected in your input, translation pauses with options to **Translate safely**, **Mask & translate**, **Clear**, or **Translate anyway**. See [SecretGuard](/docs/security-and-updates/secret-guard).
-- **Footer buttons**:
-  - **Translate (`Ctrl+Enter`)** / **Stop (`Esc`)**: Run or cancel translation. Editing the source text without context automatically triggers a debounced re-translation; when **Context** is active, edits wait for `Ctrl+Enter`.
-  - **Copy (`Ctrl+Shift+C`)**: Copies the translation to the clipboard (and closes the popup unless pinned).
-  - **Open in Hakata (`Ctrl+O`)**: Transfers the source, language pair, and translation (including cached insights) into the Main Window.
-  - **Paste to app** / **Paste to `<App>`** (`Ctrl+Shift+Enter`, or bare `Enter` when idle and focus is outside text boxes and pickers): Pastes the translation back into the originating application (or copies it when no target window is available).
+The built-in presets are **Default**, **Concise** (simple wording, natural style, asks for brevity), **Formal** and **Casual**. Your own [presets](/docs/translation/options-and-presets) are in the same list.
 
-### Quick Translate keyboard shortcuts
+Click the model name to use another model from any provider until the popup closes.
 
-On macOS, substitute `Cmd` for `Ctrl` in all in-popup shortcuts (`Cmd+W` also closes the popup).
+**Basic** (`Ctrl+1`), **Standard** (`Ctrl+2`) and **Best** (`Ctrl+3`) switch the quality tier. A **Quick** button (`Ctrl+0`) appears if Quick Translate has its own provider, model or reasoning effort.
+
+### Text and buttons
+
+Source text longer than 70 characters or with line breaks starts collapsed, so the translation stays visible. The arrow expands it.
+
+- `Ctrl+I` opens [**Key nuances**](/docs/translation/alternatives-and-insights) for the translation. Select a word or phrase first (in either box) to get **Phrase variants** for it, also available on right-click.
+- The speaker icon reads the translation aloud. `Ctrl`+click (`Cmd`+click on macOS) generates the audio again instead of using the cached one.
+- If [SecretGuard](/docs/security-and-updates/secret-guard) finds a secret, you choose **Translate safely**, **Mask & translate**, **Clear** or **Translate anyway**.
+- **Translate** (`Ctrl+Enter`) and **Stop** (`Esc`). Without context, the text is translated again shortly after you edit it. With context, press `Ctrl+Enter`.
+- **Copy** (`Ctrl+Shift+C`) copies the translation and closes an unpinned popup.
+- **Open in Hakata** (`Ctrl+O`) moves the text, languages, translation and loaded nuances to the main window.
+- **Paste to app** or **Paste to `<App>`** (`Ctrl+Shift+Enter`, or `Enter` when nothing is running and you aren't in a text box or list) pastes into the application you came from. If there is none, the translation is copied.
+
+### Shortcuts
+
+On macOS use `Cmd` instead of `Ctrl`. `Cmd+W` also closes the popup.
 
 | Shortcut | Action |
 | --- | --- |
-| `Ctrl+Enter` | Translate (or re-translate) |
-| `Ctrl+Shift+Enter` | Paste translation into the target app (or copy if no target app) |
-| `Enter` (when idle, outside text boxes/pickers) | Paste translation into the target app (or copy if no target app) |
-| `Ctrl+Shift+C` | Copy translation to clipboard |
-| `Ctrl+Shift+S` | Swap source and target languages |
-| `Ctrl+O` | Open in Hakata main window |
-| `Ctrl+K` | Move source text into **Context**, or open/focus Context |
-| `Ctrl+Shift+K` | Append source text to existing **Context** (**+ Context**) |
-| `Ctrl+I` | Open **Key nuances** (or **Phrase variants** for selected text) |
-| `Ctrl+0` | Switch to dedicated **Quick** model override (when configured) |
-| `Ctrl+1` / `Ctrl+2` / `Ctrl+3` | Switch to **Basic** / **Standard** / **Best** quality tier |
-| `Esc` | Cancel active translation, context translation, insights, or playback; otherwise close popup |
+| `Ctrl+Enter` | Translate |
+| `Ctrl+Shift+Enter` | Paste into the application, or copy if there is none |
+| `Enter` (when idle, outside text boxes and lists) | Same |
+| `Ctrl+Shift+C` | Copy the translation |
+| `Ctrl+Shift+S` | Swap languages |
+| `Ctrl+O` | Open in the main window |
+| `Ctrl+K` | Move the source text to context, or open context |
+| `Ctrl+Shift+K` | Add the source text to the context |
+| `Ctrl+I` | Key nuances, or variants for the selected phrase |
+| `Ctrl+0` | Quick model, if set up |
+| `Ctrl+1` / `Ctrl+2` / `Ctrl+3` | Basic / Standard / Best |
+| `Esc` | Stop translation, nuances or playback; otherwise close |
 
-## Independent language & model routing
+## Languages and models
 
-Quick Translate is decoupled from the main window so you can keep a fast, lightweight setup for quick lookups without altering your main workspace:
+### Settings → Quick Translate → Languages & preset
 
-### Languages & preset (**Settings → Quick Translate → Languages & preset**)
+- **Default target language:** **Follow main window** (default) or a language of your choice.
+- **Fallback language:** used when the text is already in the target language. **Auto (English / history)**, the default, picks one from your history or English.
+- **Default preset:** the preset the popup opens with.
 
-- **Default target language**: Set to **Follow main window** (default) or pick a dedicated target language. You can also toggle this on the fly from the popup using the bookmark icon next to the target picker.
-- **Fallback language**: Used when the captured text is already in your default target language. By default (**Auto (English / history)**), Hakata resolves a sensible second language from your history or English; you can also choose a fixed fallback language.
-- **Default preset**: Choose which preset (**Default**, **Concise**, **Formal**, **Casual**, or a saved user preset) Quick Translate opens with.
-- **Auto-detect language routing rules**: Configured under **Settings → Translation → Language routing rules**, these rules map a detected source language (or `*` **Any other language**) to a specific target. Use the **Apply in Quick Translate** toggle there to enable or disable routing rules independently of the main window. See [Languages & Routing](/docs/translation/languages-and-routing).
+[Language routing rules](/docs/translation/languages-and-routing) are set in **Settings → Translation**. Each rule picks a target for a detected source language, or for `*` (any other language). **Apply in Quick Translate** turns the rules on for the popup, independently of the main window.
 
-### Model & quality (**Settings → Quick Translate → Model & quality**)
+### Settings → Quick Translate → Model & quality
 
-- **Quality tier**: Choose Quick Translate's default tier (**Basic**, **Standard**, or **Best**; defaults to **Standard**).
-- **Dedicated `Quick` slot (Provider / Model / Reasoning effort)**: Optionally assign a specific provider, fast model, and reasoning effort just for Quick Translate. When any of these three fields is filled in, a dedicated **Quick** tier button (`Ctrl+0`) appears in the popup and becomes active on launch. Any field left empty inherits from Quick Translate's selected quality tier. See [Models & Quality Tiers](/docs/translation/models-and-tiers).
+- **Quality tier:** **Basic**, **Standard** (default) or **Best**.
+- **Provider**, **Model** and **Reasoning effort** for the `Quick` slot: a separate, usually faster, model just for Quick Translate. If any of the three is filled in, the **Quick** button (`Ctrl+0`) appears and is selected when the popup opens. Empty fields are taken from the quality tier above. See [Models & Tiers](/docs/translation/models-and-tiers).

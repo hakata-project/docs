@@ -1,90 +1,85 @@
 ---
 title: Alternatives & Word Insights
 sidebar_position: 6
-description: Compare alternative translations, inspect inline Word Insights, preview and swap phrase nuances, rewrite surrounding grammar with AI, and save terms to your glossary.
+description: Other versions of the whole translation, and other wordings for single words and phrases.
 ---
 
 # Alternatives & Word Insights
 
-After a translation finishes, Hakata gives you two extra ways to explore wording without re-typing your prompt: **Alternative translations** (whole-text variations) and **Key nuances / Word insights** (phrase-level variants, explanations, and smart substitutions).
+Once a text is translated, you can ask for other versions of all of it (**Alternative translations**) or of single words (**Key nuances**, also called Word insights).
 
 ## Alternative translations
 
-Click the **Alternative translations** button in the Translation pane toolbar to request distinct phrasings of the entire text (requires a finished, non-outdated translation).
+Click **Alternative translations** in the translation toolbar. The translation has to be finished and not outdated.
 
 ![Alternative translations card](/img/docs/en/alternatives.webp)
 
-- **Count (`1–5`, default `3`):** Set how many alternatives to request each time in **Settings → Translation → Alternatives count**.
-- **Source style note & explanations:** The card summarizes the style of the source text and gives a brief explanation of what changed in each alternative.
-- **Diff toggle:** Turn on **Diff** in the card header to highlight words added or removed relative to the original translation.
-- **Apply & Copy:** Click **Apply** on any row to replace the translation (the active row displays **In use** and is undoable with `Ctrl+Z`), or click the copy icon to copy a single alternative.
-- **`+ More`:** Requests another batch of non-duplicate alternatives and appends them to the list.
-- **History preservation:** By default (**Settings → General → Keep alternatives & insights**), loaded alternatives are stored with the history entry so restoring it later brings them back at zero extra tokens.
+- The number of versions (1 to 5, 3 by default) is set in **Settings → Translation → Alternatives count**.
+- The card describes the style of the source and explains what each version does differently.
+- **Diff** highlights words added or removed compared with the model's original translation.
+- **Apply** replaces the translation (the row shows **In use**, `Ctrl+Z` undoes it). The copy icon copies one version.
+- **+ More** adds more versions without repeats.
 
-## Key nuances (Word insights)
+Loaded versions are saved in history, so reopening an entry costs no tokens (**Settings → General → Keep alternatives & insights**, on by default).
 
-**Word insights** highlights words or phrases that carry nuance, idiom, or register choices and gives you instant, grammatically inflected replacements.
+## Key nuances
 
-### Automatic vs. on-demand loading
+Word insights underlines words and phrases where the choice matters (nuance, idiom, register) and offers replacements in the right grammatical form.
 
-- **Key nuances button (`Ctrl+I`):** Click the lightbulb icon in the Translation toolbar—or press `Ctrl+I` (`Cmd+I` on macOS) with no text selected—to scan the full translation and open the **Key nuances** overview card. When insights are already cached for the current translation, a small status dot appears on the lightbulb icon (highlighted when you have applied edits).
-- **Auto-load (off by default):** You can enable **Auto-load word insights** in **Settings → Translation** so short translations (up to `400` characters by default) are quietly scanned and underlined in the background. After you manually swap a word variant for the first time, Hakata also offers once via an inline prompt (*"Underline such words automatically?"*) to turn this on.
+Click the lightbulb in the translation toolbar, or press `Ctrl+I` (`Cmd+I` on macOS) with nothing selected. A dot on the lightbulb means they are already loaded (highlighted if you have applied changes).
 
-### Working with underlined phrases & the popover
+To have them load by themselves for short texts (up to 400 characters), turn on **Auto-load word insights** in **Settings → Translation**. Hakata also offers this once after your first word replacement (*"Underline such words automatically?"*).
+
+### Underlined phrases
 
 ![Popover with variants for one word](/img/docs/en/word-popover.webp)
 
-When Word Insights are loaded, key phrases in the Translation pane are underlined:
+Hold the pointer over an underlined phrase to see its variants. The popup closes shortly after you move away, unless you move onto it. `Ctrl`+click (`Cmd`+click) pins it, and you can drag it by the handle (double-click the handle to reset).
 
-- **Hover preview:** Rest the pointer over an underlined phrase (`260 ms` delay) to open the floating nuance popover. Moving away closes it after `400 ms`, unless you move onto the card or interact with it.
-- **Pin the popover (`Ctrl+Click`):** Hold `Ctrl` (`Cmd` on macOS) and click an underlined phrase to pin the popover open. You can drag the popover by its handle (double-click the handle to reset position).
-- **Hovering / keyboard preview:** Moving over or arrowing through variants previews the substitution live in the Translation pane without altering your undo history until you apply one.
-- **Click or press `1`–`9` / `Enter`:** Applies the selected variant in place. If the identical word appears multiple times in the translation and wasn't disambiguated yet, Hakata highlights all occurrences and asks you to click the exact one to replace.
-- **Revert (`Backspace`):** Restores that single word back to its original translated wording (also available via the **Revert** button in the popover footer or overview card).
-- **Other popover keys:** `Up`/`Down` moves between variants, `Left`/`Right` steps to the previous or next loaded word, and `Esc` closes the popover.
+| Key | Action |
+| --- | --- |
+| Pointer or arrows over a variant | Preview in the text, nothing changes yet |
+| Click, `1`–`9` or `Enter` | Apply the variant |
+| `Up` / `Down` | Move between variants |
+| `Left` / `Right` | Previous or next word |
+| `Backspace` | Restore the original word (also the **Revert** button) |
+| `Esc` | Close |
 
-### Selecting any word or phrase (`Variants` pill & `Ctrl+I`)
+If the same word occurs several times and it isn't clear which one you mean, all are highlighted and you click the right one.
 
-Want alternatives for a specific word or phrase that wasn't underlined?
+### Any word or phrase
 
-1. Select any word or short phrase (up to **`160` characters**, single line) in either the **Source** or **Translation** pane.
-2. Click the floating **`Variants`** pill that appears under your selection, right-click and choose **Phrase variants**, or press `Ctrl+I` (`Cmd+I` on macOS).
-3. If the phrase is already cached in loaded insights, the pill shows `Variants (N)` and opens instantaneously at `0` extra tokens; otherwise Hakata queries your insights model for that exact span.
+1. Select up to 160 characters on one line, in the source or the translation.
+2. Click the **Variants** button under the selection, choose **Phrase variants** on right-click, or press `Ctrl+I`.
 
-:::note[Same-pane selection vs. `Ctrl+I`]
-Pressing `Ctrl+I` with your caret inside an already-underlined phrase opens that phrase's popover at `0` extra tokens. Pressing `Ctrl+I` with a custom selection inspects that selection. Pressing `Ctrl+I` elsewhere toggles the **Key nuances** overview card.
-:::
+If the phrase is already loaded, the button shows `Variants (N)` and opens at once without using tokens. Otherwise the model is asked about that phrase.
 
-### More actions (`⋯` menu) in the popover
+`Ctrl+I` with the cursor inside an underlined phrase opens its popup. With nothing selected and the cursor elsewhere, it opens or closes the **Key nuances** card.
 
-Click **`⋯`** in the top-right corner of the nuance popover for deeper actions:
+### The ⋯ menu
 
-- **Save to glossary:** Pin any variant as a permanent `Translate as` rule for the current language pair.
-- **Copy:** Copy an individual variant to the clipboard.
-- **Keep word untranslated:** Add a `Do not translate` rule for the source term to your [Glossary](/docs/translation/glossary).
-- **More formal / More casual / Shorter:** Request additional steered variants (or click **`+ More`** in the popover footer for general alternatives).
-- **Adjust phrase with AI:** Available after you apply a variant—asks the translation model to adjust surrounding grammar, gender, articles, capitalization, or word order around the swapped phrase.
-- **All nuances (`N`) / Refresh:** Switch to the full **Key nuances** overview card or re-scan the translation.
+- **Save to glossary:** saves a variant as a **Translate as** rule.
+- **Keep word untranslated:** adds a **Do not translate** rule to the [glossary](/docs/translation/glossary).
+- **Copy:** copies a variant.
+- **More formal**, **More casual**, **Shorter:** asks for variants of that kind. **+ More** asks for general ones.
+- **Adjust phrase with AI:** after applying a variant, the model fixes the grammar around it (gender, articles, capitals, word order).
+- **All nuances (N)** / **Refresh:** opens the full card, or scans the translation again.
 
-### Key nuances overview card
+### Key nuances card
 
 ![Key nuances overview card](/img/docs/en/nuances.webp)
 
-When open at the bottom of the Translation pane, the **Key nuances** card lists every analyzed word with its source term, original vs. current wording, nuance category badge, glossary badge, contextual note, and clickable variant chips:
+The card under the translation lists every analyzed word with the source term, the original and current wording, labels, a note and variants. Click the source term or the current phrase to find it in the text. Click a variant to apply it, the tune icon to open the popup, or **Revert** to restore the word.
 
-- Click the **source term** to highlight and jump to it in the Source pane.
-- Click the **current phrase chip** to highlight and jump to it in the Translation pane.
-- Click any **variant chip** to apply it, click the **tune** icon to open that word in the popover, or click **Revert** to restore that word.
+## Settings
 
-## Settings → Translation → Word insights
+Under **Settings → Translation**:
 
-Customize Word Insights behavior under **Settings → Translation**:
-
-| Setting | Default | Details |
+| Setting | Default | Notes |
 | --- | --- | --- |
-| **Auto-load word insights** | Off | Quietly underline key nuances in short Main Window translations. |
-| **Max source length for auto-load** | `400` chars | Skips auto-load on longer inputs (`0` disables). |
-| **Provider / Model / Reasoning effort** | Same as the translation | Optional dedicated route for Word Insights in both Main Window and Quick Translate. Note that **Adjust phrase with AI** always uses the translation model. |
-| **Maximum words to analyze** | `4` (`1–6`) | How many nuanced words or phrases to extract per full scan. |
-| **Variants per word** | `3` (`2–5`) | How many variants to suggest per word or phrase. |
-| **Explanation language** | `UI language` | Language for categories, notes, and explanations across **Word insights** and **Alternative translations**: `UI language`, `Source language`, `Target language`, or `English`. |
+| **Auto-load word insights** | Off | Underlines words in short texts in the main window |
+| **Max source length for auto-load** | `400` | Longer texts are skipped. `0` turns auto-load off |
+| **Provider / Model / Reasoning effort** | Same as translation | A separate model for Word Insights, used in the main window and Quick Translate. **Adjust phrase with AI** always uses the translation model |
+| **Maximum words to analyze** | `4` (1 to 6) | Words per scan |
+| **Variants per word** | `3` (2 to 5) | |
+| **Explanation language** | **UI language** | Or **Source language**, **Target language**, **English**. Also applies to alternative translations |

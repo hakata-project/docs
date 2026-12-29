@@ -4,11 +4,11 @@
     "description": "Tag for Providers capability card"
   },
   "homepage.capabilities.providers.title": {
-    "message": "使用您自己的 OpenAI 兼容 API",
+    "message": "自己的 API 或本地模型",
     "description": "Title for Providers capability card"
   },
   "homepage.capabilities.providers.description": {
-    "message": "连接 OpenAI、OpenRouter、Gemini、DeepSeek、本地 Ollama 或 LM Studio，或任意 /chat/completions 接口。为不同质量档位分别指定不同的提供商和模型。",
+    "message": "可连接 OpenAI、OpenRouter、Gemini、DeepSeek、Ollama、LM Studio 或其他支持 /chat/completions 的服务器。每个质量档位可以使用不同的提供商和模型。",
     "description": "Description for Providers capability card"
   },
   "homepage.capabilities.providers.linkLabel": {
@@ -20,11 +20,11 @@
     "description": "Tag for Workspace capability card"
   },
   "homepage.capabilities.workspace.title": {
-    "message": "备选译文、词汇解析与差异对比",
+    "message": "修改译文",
     "description": "Title for Workspace capability card"
   },
   "homepage.capabilities.workspace.description": {
-    "message": "对比多达五个备选表达方案，就地查看带下划线标注的词语细微差别，让模型微调短语，或运行带差异高亮的回译验证。",
+    "message": "最多可获取五个其他译法，查看下划线词语的替换说法，让模型调整短语，或通过回译检查意思。",
     "description": "Description for Workspace capability card"
   },
   "homepage.capabilities.workspace.linkLabel": {
@@ -36,11 +36,11 @@
     "description": "Tag for Quick Translate capability card"
   },
   "homepage.capabilities.quickTranslate.title": {
-    "message": "随时随地即选即译",
+    "message": "在任何应用中翻译",
     "description": "Title for Quick Translate capability card"
   },
   "homepage.capabilities.quickTranslate.description": {
-    "message": "通过全局热键（Ctrl+Alt+T）或双击 Ctrl+C 唤起光标旁的紧凑弹窗或直接粘贴译文。抓取周围文本作为上下文（Ctrl+Alt+J），精准生成多语言回复。",
+    "message": "按 Ctrl+Alt+T 或连按两次 Ctrl+C，所选文本的译文会显示在弹窗中，或直接替换原文。按 Ctrl+Alt+J 可把要回复的消息设为上下文。",
     "description": "Description for Quick Translate capability card"
   },
   "homepage.capabilities.quickTranslate.linkLabel": {
@@ -52,11 +52,11 @@
     "description": "Tag for Control capability card"
   },
   "homepage.capabilities.control.title": {
-    "message": "155 种语言、预设与术语表",
+    "message": "语言、预设和术语表",
     "description": "Title for Control capability card"
   },
   "homepage.capabilities.control.description": {
-    "message": "支持 155 种语言并具备自动检测与语言路由规则。将语气、正式度和上下文保存为预设（Ctrl+1–9），并通过分语言对术语表统一专有名词译法。",
+    "message": "支持 155 种语言、自动检测和目标语言规则。语气和上下文可保存为预设（Ctrl+1–9），术语表保证用词一致。",
     "description": "Description for Control capability card"
   },
   "homepage.capabilities.control.linkLabel": {
@@ -72,7 +72,7 @@
     "description": "Title for Speech capability card"
   },
   "homepage.capabilities.speech.description": {
-    "message": "通过 /audio/transcriptions 进行单次最长 5 分钟的语音转写，或通过 /audio/speech 朗读译文，并支持加密本地音频缓存和音频文件导出。",
+    "message": "每次最长可听写 5 分钟，可朗读译文并保存为音频文件。保存的音频会加密。",
     "description": "Description for Speech capability card"
   },
   "homepage.capabilities.speech.linkLabel": {
@@ -84,11 +84,11 @@
     "description": "Tag for Privacy capability card"
   },
   "homepage.capabilities.privacy.title": {
-    "message": "SecretGuard 与加密存储",
+    "message": "SecretGuard 与加密",
     "description": "Title for Privacy capability card"
   },
   "homepage.capabilities.privacy.description": {
-    "message": "零网络请求的本地扫描器会在数据离开本机前检测 API 密钥、令牌与凭据。设置、历史记录与缓存音频均采用 AES-256-GCM 加密保存。",
+    "message": "发送前，Hakata 会在本机检查文本中是否含有密钥、令牌和密码。设置、历史记录和音频使用 AES-256-GCM 加密。",
     "description": "Description for Privacy capability card"
   },
   "homepage.capabilities.privacy.linkLabel": {
@@ -104,7 +104,7 @@
     "description": "Windows platform system requirement"
   },
   "homepage.platforms.windows.details": {
-    "message": "提供支持自动就地更新的独立 Velopack 安装程序（Hakata-win-Setup.exe）及便携式 .zip 压缩包。无需安装 .NET 运行时或管理员权限。",
+    "message": "安装版（Hakata-win-Setup.exe）会自动更新，另有便携版 .zip。无需安装 .NET，也不需要管理员权限。",
     "description": "Windows platform details"
   },
   "homepage.platforms.windows.linkLabel": {
@@ -120,7 +120,7 @@
     "description": "Linux platform system requirement"
   },
   "homepage.platforms.linux.details": {
-    "message": "自包含且支持自动更新的 AppImage 包。内置原生 Wayland 支持，集成 KDE Plasma 6 KWin 并自带 GNOME 49/50 Shell 扩展。",
+    "message": "可自动更新的 AppImage。支持 X11 和 Wayland，适配 KDE Plasma 6，并为 GNOME 49/50 提供扩展。",
     "description": "Linux platform details"
   },
   "homepage.platforms.linux.linkLabel": {
@@ -136,7 +136,7 @@
     "description": "macOS platform system requirement"
   },
   "homepage.platforms.macos.details": {
-    "message": "提供自包含 .pkg 安装程序及 -Portable.zip 压缩包，支持原生 CoreAudio 语音、钥匙串保护加密以及贴合 Cmd 习惯的快捷键操作。",
+    "message": "提供 .pkg 安装程序和便携版 .zip。语音使用 CoreAudio，密钥保存在钥匙串中，快捷键使用 Cmd。",
     "description": "macOS platform details"
   },
   "homepage.platforms.macos.linkLabel": {
@@ -168,7 +168,7 @@
     "description": "The homepage HTML title"
   },
   "homepage.meta.description": {
-    "message": "Hakata 用户指南：一款支持接入您自己的 OpenAI 兼容 API 或本地模型的跨平台桌面文本翻译工具。",
+    "message": "Hakata 使用指南。Hakata 是一款桌面翻译工具，可使用您自己的 OpenAI 兼容 API 或本地模型。",
     "description": "The homepage meta description"
   },
   "homepage.hero.badge.byom": {
@@ -180,11 +180,11 @@
     "description": "Supported operating systems badge"
   },
   "homepage.hero.title": {
-    "message": "由您掌控的桌面文本翻译。",
+    "message": "用您选择的模型进行桌面翻译。",
     "description": "Hero main heading"
   },
   "homepage.hero.lead": {
-    "message": "Hakata 是基于 Avalonia UI 和 .NET 10 构建的跨平台桌面翻译应用。可连接 OpenAI、OpenRouter、Gemini、DeepSeek、本地 Ollama 或 LM Studio，或任意兼容 OpenAI 的 {endpoint} 服务——无强制订阅，无按词加价。",
+    "message": "Hakata 是适用于 Windows、Linux 和 macOS 的翻译工具。可连接 OpenAI、OpenRouter、Gemini、DeepSeek、Ollama、LM Studio 或任何兼容 OpenAI 的 {endpoint} 服务器。无需订阅，也不按词加价。",
     "description": "Hero lead paragraph"
   },
   "homepage.hero.cta.docs": {
@@ -200,7 +200,7 @@
     "description": "Hero download CTA"
   },
   "homepage.hero.meta": {
-    "message": "本地优先的加密历史记录、发送前 SecretGuard 扫描、快速翻译悬浮窗、语音听写及多配置文件隔离。",
+    "message": "加密的历史记录、发送前的敏感信息检查、快速翻译、语音听写和独立的配置文件。",
     "description": "Hero summary feature line"
   },
   "homepage.hero.quickLinks.ariaLabel": {
@@ -240,35 +240,35 @@
     "description": "Alt text for light theme workspace screenshot"
   },
   "homepage.capabilities.eyebrow": {
-    "message": "核心功能",
+    "message": "功能",
     "description": "Core capabilities section eyebrow"
   },
   "homepage.capabilities.title": {
-    "message": "专为日常阅读、写作与快速回复而打造",
+    "message": "可以做什么",
     "description": "Core capabilities section title"
   },
   "homepage.capabilities.subtitle": {
-    "message": "Hakata 的每一项工作流都围绕您对模型、语气、术语及本地数据的完全掌控而设计。",
+    "message": "每张卡片都链接到对应的文档页面。",
     "description": "Core capabilities section subtitle"
   },
   "homepage.platforms.eyebrow": {
-    "message": "跨平台支持",
+    "message": "下载",
     "description": "Cross-platform section eyebrow"
   },
   "homepage.platforms.title": {
-    "message": "面向桌面系统的独立打包版本",
+    "message": "Windows、Linux 和 macOS",
     "description": "Cross-platform section title"
   },
   "homepage.platforms.subtitle": {
-    "message": "预构建安装包已包含运行时环境，无需单独配置 .NET 即可安装或运行 Hakata。",
+    "message": "无需安装 .NET。",
     "description": "Cross-platform section subtitle"
   },
   "homepage.bottomCta.title": {
-    "message": "准备好配置您的第一个提供商了吗？",
+    "message": "开始使用",
     "description": "Bottom CTA heading"
   },
   "homepage.bottomCta.body": {
-    "message": "按操作系统查看安装指南，跟随三步配置向导完成初始化，或查阅完整的快捷键与故障排除参考。",
+    "message": "安装 Hakata 并完成三步设置向导。快捷键和故障排除另有专门页面。",
     "description": "Bottom CTA description"
   },
   "homepage.bottomCta.install": {

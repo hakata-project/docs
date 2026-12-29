@@ -4,11 +4,11 @@
     "description": "Tag for Providers capability card"
   },
   "homepage.capabilities.providers.title": {
-    "message": "Ваш собственный OpenAI-совместимый API",
+    "message": "Свой API или локальная модель",
     "description": "Title for Providers capability card"
   },
   "homepage.capabilities.providers.description": {
-    "message": "Подключайте OpenAI, OpenRouter, Gemini, DeepSeek, локальные Ollama или LM Studio, либо любую конечную точку /chat/completions. Назначайте разных провайдеров и модели для каждого уровня качества.",
+    "message": "Подключите OpenAI, OpenRouter, Gemini, DeepSeek, Ollama, LM Studio или любой другой сервер с /chat/completions. Каждому уровню качества можно назначить своего провайдера и модель.",
     "description": "Description for Providers capability card"
   },
   "homepage.capabilities.providers.linkLabel": {
@@ -20,11 +20,11 @@
     "description": "Tag for Workspace capability card"
   },
   "homepage.capabilities.workspace.title": {
-    "message": "Альтернативные переводы, разбор слов и отличия",
+    "message": "Доработка перевода",
     "description": "Title for Workspace capability card"
   },
   "homepage.capabilities.workspace.description": {
-    "message": "Сравнивайте до пяти вариантов перевода, изучайте нюансы подчёркнутых слов на месте, просите модель подправить фразу или запускайте обратный перевод с подсветкой отличий.",
+    "message": "Запросите до пяти других вариантов, посмотрите замены для подчёркнутых слов, попросите модель поправить фразу или переведите текст обратно, чтобы проверить смысл.",
     "description": "Description for Workspace capability card"
   },
   "homepage.capabilities.workspace.linkLabel": {
@@ -36,11 +36,11 @@
     "description": "Tag for Quick Translate capability card"
   },
   "homepage.capabilities.quickTranslate.title": {
-    "message": "Перевод из любого приложения",
+    "message": "Перевод в любой программе",
     "description": "Title for Quick Translate capability card"
   },
   "homepage.capabilities.quickTranslate.description": {
-    "message": "Вызывайте компактное окно у курсора или прямую вставку глобальной горячей клавишей (Ctrl+Alt+T) или двойным Ctrl+C. Захватывайте окружающий текст как контекст (Ctrl+Alt+J) для точных ответов.",
+    "message": "Нажмите Ctrl+Alt+T или дважды Ctrl+C: перевод выделенного текста появится в окне у курсора или вставится вместо него. Ctrl+Alt+J берёт сообщение, на которое вы отвечаете, как контекст.",
     "description": "Description for Quick Translate capability card"
   },
   "homepage.capabilities.quickTranslate.linkLabel": {
@@ -52,11 +52,11 @@
     "description": "Tag for Control capability card"
   },
   "homepage.capabilities.control.title": {
-    "message": "155 языков, пресеты и глоссарий",
+    "message": "Языки, пресеты и глоссарий",
     "description": "Title for Control capability card"
   },
   "homepage.capabilities.control.description": {
-    "message": "Выбирайте из 155 языков с автоматическим определением и правилами маршрутизации. Сохраняйте тон, официальность и контекст в пресеты (Ctrl+1–9) и закрепляйте терминологию в глоссариях для языковых пар.",
+    "message": "155 языков с автоопределением и правилами выбора языка перевода. Тон и контекст сохраняются в пресеты (Ctrl+1–9), а глоссарий следит за единством терминов.",
     "description": "Description for Control capability card"
   },
   "homepage.capabilities.control.linkLabel": {
@@ -72,7 +72,7 @@
     "description": "Title for Speech capability card"
   },
   "homepage.capabilities.speech.description": {
-    "message": "Записывайте до 5 минут за раз через /audio/transcriptions или прослушивайте переводы через /audio/speech с зашифрованным локальным кэшем аудио и экспортом в аудиофайл.",
+    "message": "Диктуйте до 5 минут за раз, слушайте переводы и сохраняйте их в аудиофайлы. Сохранённое аудио шифруется.",
     "description": "Description for Speech capability card"
   },
   "homepage.capabilities.speech.linkLabel": {
@@ -84,11 +84,11 @@
     "description": "Tag for Privacy capability card"
   },
   "homepage.capabilities.privacy.title": {
-    "message": "SecretGuard и зашифрованное хранилище",
+    "message": "SecretGuard и шифрование",
     "description": "Title for Privacy capability card"
   },
   "homepage.capabilities.privacy.description": {
-    "message": "Локальный сканер без сетевых запросов обнаруживает API-ключи, токены и учётные данные до отправки с вашего устройства. Настройки, история и кэш аудио шифруются с помощью AES-256-GCM.",
+    "message": "Перед отправкой Hakata на вашем компьютере проверяет, нет ли в тексте ключей, токенов и паролей. Настройки, история и аудио шифруются AES-256-GCM.",
     "description": "Description for Privacy capability card"
   },
   "homepage.capabilities.privacy.linkLabel": {
@@ -104,7 +104,7 @@
     "description": "Windows platform system requirement"
   },
   "homepage.platforms.windows.details": {
-    "message": "Автономный установщик Velopack (Hakata-win-Setup.exe) с автоматическим обновлением на месте или портативный .zip-архив. Установка среды .NET и права администратора не требуются.",
+    "message": "Установленная из Hakata-win-Setup.exe версия обновляется сама. Есть и портативный .zip. Ни .NET, ни права администратора не нужны.",
     "description": "Windows platform details"
   },
   "homepage.platforms.windows.linkLabel": {
@@ -120,7 +120,7 @@
     "description": "Linux platform system requirement"
   },
   "homepage.platforms.linux.details": {
-    "message": "Автономный и самообновляемый образ AppImage. Включает нативную поддержку Wayland с интеграцией KDE Plasma 6 KWin и встроенным расширением оболочки GNOME 49/50.",
+    "message": "AppImage, который обновляется сам. Работает на X11 и Wayland, поддерживает KDE Plasma 6, для GNOME 49/50 есть расширение.",
     "description": "Linux platform details"
   },
   "homepage.platforms.linux.linkLabel": {
@@ -136,7 +136,7 @@
     "description": "macOS platform system requirement"
   },
   "homepage.platforms.macos.details": {
-    "message": "Автономные установщики .pkg и архивы -Portable.zip с нативной обработкой речи CoreAudio, шифрованием под защитой Связки ключей и удобными сочетаниями клавиш Cmd.",
+    "message": "Установщик .pkg или портативный .zip. Звук работает через CoreAudio, ключи хранятся в Связке ключей, сочетания клавиш используют Cmd.",
     "description": "macOS platform details"
   },
   "homepage.platforms.macos.linkLabel": {
@@ -168,7 +168,7 @@
     "description": "The homepage HTML title"
   },
   "homepage.meta.description": {
-    "message": "Руководство пользователя Hakata — кроссплатформенного настольного переводчика текста на базе вашего собственного OpenAI-совместимого API или локальных моделей.",
+    "message": "Руководство по Hakata, переводчику текста, который работает с вашим OpenAI-совместимым API или локальной моделью.",
     "description": "The homepage meta description"
   },
   "homepage.hero.badge.byom": {
@@ -180,11 +180,11 @@
     "description": "Supported operating systems badge"
   },
   "homepage.hero.title": {
-    "message": "Настольный перевод текста на ваших условиях.",
+    "message": "Переводчик, который работает с вашей моделью.",
     "description": "Hero main heading"
   },
   "homepage.hero.lead": {
-    "message": "Hakata — это кроссплатформенный настольный переводчик на базе Avalonia UI и .NET 10. Подключите его к OpenAI, OpenRouter, Gemini, DeepSeek, локальным Ollama или LM Studio, либо к любому OpenAI-совместимому серверу {endpoint} — без навязанных подписок и наценок за каждое слово.",
+    "message": "Hakata переводит тексты в Windows, Linux и macOS. Подключите её к OpenAI, OpenRouter, Gemini, DeepSeek, Ollama, LM Studio или любому OpenAI-совместимому серверу {endpoint}. Без подписки и наценки за слова.",
     "description": "Hero lead paragraph"
   },
   "homepage.hero.cta.docs": {
@@ -200,7 +200,7 @@
     "description": "Hero download CTA"
   },
   "homepage.hero.meta": {
-    "message": "Локальная зашифрованная история, проверка SecretGuard перед отправкой, оверлей Быстрого перевода, голосовой ввод и изоляция профилей.",
+    "message": "Зашифрованная история, проверка на секреты перед отправкой, быстрый перевод, диктовка и отдельные профили.",
     "description": "Hero summary feature line"
   },
   "homepage.hero.quickLinks.ariaLabel": {
@@ -240,35 +240,35 @@
     "description": "Alt text for light theme workspace screenshot"
   },
   "homepage.capabilities.eyebrow": {
-    "message": "Основные возможности",
+    "message": "Возможности",
     "description": "Core capabilities section eyebrow"
   },
   "homepage.capabilities.title": {
-    "message": "Создано для повседневного чтения, письма и быстрых ответов",
+    "message": "Что умеет Hakata",
     "description": "Core capabilities section title"
   },
   "homepage.capabilities.subtitle": {
-    "message": "Каждый сценарий работы в Hakata построен вокруг полного контроля над моделями, тоном, терминологией и локальными данными.",
+    "message": "Каждая карточка ведёт на свою страницу документации.",
     "description": "Core capabilities section subtitle"
   },
   "homepage.platforms.eyebrow": {
-    "message": "Кроссплатформенность",
+    "message": "Загрузка",
     "description": "Cross-platform section eyebrow"
   },
   "homepage.platforms.title": {
-    "message": "Автономные сборки для настольных систем",
+    "message": "Windows, Linux и macOS",
     "description": "Cross-platform section title"
   },
   "homepage.platforms.subtitle": {
-    "message": "Готовые пакеты уже включают среду выполнения, поэтому вы можете установить или запустить Hakata без отдельной настройки .NET.",
+    "message": "Устанавливать .NET не нужно.",
     "description": "Cross-platform section subtitle"
   },
   "homepage.bottomCta.title": {
-    "message": "Готовы настроить своего первого провайдера?",
+    "message": "С чего начать",
     "description": "Bottom CTA heading"
   },
   "homepage.bottomCta.body": {
-    "message": "Следуйте руководству по установке для вашей ОС, пройдите трёхшаговый мастер настройки или изучите полные справочники по горячим клавишам и устранению неполадок.",
+    "message": "Установите Hakata и пройдите мастер настройки из трёх шагов. Для горячих клавиш и неполадок есть отдельные страницы.",
     "description": "Bottom CTA description"
   },
   "homepage.bottomCta.install": {

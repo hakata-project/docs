@@ -1,89 +1,73 @@
 ---
 title: 快捷键
 sidebar_position: 1
-description: Hakata 主窗口、快速翻译弹窗、全局热键、设置对话框及 macOS 修饰键映射的完整快捷键参考。
+description: 主窗口、快速翻译、全局触发器和设置窗口的全部快捷键。
 ---
 
 # 快捷键
 
-Hakata 在主窗口、快速翻译弹窗、全局系统触发以及设置对话框中均支持完整的键盘导航。您也可以随时点击主窗口顶部栏的键盘图标查看内置快捷键速查表。
+主窗口顶部的键盘按钮会显示主要的快捷键。
 
-## macOS 修饰键映射
+在 macOS 上，应用内快捷键用 `Cmd` 代替 `Ctrl`。两个全局热键例外：它们用 `Ctrl+Option`，以免和系统快捷键冲突。
 
-在 **macOS** 上，所有应用内快捷键均以 **`Cmd`（`⌘`）** 替代 `Ctrl`：
+## 全局
 
-- 例如，**翻译**为 `Cmd+Enter`，**设置**为 `Cmd+,`，在主窗口或设置对话框中**关闭窗口**为 `Cmd+W`（当开启 **关闭窗口时隐藏到菜单栏** 时，`Cmd+Q` 用于彻底退出应用）。
-- **例外——全局热键：** macOS 上的两个默认系统级全局热键使用 **`Ctrl+Option`**（`Ctrl+Option+T` 与 `Ctrl+Option+J`），而不是 `Cmd`，以避免与标准 macOS 应用快捷键冲突。您可以在 **设置 → 快速翻译** 中自由修改它们。
-
----
-
-## 全局热键与双击复制
-
-全局触发器可在 Windows、Linux（X11 与 Wayland 门户）以及 macOS 的任意应用中工作。请在 **设置 → 快速翻译** 中配置或关闭它们。
+在任何应用中都有效。在 **设置 → 快速翻译** 中修改。
 
 | Windows / Linux | macOS | 操作 |
 | --- | --- | --- |
-| `Ctrl+Alt+T` | `Ctrl+Option+T` | 打开**快速翻译**（捕获选中文本或打开弹窗） |
-| `Ctrl+Alt+J` *（Wayland 上默认关闭）* | `Ctrl+Option+J` | 将选中文本捕获为快速翻译的**上下文**；若未选中任何内容，则继续下一条回复 |
-| 连按两次 `Ctrl+C`（`80–800 ms`） | 连按两次 `Cmd+C`（`40–800 ms`） | 通过双击复制触发**快速翻译** |
+| `Ctrl+Alt+T` | `Ctrl+Option+T` | 带着选中的文本打开快速翻译 |
+| `Ctrl+Alt+J` | `Ctrl+Option+J` | 把选中内容作为上下文。什么都没选中时，打开快速翻译，以便输入上下文或下一条回复 |
+| 按两次 `Ctrl+C`（`80–800 ms`） | 按两次 `Cmd+C`（`40–800 ms`） | 打开快速翻译 |
 
-:::note[Wayland 上下文快捷键默认值]
-在原生 Linux Wayland 会话中，注册全局快捷键会触发桌面系统确认弹窗。因此，在您于 **设置 → 快速翻译** 中手动指定之前，Wayland 上的**上下文快捷键**默认为空（**已关闭**）。在不支持 Global Shortcuts 门户的合成器上，请将桌面快捷键直接绑定到 `hakata --quick-translate`。详情见 [Wayland 与 macOS 配置](/docs/quick-translate/wayland-and-macos)。
-:::
+在 Wayland 上，`Ctrl+Alt+J` 在你指定之前是关闭的。如果你的合成器没有全局快捷键门户，请把一个快捷键[绑定](/docs/quick-translate/wayland-and-macos)到 `hakata --quick-translate`。
 
----
-
-## 主窗口快捷键
+## 主窗口
 
 | Windows / Linux | macOS | 操作 |
 | --- | --- | --- |
-| `Ctrl+Enter` | `Cmd+Enter` | 在主窗口任意位置触发翻译源文本 |
-| `Ctrl+K` | `Cmd+K` | 聚焦源输入框 |
-| `Ctrl+N` | `Cmd+N` | 新建翻译（清空原文、译文及当前条目，并聚焦源输入框） |
-| `Ctrl+Shift+V` | `Cmd+Shift+V` | 将剪贴板文本粘贴到源输入框 |
-| `Ctrl+Shift+C` | `Cmd+Shift+C` | 复制完整译文到剪贴板（`Ctrl+C` / `Cmd+C` 复制选中的部分文本） |
-| `Ctrl+Shift+S` | `Cmd+Shift+S` | 互换源语言与目标语言（可用时自动采用检测到的源语言） |
-| `Ctrl+B` | `Cmd+B` | 切换历史侧边栏 |
-| `Ctrl+1` … `Ctrl+9` | `Cmd+1` … `Cmd+9` | 选择预设 `1`–`9`（主键盘数字或小键盘均可） |
-| `Ctrl+P` | `Cmd+P` | 切换到下一个已保存的预设 |
-| `Ctrl+Shift+Q` | `Cmd+Shift+Q` | 打开**快速翻译**弹窗 |
-| `Ctrl+I` | `Cmd+I` | 打开**关键细微差别**（词汇解析），或查看所选短语的替换变体 |
-| `Ctrl+,` | `Cmd+,` | 打开**设置** |
-| `Delete` | `Delete` | 删除历史侧边栏中选中的记录 |
-| `Ctrl+点击` *（朗读按钮）* | `Cmd+点击` *（朗读按钮）* | 绕过本地音频缓存，向提供商重新生成朗读语音 |
-| `Alt+S` *（选择器内）* | `Option+S` *（选择器内）* | 收藏或取消收藏当前高亮的语言或模型行 |
-| `Ctrl+L` *（选择器内）* | `Cmd+L` *（选择器内）* | 清空语言或模型选择器中的搜索框 |
-| `Esc` | `Esc` | 关闭打开的浮窗/选择器、取消删除确认，或停止正在进行的翻译、附加请求、录音或音频播放 |
-| — | `Cmd+W` | 关闭/隐藏主窗口（若开启**关闭窗口时隐藏到菜单栏**，则隐藏到菜单栏） |
+| `Ctrl+Enter` | `Cmd+Enter` | 翻译 |
+| `Ctrl+K` | `Cmd+K` | 跳到原文框 |
+| `Ctrl+N` | `Cmd+N` | 新建翻译 |
+| `Ctrl+Shift+V` | `Cmd+Shift+V` | 粘贴到原文框 |
+| `Ctrl+Shift+C` | `Cmd+Shift+C` | 复制译文（`Ctrl+C` 复制选中部分） |
+| `Ctrl+Shift+S` | `Cmd+Shift+S` | 互换语言 |
+| `Ctrl+B` | `Cmd+B` | 显示或隐藏历史记录 |
+| `Ctrl+1` … `Ctrl+9` | `Cmd+1` … `Cmd+9` | 选择预设（主键盘或小键盘数字） |
+| `Ctrl+P` | `Cmd+P` | 下一个预设 |
+| `Ctrl+Shift+Q` | `Cmd+Shift+Q` | 打开快速翻译 |
+| `Ctrl+I` | `Cmd+I` | 关键细微差别，或所选短语的替换说法 |
+| `Ctrl+,` | `Cmd+,` | 设置 |
+| `Delete` | `Delete` | 删除选中的历史记录 |
+| `Ctrl`+点击 **朗读** | `Cmd`+点击 **朗读** | 重新生成音频 |
+| `Alt+S`（列表中） | `Option+S` | 把语言或模型加入收藏 |
+| `Ctrl+L`（列表中） | `Cmd+L` | 清空搜索框 |
+| `Esc` | `Esc` | 关闭弹窗和列表，取消确认，停止请求、录音或播放 |
+| | `Cmd+W` | 关闭窗口（如设置了，则隐藏到菜单栏） |
+| | `Cmd+Q` | 退出 |
 
----
-
-## 快速翻译弹窗快捷键
-
-| Windows / Linux | macOS | 操作 |
-| --- | --- | --- |
-| `Ctrl+Enter` | `Cmd+Enter` | 翻译（或重新翻译）弹窗中的文本 |
-| `Ctrl+Shift+Enter` | `Cmd+Shift+Enter` | 将译文粘贴到目标应用（无目标应用时复制到剪贴板） |
-| `Enter` *（空闲且未在编辑时）* | `Enter` *（空闲且未在编辑时）* | 与 `Ctrl+Shift+Enter` 相同：粘贴到目标应用（或复制） |
-| `Ctrl+Shift+C` | `Cmd+Shift+C` | 复制译文到剪贴板 |
-| `Ctrl+Shift+S` | `Cmd+Shift+S` | 互换源语言与目标语言 |
-| `Ctrl+O` | `Cmd+O` | 在 Hakata 主窗口中打开当前文本与译文 |
-| `Ctrl+K` | `Cmd+K` | 将源文本用作后续翻译的**上下文**，或打开/编辑上下文框 |
-| `Ctrl+Shift+K` | `Cmd+Shift+K` | 将源文本追加到现有上下文（**+ 上下文**） |
-| `Ctrl+I` | `Cmd+I` | 打开**关键细微差别**（词汇解析）或查看所选短语的替换变体 |
-| `Ctrl+0` | `Cmd+0` | 切换到**专用**快速翻译模型（在 **设置 → 快速翻译** 中配置后显示） |
-| `Ctrl+1` | `Cmd+1` | 将快速翻译质量档位切换为**基础** |
-| `Ctrl+2` | `Cmd+2` | 将快速翻译质量档位切换为**标准** |
-| `Ctrl+3` | `Cmd+3` | 将快速翻译质量档位切换为**最佳** |
-| `Esc` | `Esc` | 取消当前任务或关闭快速翻译弹窗 |
-
----
-
-## 设置对话框快捷键
+## 快速翻译
 
 | Windows / Linux | macOS | 操作 |
 | --- | --- | --- |
-| `Ctrl+F` | `Cmd+F` | 聚焦设置左侧栏的实时 **搜索…** 输入框 |
-| `Enter` | `Enter` | 保存设置（当焦点不在下拉选择器、数字框、按钮、选项卡、列表项或多行文本框内时） |
-| `Esc` | `Esc` | 关闭打开的下拉菜单/浮窗、清空当前搜索、取消删除确认、取消配置文件克隆，或关闭设置窗口 |
-| — | `Cmd+W` | 关闭设置对话框（如有未保存更改会提示确认） |
+| `Ctrl+Enter` | `Cmd+Enter` | 翻译 |
+| `Ctrl+Shift+Enter` | `Cmd+Shift+Enter` | 粘贴到应用，没有目标应用时复制 |
+| `Enter`（不在输入时） | `Enter` | 同上 |
+| `Ctrl+Shift+C` | `Cmd+Shift+C` | 复制译文 |
+| `Ctrl+Shift+S` | `Cmd+Shift+S` | 互换语言 |
+| `Ctrl+O` | `Cmd+O` | 在主窗口中打开 |
+| `Ctrl+K` | `Cmd+K` | 把原文用作上下文，或打开上下文 |
+| `Ctrl+Shift+K` | `Cmd+Shift+K` | 把原文追加到上下文 |
+| `Ctrl+I` | `Cmd+I` | 关键细微差别或短语替换 |
+| `Ctrl+0` | `Cmd+0` | 快速翻译专用模型（如已设置） |
+| `Ctrl+1` / `2` / `3` | `Cmd+1` / `2` / `3` | 基础 / 标准 / 最佳 |
+| `Esc` | `Esc` | 停止，或关闭弹窗 |
+
+## 设置窗口
+
+| Windows / Linux | macOS | 操作 |
+| --- | --- | --- |
+| `Ctrl+F` | `Cmd+F` | 搜索设置 |
+| `Enter` | `Enter` | 保存（焦点不在列表、数字框、按钮、选项卡或多行输入框时） |
+| `Esc` | `Esc` | 关闭列表和弹窗，清空搜索，取消确认或克隆，或关闭设置 |
+| | `Cmd+W` | 关闭设置（有未保存的更改时会询问） |

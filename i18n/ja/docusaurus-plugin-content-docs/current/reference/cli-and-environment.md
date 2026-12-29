@@ -1,70 +1,51 @@
 ---
 title: CLI・環境変数・ファイルの場所
 sidebar_position: 3
-description: コマンドラインフラグ、HAKATA_HOME 環境変数、Windows・Linux・macOS の既定プロファイルデータパス、およびプロファイルフォルダー内のファイル一覧を解説します。
+description: コマンドラインフラグ、HAKATA_HOME、Hakata がファイルを置く場所。
 ---
 
-# CLI・環境変数・ファイルの場所
+# コマンドラインとファイル
 
-## コマンドラインフラグ
+## フラグ
 
-Hakata をターミナル、デスクトップショートカット、または Wayland コンポジターのキーバインドから起動する際、次のコマンドラインフラグを使用できます。
-
-| フラグ | 説明 |
+| フラグ | 動作 |
 | --- | --- |
-| `--profile <name>`<br />`--profile=<name>` | 起動時の `active-profile` ポインターを変更せずに、指定したプロファイルを独立したウィンドウで起動または前面表示します。複数プロファイルを並べて実行できます（1 プロファイルにつき 1 インスタンス）。`<name>` が存在しない場合はアクティブプロファイルにフォールバックします。`HAKATA_HOME` 設定時は無視されます。 |
-| `--quick-translate` | クイック翻訳を即座に起動します（対象プロファイルで実行中のインスタンスがある場合はクイック翻訳を開くよう通知して終了コード `0` で終了します）。Global Shortcuts ポータルがない Linux Wayland コンポジター向けに設計されています。 |
-| `--tray`<br />`--minimized`<br />`--hidden` | この起動時にシステムトレイ／macOS メニューバーへ最小化した状態で開始します（少なくとも 1 つのプロバイダーが設定されている場合）。**トレイアイコンを表示** がオフでも、このセッションではトレイアイコンを強制表示します。 |
+| `--profile <name>`<br />`--profile=<name>` | そのプロファイルを専用のウィンドウで開くか、前面に出します。既定のプロファイルは変わりません。存在しない名前の場合は、アクティブなプロファイルを開きます。`HAKATA_HOME` を設定している場合は無視します |
+| `--quick-translate` | クイック翻訳を開きます。プロファイルがすでに実行中なら、リクエストを渡して `0` で終了します |
+| `--tray`<br />`--minimized`<br />`--hidden` | プロバイダーが設定されていれば、トレイかメニューバーに入った状態で起動します。トレイアイコンをオフにしていても、この起動では表示します |
 
-### 単一インスタンスの動作
+1 つのプロファイルは 1 つだけ実行できます。もう一度起動すると、そのウィンドウが前面に出ます（`--quick-translate` を付けた場合はクイック翻訳が開きます）。プロファイルが 2 つ以上ある場合、`--profile` を付けずに起動すると、**プロファイルを選択** ウィンドウでどれを開くか尋ねます。起動時の既定のプロファイルがすでに実行中なら、`--quick-translate` ではこのウィンドウは表示されません。
 
-Hakata は **プロファイルディレクトリごとに 1 つの実行インスタンス** のみを許可します（Windows では名前付きカーネルミューテックス、Linux/macOS では排他的な `app.lock` ファイルを使用）。
+## HAKATA_HOME
 
-- すでに実行中のプロファイルを起動すると、既存のウィンドウを前面に表示し（`--quick-translate` が渡された場合はクイック翻訳を起動し）て終了します。
-- 複数のプロファイルが存在し、既定／アクティブなプロファイルがすでに開いている状態で `--profile` を付けずに Hakata を起動すると、**プロファイルを選択** ダイアログが開き、別のワークスペースを開くか既存ウィンドウを前面表示できます。
-
----
-
-## 環境変数
-
-### `HAKATA_HOME`（ディレクトリモード）
-
-`HAKATA_HOME` を設定すると、Hakata は **ディレクトリモード** に切り替わります。
+この変数を指定すると、Hakata は指定したフォルダー 1 つにデータを保存します。
 
 ```bash
 HAKATA_HOME=/path/to/my-hakata-data hakata
 ```
 
-ディレクトリモードでは次のように動作します。
+`settings.json`、`history.db`、`history.key`、`logs/` などは、`profiles/` を介さずにそのフォルダーに直接置かれます。`--profile` とプロファイルの選択は使えません。
 
-- 配下に `profiles/<name>/` 階層を作らず、`HAKATA_HOME` のパスを**そのまま**アクティブなプロファイルデータフォルダー（`settings.json`、`history.db`、`history.key`、`logs/` 等）として使用します。
-- そのプロセスでは `--profile` とマルチプロファイルピッカーが無効になります。
-- **Unix 権限ガード（終了コード `3`）:** Linux および macOS では、既存の `HAKATA_HOME` ディレクトリがグループ書き込み可能、他ユーザー書き込み可能、または現在のユーザーで書き込み不可である場合、共有ディレクトリ内で他のローカルユーザーが `settings.json` や `history.key` をすり替えるのを防ぐため起動を拒否し、`stderr` にエラーを出力して終了コード **`3`** で終了します。
+Linux と macOS では、既存のフォルダーにグループや他のユーザーが書き込める場合や、自分が書き込めない場合、エラーを表示してコード `3` で終了します。そうしないと、別のユーザーが `settings.json` や `history.key` をすり替えられるためです。
 
----
+## データの場所
 
-## プロファイルデータの場所
-
-既定では、ベースディレクトリに `active-profile` ポインターファイルを保存し、`default` を含むすべてのワークスペースを `` `profiles/<name>/` `` 配下に配置します。
-
-| プラットフォーム | 既定の `default` プロファイルパス | ベースディレクトリ |
+| プラットフォーム | 基本フォルダー | `default` プロファイル |
 | --- | --- | --- |
-| **Windows** | `%AppData%\hakata\profiles\default\` | `%AppData%\hakata\` |
-| **Linux** | `~/.config/hakata/profiles/default/` | `~/.config/hakata/` |
-| **macOS** | `~/Library/Application Support/hakata/profiles/default/` | `~/Library/Application Support/hakata/` |
+| Windows | `%AppData%\hakata\` | `%AppData%\hakata\profiles\default\` |
+| Linux | `~/.config/hakata/` | `~/.config/hakata/profiles/default/` |
+| macOS | `~/Library/Application Support/hakata/` | `~/Library/Application Support/hakata/profiles/default/` |
 
-**設定 → プロファイル → フォルダーを開く** から、任意のプロファイルのフォルダーを直接開けます。
-
----
+基本フォルダーには `active-profile` と `profiles/<name>/` があります。プロファイルのフォルダーは **設定 → プロファイル → フォルダーを開く** で開けます。
 
 ## プロファイルフォルダー内のファイル
 
-| ファイル / フォルダー | 用途と暗号化 |
+| ファイル | 内容 |
 | --- | --- |
-| `settings.json` | プロファイル設定、プロバイダー、暗号化済み API キー、プリセット、用語集ルール。`history.key` を用いて **AES-256-GCM** で保存時暗号化されます。 |
-| `history.db` | 最大 **200** 件の履歴項目と累計利用額を保持する、AES-256-GCM で暗号化された SQLite スナップショット。 |
-| `history.key` | プロファイルごとの 32 バイトデータ暗号化キー（Windows DPAPI、macOS キーチェーン + AES-256-GCM、Linux では所有者のみの `0600` ファイル、パスワード保護時は `pwd:v2:` PBKDF2-SHA256 で保護）。 |
-| `models-cache.json` | 取得した `/models` および音声モデルカタログの期限付きキャッシュ（TTL 24 時間）。プロファイルキーがロック解除されている場合は暗号化されます。 |
-| `sound-cache/` | コンテンツハッシュの HMAC で命名された AES-256-GCM 暗号化済み読み上げ音声クリップ（お気に入り項目と最新 `N` 件［既定 `20`］を保持）。 |
-| `logs/` | 診断ログ（`hakata.log` および任意の `requests.log`）。ログレベルとマスキング動作については [トラブルシューティング](/docs/reference/troubleshooting) を参照してください。 |
-| `app.lock` | Linux と macOS における単一インスタンス用のアドバイザリファイルロック（Windows には存在しません）。 |
+| `settings.json` | 設定、プロバイダー、API キー、プリセット、用語集。暗号化されます |
+| `history.db` | 最大 200 件の履歴と費用の合計。暗号化されます |
+| `history.key` | プロファイルの暗号化キー。システムかパスワードで[保護](/docs/security-and-updates/encryption-and-privacy)します |
+| `models-cache.json` | モデル一覧のキャッシュ。24 時間保持します。プロファイルキーのロックが解除されていれば暗号化されます |
+| `sound-cache/` | 読み上げの音声。暗号化されます。お気に入りと新しい項目（既定は `20` 件）の分を保持します |
+| `logs/` | `hakata.log` と、有効にした場合は `requests.log`。[トラブルシューティング](/docs/reference/troubleshooting)を参照してください |
+| `app.lock` | Linux と macOS のみ。二重起動を防ぎます |

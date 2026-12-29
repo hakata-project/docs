@@ -4,11 +4,11 @@
     "description": "Tag for Providers capability card"
   },
   "homepage.capabilities.providers.title": {
-    "message": "自分だけの OpenAI 互換 API",
+    "message": "自分の API やローカルモデル",
     "description": "Title for Providers capability card"
   },
   "homepage.capabilities.providers.description": {
-    "message": "OpenAI、OpenRouter、Gemini、DeepSeek、ローカルの Ollama や LM Studio、または任意の /chat/completions エンドポイントを接続できます。品質ティアごとに異なるプロバイダーとモデルを割り当てられます。",
+    "message": "OpenAI、OpenRouter、Gemini、DeepSeek、Ollama、LM Studio など、/chat/completions に対応したサーバーを接続できます。品質ティアごとにプロバイダーとモデルを選べます。",
     "description": "Description for Providers capability card"
   },
   "homepage.capabilities.providers.linkLabel": {
@@ -20,11 +20,11 @@
     "description": "Tag for Workspace capability card"
   },
   "homepage.capabilities.workspace.title": {
-    "message": "別の翻訳案、語句のニュアンス、差分表示",
+    "message": "訳文の調整",
     "description": "Title for Workspace capability card"
   },
   "homepage.capabilities.workspace.description": {
-    "message": "最大 5 つの言い換え案を比較し、下線付きの語句のニュアンスをその場で確認したり、AI にフレーズ調整を依頼したり、差分ハイライト付きの逆翻訳を実行できます。",
+    "message": "別の訳を最大 5 つ表示したり、下線の付いた語の言い換えを確認したり、モデルにフレーズを直してもらったり、逆翻訳で意味を確かめたりできます。",
     "description": "Description for Workspace capability card"
   },
   "homepage.capabilities.workspace.linkLabel": {
@@ -36,11 +36,11 @@
     "description": "Tag for Quick Translate capability card"
   },
   "homepage.capabilities.quickTranslate.title": {
-    "message": "どこからでもすぐ翻訳",
+    "message": "どのアプリでも翻訳",
     "description": "Title for Quick Translate capability card"
   },
   "homepage.capabilities.quickTranslate.description": {
-    "message": "グローバルホットキー（Ctrl+Alt+T）または Ctrl+C 2回押しで、カーソル位置のコンパクトなポップアップ表示や直接貼り付けを実行できます。周囲のテキストをコンテキストとして取得し（Ctrl+Alt+J）、自然な返信を作成できます。",
+    "message": "Ctrl+Alt+T を押すか Ctrl+C を 2 回押すと、選択したテキストの訳がポップアップに表示されるか、そのまま置き換わります。Ctrl+Alt+J は返信先のメッセージをコンテキストにします。",
     "description": "Description for Quick Translate capability card"
   },
   "homepage.capabilities.quickTranslate.linkLabel": {
@@ -52,11 +52,11 @@
     "description": "Tag for Control capability card"
   },
   "homepage.capabilities.control.title": {
-    "message": "155 言語、プリセット、用語集",
+    "message": "言語、プリセット、用語集",
     "description": "Title for Control capability card"
   },
   "homepage.capabilities.control.description": {
-    "message": "自動検出と言語ルーティングルールを備えた 155 言語に対応。トーン、丁寧さ、コンテキストをプリセット（Ctrl+1–9）に保存し、言語ペアごとの用語集で用語を統一できます。",
+    "message": "155 の言語、自動検出、翻訳先を決めるルールに対応。文体やコンテキストはプリセット（Ctrl+1–9）に保存し、用語は用語集で統一できます。",
     "description": "Description for Control capability card"
   },
   "homepage.capabilities.control.linkLabel": {
@@ -72,7 +72,7 @@
     "description": "Title for Speech capability card"
   },
   "homepage.capabilities.speech.description": {
-    "message": "/audio/transcriptions で 1 回最大 5 分の音声入力を行ったり、/audio/speech で訳文を読み上げたりできます。暗号化されたローカル音声キャッシュと音声ファイル書き出しに対応しています。",
+    "message": "一度に最大 5 分の音声入力ができます。訳文は読み上げて音声ファイルに保存できます。保存した音声は暗号化されます。",
     "description": "Description for Speech capability card"
   },
   "homepage.capabilities.speech.linkLabel": {
@@ -84,11 +84,11 @@
     "description": "Tag for Privacy capability card"
   },
   "homepage.capabilities.privacy.title": {
-    "message": "SecretGuard と暗号化ストレージ",
+    "message": "SecretGuard と暗号化",
     "description": "Title for Privacy capability card"
   },
   "homepage.capabilities.privacy.description": {
-    "message": "通信を行わないローカルスキャナーが、API キーやトークン、認証情報が端末の外へ送信される前に検出します。設定、履歴、キャッシュ済み音声は AES-256-GCM で暗号化されます。",
+    "message": "送信前に、テキストにキーやトークン、パスワードが含まれていないかを端末内で確認します。設定、履歴、音声は AES-256-GCM で暗号化されます。",
     "description": "Description for Privacy capability card"
   },
   "homepage.capabilities.privacy.linkLabel": {
@@ -104,7 +104,7 @@
     "description": "Windows platform system requirement"
   },
   "homepage.platforms.windows.details": {
-    "message": "自動インプレースアップデート対応の自己完結型 Velopack インストーラー（Hakata-win-Setup.exe）、またはポータブル .zip アーカイブを提供。別途 .NET ランタイムのインストールや管理者権限は不要です。",
+    "message": "インストーラー（Hakata-win-Setup.exe）版は自動で更新されます。ポータブル .zip もあります。.NET も管理者権限も不要です。",
     "description": "Windows platform details"
   },
   "homepage.platforms.windows.linkLabel": {
@@ -120,7 +120,7 @@
     "description": "Linux platform system requirement"
   },
   "homepage.platforms.linux.details": {
-    "message": "自己完結型・自動更新対応の AppImage。KDE Plasma 6 KWin 統合と内蔵 GNOME 49/50 シェル拡張機能によるネイティブ Wayland サポートを備えています。",
+    "message": "自動更新される AppImage です。X11 と Wayland で動作し、KDE Plasma 6 に対応しています。GNOME 49/50 用の拡張機能もあります。",
     "description": "Linux platform details"
   },
   "homepage.platforms.linux.linkLabel": {
@@ -136,7 +136,7 @@
     "description": "macOS platform system requirement"
   },
   "homepage.platforms.macos.details": {
-    "message": "自己完結型 .pkg インストーラーおよび -Portable.zip アーカイブを提供。ネイティブ CoreAudio 音声処理、キーチェーン保護による暗号化、Cmd キー中心のショートカットに対応しています。",
+    "message": ".pkg インストーラーまたはポータブル .zip です。音声は CoreAudio を使い、キーはキーチェーンで保護されます。ショートカットは Cmd を使います。",
     "description": "macOS platform details"
   },
   "homepage.platforms.macos.linkLabel": {
@@ -168,7 +168,7 @@
     "description": "The homepage HTML title"
   },
   "homepage.meta.description": {
-    "message": "お手持ちの OpenAI 互換 API やローカルモデルで動作するクロスプラットフォームのデスクトップテキスト翻訳アプリ、Hakata のユーザーガイドです。",
+    "message": "自分の OpenAI 互換 API やローカルモデルで使うデスクトップ翻訳アプリ Hakata のユーザーガイドです。",
     "description": "The homepage meta description"
   },
   "homepage.hero.badge.byom": {
@@ -180,11 +180,11 @@
     "description": "Supported operating systems badge"
   },
   "homepage.hero.title": {
-    "message": "自分のルールで使えるデスクトップ翻訳。",
+    "message": "好きなモデルで使えるデスクトップ翻訳。",
     "description": "Hero main heading"
   },
   "homepage.hero.lead": {
-    "message": "Hakata は Avalonia UI と .NET 10 で構築されたクロスプラットフォームのデスクトップ翻訳アプリです。OpenAI、OpenRouter、Gemini、DeepSeek、ローカルの Ollama や LM Studio、あるいは任意の OpenAI 互換 {endpoint} サーバーに直接接続でき、強制的なサブスクリプションや単語ごとの上乗せ料金は一切ありません。",
+    "message": "Hakata は Windows、Linux、macOS 向けの翻訳アプリです。OpenAI、OpenRouter、Gemini、DeepSeek、Ollama、LM Studio など、OpenAI 互換の {endpoint} サーバーに接続して使います。サブスクリプションも単語ごとの上乗せ料金もありません。",
     "description": "Hero lead paragraph"
   },
   "homepage.hero.cta.docs": {
@@ -200,7 +200,7 @@
     "description": "Hero download CTA"
   },
   "homepage.hero.meta": {
-    "message": "ローカル優先の暗号化履歴、送信前 SecretGuard スキャン、クイック翻訳オーバーレイ、音声入力、マルチプロファイル分離を搭載。",
+    "message": "暗号化された履歴、送信前の機密情報チェック、クイック翻訳、音声入力、複数のプロファイル。",
     "description": "Hero summary feature line"
   },
   "homepage.hero.quickLinks.ariaLabel": {
@@ -240,35 +240,35 @@
     "description": "Alt text for light theme workspace screenshot"
   },
   "homepage.capabilities.eyebrow": {
-    "message": "主な機能",
+    "message": "機能",
     "description": "Core capabilities section eyebrow"
   },
   "homepage.capabilities.title": {
-    "message": "日々の読解、執筆、素早い返信のために",
+    "message": "できること",
     "description": "Core capabilities section title"
   },
   "homepage.capabilities.subtitle": {
-    "message": "Hakata のあらゆるワークフローは、モデル、トーン、用語、ローカルデータを自分で自在に管理できるように設計されています。",
+    "message": "各カードから詳しいドキュメントを開けます。",
     "description": "Core capabilities section subtitle"
   },
   "homepage.platforms.eyebrow": {
-    "message": "クロスプラットフォーム",
+    "message": "ダウンロード",
     "description": "Cross-platform section eyebrow"
   },
   "homepage.platforms.title": {
-    "message": "デスクトップ環境向けの自己完結型ビルド",
+    "message": "Windows、Linux、macOS",
     "description": "Cross-platform section title"
   },
   "homepage.platforms.subtitle": {
-    "message": "ビルド済みパッケージにはランタイムが含まれているため、別途 .NET を導入せずに Hakata をインストール・実行できます。",
+    "message": ".NET のインストールは不要です。",
     "description": "Cross-platform section subtitle"
   },
   "homepage.bottomCta.title": {
-    "message": "最初のプロバイダーを設定してみませんか？",
+    "message": "はじめに",
     "description": "Bottom CTA heading"
   },
   "homepage.bottomCta.body": {
-    "message": "お使いの OS に合わせたインストールガイドに進むか、3 ステップのセットアップウィザードを試すか、キーボードショートカットとトラブルシューティングの完全リファレンスをご覧ください。",
+    "message": "Hakata をインストールし、3 ステップのセットアップウィザードを進めてください。ショートカットとトラブルシューティングは別のページにまとめています。",
     "description": "Bottom CTA description"
   },
   "homepage.bottomCta.install": {

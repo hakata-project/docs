@@ -1,73 +1,51 @@
 ---
 title: Welcome & Overview
 sidebar_position: 1
-description: Learn what Hakata is, how its bring-your-own-model privacy model works, and what you can do across the Main Window, Quick Translate, Speech, SecretGuard, and Profiles.
+description: What Hakata is, what it can do, and which systems it runs on.
 ---
 
 # Welcome to Hakata
 
-**Hakata** ([gethakata.com](https://gethakata.com)) is a cross-platform desktop text translator built on **Avalonia UI** and **.NET 10** and released under the **AGPL-3.0-or-later** license. Instead of locking you into a fixed translation subscription or per-word markup, Hakata connects directly to any **OpenAI-compatible `/chat/completions` endpoint** — whether that is a cloud API you already pay for or a local model running on your own machine.
+Hakata is a desktop text translator for Windows, Linux and macOS. It has no translation engine of its own. You connect it to a model through an OpenAI-compatible `/chat/completions` API: a cloud service you already pay for, or a model running on your own computer.
 
-## Bring-your-own-model privacy
+Start with [Installation](/docs/getting-started/installation), then go through the [first-run setup](/docs/getting-started/first-run-setup).
 
-Hakata is designed around keeping both your credentials and your text under your control:
+## Main window
 
-- **Direct provider connection:** You choose the endpoint (OpenAI, OpenRouter, Gemini, DeepSeek, local Ollama or LM Studio, or a custom OpenAI-compatible server), supply your own API key (or leave it blank for local servers), and pick the exact model for each quality tier.
-- **Minimal network footprint:** Aside from requests to the model and speech endpoints you configure, Hakata only contacts GitHub to check for updates at launch and optionally fetch release notes after an update — both of which can be disabled in **Settings → About**.
-- **Encrypted local storage:** Settings (including API keys), translation history, the provider catalog, and cached audio clips are encrypted at rest using **AES-256-GCM** with a per-profile key protected by Windows DPAPI, macOS Keychain (with `0600` file fallback), or owner-only `0600` permissions on Linux. You can also wrap the profile key in a password for portable cross-machine use.
-- **Credential transport protection:** Hakata blocks requests carrying credentials (`Authorization`, `X-Api-Key`, `Api-Key`, `Cookie`, or `X-Auth-Token`) from being sent over plain `http://` or to private/LAN IP addresses. Keyless local setups such as `http://localhost:11434/v1` use a separate keyless request path.
+Type or paste text, pick the languages (155 of them, with auto-detection) and translate. You can also drop a plain text file of up to 1 MB into the source box. Long texts are translated in parts.
 
-## Core workflows
+There are three quality tiers, Basic, Standard and Best, and each can use its own provider and model. Formality, style, speaker gender, context and a glossary control how the text is translated, and a set of options can be saved as a preset.
 
-### Main Window
+Once you have a translation, you can ask for up to five alternatives, click an underlined phrase to see other wordings, edit the result by hand, or translate it back to check the meaning. See [Main workspace](/docs/translation/main-workspace).
 
-The main workspace gives you full control over longer or higher-stakes translations:
+## Quick Translate
 
-- **155 languages & automatic detection:** Searchable source and target pickers with pinned favorites, *Detect Language*, one-click language swap (`Ctrl+Shift+S`), and configurable auto-detect language routing rules.
-- **Model & quality tiers:** Route **Basic**, **Standard**, and **Best** tiers to different providers and models, override the active model from the header quick-switcher, and tune reasoning effort, fidelity (`temperature`), or `max_tokens`.
-- **Presets, options & glossaries:** Adjust formality, complexity, style, speaker/addressee gender, and disambiguation context; save combinations as presets (`Ctrl+1`…`9`); and enforce consistent terminology per language pair with glossaries.
-- **Alternatives, Word Insights & Back-translation:** Inspect up to five alternative phrasings, hover or click underlined **Word Insights** to swap phrases or ask the model for adjustments, view non-Latin transliteration lines, edit output directly with diff highlighting, and run back-translations to verify meaning.
-- **Long-text chunking & file drop:** Drop plain text files (up to 1 MB) into the source pane and let Hakata split long inputs on context-aware boundaries.
+Select text in any application and press `Ctrl+Alt+T` (`Ctrl+Option+T` on macOS) or copy it twice. Depending on your settings, Hakata shows the translation in a small window near the cursor or pastes it over the selection.
 
-### Quick Translate
+`Ctrl+Alt+J` (`Ctrl+Option+J` on macOS) takes the selection as context instead. Select the message you are replying to, and your reply is translated with a matching tone and into the right language. See [Quick Translate](/docs/quick-translate/overview-and-triggers).
 
-Translate from any application without switching windows:
+## Speech
 
-- **Instant triggers:** Press the global hotkey (`Ctrl+Alt+T` on Windows/Linux, `Ctrl+Option+T` on macOS), double-press `Ctrl+C` (`Cmd+C` on macOS), use the system tray / menu bar, or run `hakata --quick-translate`.
-- **Popup or direct paste:** Either review and refine the result in a compact floating window near your cursor, or translate and paste straight over your selection.
-- **Context-aware replies:** Press the context hotkey (`Ctrl+Alt+J` / `Ctrl+Option+J`) on selected chat, email, or UI text to capture it as context so your reply or short phrases translate with the right tone and target language.
+If you set up speech endpoints, you can dictate the source text, listen to translations and save them as audio files. See [Speech & dictation](/docs/speech-and-history/speech-and-dictation).
 
-### Dictation & Read-Aloud
+## Privacy
 
-Connect speech endpoints alongside your text models:
+Your text goes to the providers you set up. Apart from them, Hakata contacts only GitHub, to check for updates and to load release notes. You can turn both off in **Settings → About**.
 
-- **Speech to text:** Record up to **5 minutes** per take (`16 kHz`, 16-bit mono PCM WAV) from the source toolbar and transcribe via `/audio/transcriptions`.
-- **Text to sound:** Listen to translations via `/audio/speech`, export rendered audio files (`.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.aiff`, or `.webm`), and rely on an AES-256-GCM local sound cache that keeps recent and favorited clips ready for instant replay.
+Before sending text, [SecretGuard](/docs/security-and-updates/secret-guard) looks for API keys, tokens, private keys, passwords and similar. If it finds one, it stops and asks you what to do.
 
-### SecretGuard
+Settings, API keys, history and cached audio are [encrypted on disk](/docs/security-and-updates/encryption-and-privacy). Hakata also [refuses to send an API key](/docs/getting-started/providers#api-keys-and-https) over plain `http://` or to a local network address.
 
-Before text leaves your device for a translation or cloud speech request, **SecretGuard** runs a fast local scan for API keys, bearer/JWT/session tokens, private keys, database connection strings, URL credentials, contextual passwords, and (in **Strict** mode) payment cards and additional key formats. When a match is detected, you can **Translate safely** using temporary local placeholders, **Mask & translate** with `[REDACTED]`, clear the input, or proceed unmasked (with sensitive runs excluded from history).
+## Profiles and costs
 
-### Profiles & Cost Tracking
-
-- **Isolated profiles:** Keep separate data folders — each with its own settings, API keys, glossaries, presets, and up to **200** searchable history entries — and hot-switch in the same window or launch multiple profiles side by side (`--profile <name>`).
-- **Usage & spending:** Track input/output tokens and running cost per translation using published model pricing or custom per-1M-token rates.
+Each [profile](/docs/speech-and-history/profiles) has its own settings, keys, glossaries, presets and history. Hakata keeps up to 200 history entries and counts the [tokens and cost](/docs/speech-and-history/history-and-costs) of each translation.
 
 ## Supported platforms
 
-| Platform | Minimum Requirement | Distribution | Notes |
+| Platform | Requirements | Download | Notes |
 | --- | --- | --- | --- |
-| **Windows** | Windows 10 or newer (`x64`) | `Hakata-win-Setup.exe` or portable `.zip` | Self-contained; setup build supports automatic in-place updates without admin rights |
-| **Linux** | `x64`, X11 or native Wayland | `Hakata.AppImage` | Speech requires `libasound2` and `libsndfile1`; built-in KDE Plasma 6 KWin and GNOME 49/50 support |
-| **macOS** | macOS 15 or newer (`osx-arm64` / `osx-x64`) | `.pkg` installer or `-Portable.zip` | Native CoreAudio; ad-hoc signed builds may require approval in Privacy & Security on first launch |
+| Windows | Windows 10 or newer, `x64` | `Hakata-win-Setup.exe` or portable `.zip` | The installer version updates itself and needs no admin rights |
+| Linux | `x64`, X11 or Wayland | `Hakata.AppImage` | Speech needs `libasound2` and `libsndfile1`. KDE Plasma 6 and GNOME 49/50 are supported on Wayland |
+| macOS | macOS 15 or newer, Apple Silicon or Intel | `.pkg` or `-Portable.zip` | On first launch you may have to allow the app in Privacy & Security |
 
-You can also build and run Hakata directly from source on any supported desktop using the **.NET 10 SDK**.
-
-## Next steps
-
-- **Get started:** Follow [Installation](/docs/getting-started/installation), complete the [First-Run Setup](/docs/getting-started/first-run-setup) wizard, and configure cloud or local endpoints in [Providers](/docs/getting-started/providers).
-- **Translation Workspace:** Explore the [Main Workspace](/docs/translation/main-workspace), language routing, quality tiers, presets, and glossaries.
-- **Quick Translate:** Set up global hotkeys, double-copy, and context-aware replies in [Quick Translate Overview & Triggers](/docs/quick-translate/overview-and-triggers).
-- **Speech, History & Profiles:** Configure dictation, read-aloud caching, cost tracking, and isolated profiles in [Speech & Dictation](/docs/speech-and-history/speech-and-dictation).
-- **Privacy, Security & Updates:** Review how [SecretGuard](/docs/security-and-updates/secret-guard), AES-256-GCM encryption, and Hakata Midnight updates work.
-- **Reference & Troubleshooting:** Look up hotkeys in [Keyboard Shortcuts](/docs/reference/keyboard-shortcuts) or resolve setup issues in [Troubleshooting](/docs/reference/troubleshooting).
+You don't need to install .NET for these builds. You can also [build from source](/docs/getting-started/building-from-source). The source code is under AGPL-3.0-or-later, and the project site is [gethakata.com](https://gethakata.com).

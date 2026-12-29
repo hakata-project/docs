@@ -1,75 +1,61 @@
 ---
 title: Context & Replies
 sidebar_position: 2
-description: Use Quick Translate's Context bar and Context hotkey to translate replies, match tone and gender across languages, and carry multi-turn conversations.
+description: How to give Quick Translate the message you are replying to.
 ---
 
-# Context & Replies
+# Context & replies
 
-Short replies, chat messages, and UI labels are often ambiguous in isolation—a single sentence might need a formal tone, specific pronouns, or awareness of what the other person just asked. Quick Translate's **Context** feature lets you attach the surrounding message, email, or page as non-translated reference text so every subsequent translation matches the conversation's meaning, tone, and target language.
+A short reply or a button label is easy to mistranslate on its own. You can give Quick Translate the message, email or page it belongs to as context. The context itself isn't translated, but it affects the tone, meaning and target language of what you translate next.
 
-## The Context hotkey
+## Context hotkey
 
-The **Context hotkey** captures selected text from any app directly into Quick Translate's **Context** bar instead of translating it immediately:
+Select text in any application and press `Ctrl+Alt+J` (`Ctrl+Option+J` on macOS).
 
-- **Windows & Linux (X11):** `Ctrl+Alt+J` by default.
-- **macOS:** `Ctrl+Option+J` by default.
-- **Linux (native Wayland):** **Off** (empty) by default, because Wayland desktops prompt for user confirmation when a new global shortcut is registered. You can assign one anytime in **Settings → Quick Translate → Context shortcut**.
+On Linux with native Wayland the hotkey is off by default, because the desktop asks you to confirm every new global shortcut. To assign, change or turn it off, go to **Settings → Quick Translate → Context shortcut**: click **Record**, or `×`, and save.
 
-To customize or disable the Context hotkey, open **Settings → Quick Translate**, click **Record** next to **Context shortcut** (or click `×` to turn it off), and save.
+With text selected, the popup opens with that text in **Context**, its language shown next to the heading. The popup is pinned so you can switch away and read, and the cursor is in the empty source box, ready for your reply.
 
-### Two ways the Context hotkey behaves
+With nothing selected, or when Quick Translate is already in front, the context field just opens. You can paste or type into it, or write a reply using the context that is already there. If the popup is active, has source text and has no context yet, the hotkey moves the source text into context.
 
-1. **With text selected in another app:**
-   - Captures the selection into Quick Translate's **Context** box and detects its language locally (shown as a badge next to **Context**).
-   - Automatically **pins** the popup open so it stays visible while you switch back to read or reply, unless you unpin or clear the context.
-   - Places the cursor in the empty **Source** box so you can start typing your reply right away.
-2. **With nothing selected (or while Quick Translate is already active):**
-   - Focuses Quick Translate and opens the **Context** bar so you can paste or type context manually, or write your next reply using the context already loaded.
-   - If the Quick Translate popup is currently open and active with text in the **Source** box and no context yet, pressing the Context hotkey moves that source text into **Context**.
+## Working with context in the popup
 
-## Working with the Context bar
-
-You can also manage context completely inside the Quick Translate popup—no global hotkey required:
-
-| Control / Shortcut | Action |
+| Control | Action |
 | --- | --- |
-| **`Ctrl+K`** (`Cmd+K` on macOS) | Moves the current **Source** text into **Context** (preserving its translation in the context translation pane if already translated). When Source is empty, opens and focuses the **Context** box. |
-| **`+ Context`** button or **`Ctrl+Shift+K`** (`Cmd+Shift+K`) | Appends the current **Source** text to the end of the existing **Context** (or starts Context if none is set). |
-| **Translate context** button | Translates the Context text itself right below the Context editor so you can read what the other person wrote before replying. |
-| **Show / Hide context translation** toggle | Collapses or expands the translated context text once finished. |
-| **Collapse / Expand chevron** | Collapses the Context row into a single-line summary while keeping it active for your translations. |
-| **More context actions (`…`)** | Opens a menu with **Replace context with this text**, **Add translation to context**, **Undo** (restores the previous context), and **Translate context again**. |
-| **Clear (`×`)** | Removes the Context text. If the popup was auto-pinned only because Context opened, clearing Context also unpins the popup. |
+| `Ctrl+K` (`Cmd+K` on macOS) | Moves the source text into context, keeping its translation if there is one. With an empty source box, opens the context field |
+| **+ Context** or `Ctrl+Shift+K` (`Cmd+Shift+K`) | Adds the source text to the end of the context |
+| **Translate context** | Translates the context and shows it below, so you can read what was written to you |
+| Show / hide context translation | Hides or shows that translation |
+| Arrow | Collapses the context to one line. It stays in use |
+| `…` | **Replace context with this text**, **Add translation to context**, **Undo**, **Translate context again** |
+| `×` | Removes the context. If the popup was pinned only because of context, it is unpinned |
 
-:::tip[Undo after clearing]
-If you clear Context by mistake, click **Undo** in the footer status bar (or open the **`…`** menu → **Undo**) to restore the previous context text and language state.
+:::tip[Cleared by mistake?]
+Click **Undo** in the status bar at the bottom, or in the `…` menu.
 :::
 
-## Cross-language reply workflow
+## Replying in another language
 
 ![Quick Translate with Context filled in and a reply being typed](/img/docs/en/context.webp)
 
-*The context is in German, so the badge under your text shows that the reply will be translated into German.*
+*The context is in German, so the label under your text shows that the reply will be translated into German.*
 
-When **Context** is populated, Quick Translate switches into a reply-friendly mode designed for back-and-forth conversations:
+1. Select the message you received and press `Ctrl+Alt+J` (`Ctrl+Option+J` on macOS).
+2. If you need to read it in your language, click **Translate context**.
+3. Type your reply. While there is context, nothing is translated as you type, so you can't paste a half-finished translation by accident.
+4. Press `Ctrl+Enter` (`Cmd+Enter` on macOS) or **Translate**.
+5. Check the result and paste it with `Enter` or `Ctrl+Shift+Enter` (`Cmd+Shift+Enter`).
 
-1. **Capture the incoming message:** Select the chat message or email you received and press `Ctrl+Alt+J` (`Ctrl+Option+J` on macOS). Quick Translate opens pinned with the message in **Context** and displays its detected language chip (for example, `Japanese`).
-2. **Read the incoming message (optional):** If you need a translation of the message itself, click the **Translate context** icon inside the Context bar. The translation streams right underneath the context text without leaving the reply workflow.
-3. **Type your reply:** Write your reply in the **Source** box in your own language.
-   - **Manual submit with Context:** While Context is active, Hakata does **not** auto-translate on every keystroke—typed text waits until you press `Ctrl+Enter` (`Cmd+Enter` on macOS) or click **Translate**. This prevents stale outputs from accidentally being copied or pasted while you are still composing.
-   - **Smart reply routing:** If your input is in the popup's target language (for example, your Target is set to English and you type your reply in English while Context is in Japanese), Quick Translate automatically routes your reply into the **Context's language** (`Reply → Japanese` badge appears beneath the source box) unless you manually pick a different target language or a language routing rule overrides it.
-4. **Translate & paste back:** Press `Ctrl+Enter` to translate, review the result, and press `Enter` or `Ctrl+Shift+Enter` (`Cmd+Shift+Enter` on macOS) to paste it into your chat or email window.
-5. **Continue the thread:**
-   - Because the popup stays pinned, the status bar prompts you with `Next: Ctrl+Alt+J` (when the Context hotkey is enabled).
-   - To keep your own sent reply in the conversation history for your next turn, open the Context **`…`** menu and choose **Add translation to context**—this appends your translated reply onto the Context without clearing your view.
-   - When the other person responds, simply highlight their new message and press `Ctrl+Alt+J` again to replace the context and continue.
+If you write in the language that is set as your target (say the target is English, you write in English and the context is Japanese), Hakata translates into the language of the context and shows `Reply → Japanese` under the source box. Picking another target yourself, or a language routing rule, overrides this.
 
-### Using Context with headless "Translate and paste result"
+The popup stays pinned, and the status bar reminds you with `Next: Ctrl+Alt+J` if the hotkey is on. To keep your reply in the context for the next turn, choose `…` → **Add translation to context**. When the answer arrives, select it and press the context hotkey again to replace the context.
 
-If you prefer **On trigger: Translate and paste result** in **Settings → Quick Translate** (see [Overview & Triggers](/docs/quick-translate/overview-and-triggers)) while keeping a pinned popup open with **Context** loaded, headless triggers also send that pinned context along with your selection (`Translating (with context)…` → `Pasted (with context)`).
+### With Translate and paste result
 
-## Context length & SecretGuard limits
+If the [trigger action](/docs/quick-translate/overview-and-triggers) is **Translate and paste result** and a pinned popup holds context, that context is sent along with your selection. The toast shows `Translating (with context)…` and then `Pasted (with context)`.
 
-- **3,000-character tail limit:** To stay within the context window of smaller and local models (many Ollama configurations default to 4,096 tokens), Hakata sends at most the **last 3,000 characters** of the Context box. If your context exceeds 3,000 characters, a notice warns you that only the tail is sent.
-- **SecretGuard in Context:** Context text is scanned locally by **SecretGuard** before being sent to a provider (unless skipped for local endpoints). Detected secrets in Context are masked automatically and noted in the Context bar (`Secrets masked in context (N)`). If a context contains uncheckable content that cannot be masked, Context is withheld and a warning notice is shown. See [SecretGuard](/docs/security-and-updates/secret-guard).
+## Limits
+
+Only the last 3,000 characters of the context are sent, so that small and local models can cope (many Ollama setups have 4,096 tokens). You see a notice when the context is longer.
+
+[SecretGuard](/docs/security-and-updates/secret-guard) checks the context too, unless you skip checks for local providers. Secrets found there are masked and you see `Secrets masked in context (N)`. If the context can't be checked, it isn't sent and you see a warning.

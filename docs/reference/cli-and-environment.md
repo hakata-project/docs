@@ -1,70 +1,51 @@
 ---
 title: CLI Flags, Environment & File Locations
 sidebar_position: 3
-description: Command-line flags, the HAKATA_HOME environment variable, default profile data paths across Windows, Linux, and macOS, and files inside a profile folder.
+description: Command-line flags, HAKATA_HOME, and where Hakata keeps its files.
 ---
 
-# CLI Flags, Environment & File Locations
+# Command line and files
 
-## Command-line flags
+## Flags
 
-Hakata accepts the following command-line flags when launched from a terminal, desktop shortcut, or Wayland compositor keybinding:
-
-| Flag | Description |
+| Flag | What it does |
 | --- | --- |
-| `--profile <name>`<br />`--profile=<name>` | Launch or focus the specified profile in its own window without changing the startup `active-profile` pointer. Multiple profiles can run side by side (one instance per profile). If `<name>` does not exist, Hakata falls back to the active profile. Ignored when `HAKATA_HOME` is set. |
-| `--quick-translate` | Trigger Quick Translate immediately (or signal the running instance for the target profile to open Quick Translate and exit `0`). Designed for Linux Wayland compositors without the Global Shortcuts portal. |
-| `--tray`<br />`--minimized`<br />`--hidden` | Start minimized in the system tray / macOS menu bar for this launch (if at least one provider is configured). Forces the tray icon to appear for the session even if **Show tray icon** is turned off. |
+| `--profile <name>`<br />`--profile=<name>` | Opens that profile in its own window, or focuses it. The default profile doesn't change. An unknown name opens the active profile. Ignored with `HAKATA_HOME` |
+| `--quick-translate` | Opens Quick Translate. If the profile is already running, passes the request to it and exits with `0` |
+| `--tray`<br />`--minimized`<br />`--hidden` | Starts in the tray or menu bar, if a provider is set up. The tray icon is shown for this run even if it is turned off |
 
-### Single-instance behavior
+A profile can run only once. Launching it again brings its window forward (or opens Quick Translate with `--quick-translate`). With two or more profiles, a start without `--profile` asks which one to open in the **Choose profile** window. `--quick-translate` skips it if the startup default is already running.
 
-Hakata enforces **one running instance per profile directory** (using a named kernel mutex on Windows and an exclusive `app.lock` file on Linux/macOS):
+## HAKATA_HOME
 
-- Launching a profile that is already running brings its existing window to the front (or triggers Quick Translate if `--quick-translate` was passed) and exits.
-- If multiple profiles exist and the default/active profile is already open, launching Hakata without `--profile` opens the **Choose profile** dialog so you can open or focus another workspace.
-
----
-
-## Environment variables
-
-### `HAKATA_HOME` (Directory mode)
-
-Setting `HAKATA_HOME` switches Hakata into **directory mode**:
+This variable makes Hakata keep its data in one folder of your choice:
 
 ```bash
 HAKATA_HOME=/path/to/my-hakata-data hakata
 ```
 
-In directory mode:
+`settings.json`, `history.db`, `history.key`, `logs/` and the rest go straight into that folder, without `profiles/`. `--profile` and the profile chooser are not available.
 
-- Hakata uses the `HAKATA_HOME` path **directly** as the active profile data folder (`settings.json`, `history.db`, `history.key`, `logs/`, etc.) rather than nesting `profiles/<name>/` underneath it.
-- `--profile` and the multi-profile picker are disabled for that process.
-- **Unix permission guard (exit code `3`):** On Linux and macOS, if an existing `HAKATA_HOME` directory is group-writable, world-writable, or not writable by the current user, Hakata refuses to start, prints an error to `stderr`, and exits with code **`3`**. This prevents another local user from replacing `settings.json` or `history.key` inside a shared directory.
+On Linux and macOS, if the folder exists and is writable by the group or others, or not writable by you, Hakata prints an error and exits with code `3`. Otherwise another user could replace `settings.json` or `history.key`.
 
----
+## Where the data is
 
-## Profile data locations
-
-By default, Hakata stores an `active-profile` pointer file in the base directory and places every workspace (including `default`) under `profiles/<name>/`.
-
-| Platform | Default `default` Profile Path | Base Directory |
+| Platform | Base folder | The `default` profile |
 | --- | --- | --- |
-| **Windows** | `%AppData%\hakata\profiles\default\` | `%AppData%\hakata\` |
-| **Linux** | `~/.config/hakata/profiles/default/` | `~/.config/hakata/` |
-| **macOS** | `~/Library/Application Support/hakata/profiles/default/` | `~/Library/Application Support/hakata/` |
+| Windows | `%AppData%\hakata\` | `%AppData%\hakata\profiles\default\` |
+| Linux | `~/.config/hakata/` | `~/.config/hakata/profiles/default/` |
+| macOS | `~/Library/Application Support/hakata/` | `~/Library/Application Support/hakata/profiles/default/` |
 
-You can open any profile's folder directly from **Settings → Profiles → Open folder**.
+The base folder holds `active-profile` and `profiles/<name>/`. **Settings → Profiles → Open folder** opens a profile's folder.
 
----
+## Files in a profile folder
 
-## Files inside a profile folder
-
-| File / Folder | Purpose & Encryption |
+| File | Contents |
 | --- | --- |
-| `settings.json` | Profile settings, providers, encrypted API keys, presets, and glossary rules. Encrypted at rest with **AES-256-GCM** using `history.key`. |
-| `history.db` | AES-256-GCM encrypted SQLite snapshot holding up to **200** history entries and cumulative spend totals. |
-| `history.key` | Per-profile 32-byte data encryption key (wrapped with Windows DPAPI, macOS Keychain + AES-256-GCM, owner-only `0600` file on Linux, or `pwd:v2:` PBKDF2-SHA256 when password-protected). |
-| `models-cache.json` | Bounded cache (24-hour TTL) of fetched `/models` and audio model catalogs, encrypted when a profile key is unlocked. |
-| `sound-cache/` | AES-256-GCM encrypted read-aloud audio clips named with HMAC content hashes (retains favorites plus the newest `N` entries, default `20`). |
-| `logs/` | Diagnostic logs (`hakata.log` and optional `requests.log`). See [Troubleshooting](/docs/reference/troubleshooting) for log levels and scrubbing behavior. |
-| `app.lock` | Single-instance advisory file lock on Linux and macOS (absent on Windows). |
+| `settings.json` | Settings, providers, API keys, presets, glossary. Encrypted |
+| `history.db` | Up to 200 history entries and the total cost. Encrypted |
+| `history.key` | The profile's encryption key, [protected](/docs/security-and-updates/encryption-and-privacy) by the system or your password |
+| `models-cache.json` | Cached model lists, kept for 24 hours. Encrypted when the profile key is unlocked |
+| `sound-cache/` | Read-aloud audio. Encrypted. Favorites and the newest entries are kept (`20` by default) |
+| `logs/` | `hakata.log` and, if turned on, `requests.log`. See [Troubleshooting](/docs/reference/troubleshooting) |
+| `app.lock` | Linux and macOS only, keeps a second copy from starting |

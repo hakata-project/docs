@@ -42,13 +42,13 @@ export default function Home(): React.JSX.Element {
       }),
       title: translate({
         id: 'homepage.capabilities.providers.title',
-        message: 'Your own OpenAI-compatible API',
+        message: 'Your own API or local model',
         description: 'Title for Providers capability card',
       }),
       description: translate({
         id: 'homepage.capabilities.providers.description',
         message:
-          'Connect OpenAI, OpenRouter, Gemini, DeepSeek, local Ollama or LM Studio, or any /chat/completions endpoint. Assign different providers and models to each quality tier.',
+          'Connect OpenAI, OpenRouter, Gemini, DeepSeek, Ollama, LM Studio or any other /chat/completions server. Each quality tier can use its own provider and model.',
         description: 'Description for Providers capability card',
       }),
       to: '/docs/getting-started/providers',
@@ -66,13 +66,13 @@ export default function Home(): React.JSX.Element {
       }),
       title: translate({
         id: 'homepage.capabilities.workspace.title',
-        message: 'Alternatives, Word Insights & Diffs',
+        message: 'Refine the translation',
         description: 'Title for Workspace capability card',
       }),
       description: translate({
         id: 'homepage.capabilities.workspace.description',
         message:
-          'Compare up to five alternative phrasings, inspect underlined word nuances in place, ask the model to adjust a phrase, or run a back-translation with diff highlighting.',
+          'Ask for up to five other versions, see other wordings for underlined words, have the model adjust a phrase, or translate back to check the meaning.',
         description: 'Description for Workspace capability card',
       }),
       to: '/docs/translation/main-workspace',
@@ -90,13 +90,13 @@ export default function Home(): React.JSX.Element {
       }),
       title: translate({
         id: 'homepage.capabilities.quickTranslate.title',
-        message: 'Translate from anywhere',
+        message: 'Translate in any app',
         description: 'Title for Quick Translate capability card',
       }),
       description: translate({
         id: 'homepage.capabilities.quickTranslate.description',
         message:
-          'Trigger a compact cursor popup or direct paste via global hotkey (Ctrl+Alt+T) or double Ctrl+C. Capture surrounding text as context (Ctrl+Alt+J) for accurate replies.',
+          'Press Ctrl+Alt+T or Ctrl+C twice to translate the selected text in a popup or paste the translation over it. Ctrl+Alt+J adds the message you are replying to as context.',
         description: 'Description for Quick Translate capability card',
       }),
       to: '/docs/quick-translate/overview-and-triggers',
@@ -114,13 +114,13 @@ export default function Home(): React.JSX.Element {
       }),
       title: translate({
         id: 'homepage.capabilities.control.title',
-        message: '155 languages, Presets & Glossary',
+        message: 'Languages, presets and glossary',
         description: 'Title for Control capability card',
       }),
       description: translate({
         id: 'homepage.capabilities.control.description',
         message:
-          'Pick from 155 languages with automatic detection and routing rules. Save tone, formality, and context into presets (Ctrl+1–9) and enforce terminology with per-pair glossaries.',
+          '155 languages with automatic detection and routing rules. Save tone and context as presets (Ctrl+1–9), and keep terms consistent with a glossary.',
         description: 'Description for Control capability card',
       }),
       to: '/docs/translation/options-and-presets',
@@ -144,7 +144,7 @@ export default function Home(): React.JSX.Element {
       description: translate({
         id: 'homepage.capabilities.speech.description',
         message:
-          'Record up to 5 minutes per take via /audio/transcriptions or listen to translations via /audio/speech with an encrypted local audio cache and audio file export.',
+          'Dictate up to 5 minutes at a time, listen to translations and save them as audio files. Saved audio is encrypted.',
         description: 'Description for Speech capability card',
       }),
       to: '/docs/speech-and-history/speech-and-dictation',
@@ -162,13 +162,13 @@ export default function Home(): React.JSX.Element {
       }),
       title: translate({
         id: 'homepage.capabilities.privacy.title',
-        message: 'SecretGuard & Encrypted Storage',
+        message: 'SecretGuard and encryption',
         description: 'Title for Privacy capability card',
       }),
       description: translate({
         id: 'homepage.capabilities.privacy.description',
         message:
-          'A zero-network local scanner flags API keys, tokens, and credentials before anything leaves your machine. Settings, history, and cached audio are encrypted with AES-256-GCM.',
+          'Before sending, Hakata checks text on your computer for keys, tokens and passwords. Settings, history and audio are encrypted with AES-256-GCM.',
         description: 'Description for Privacy capability card',
       }),
       to: '/docs/security-and-updates/secret-guard',
@@ -196,7 +196,7 @@ export default function Home(): React.JSX.Element {
       details: translate({
         id: 'homepage.platforms.windows.details',
         message:
-          'Self-contained Velopack installer (Hakata-win-Setup.exe) with automatic in-place updates, or a portable .zip archive. No .NET runtime install or admin rights needed.',
+          "The installer (Hakata-win-Setup.exe) updates itself. There is also a portable .zip. You don't need .NET or admin rights.",
         description: 'Windows platform details',
       }),
       to: '/docs/getting-started/installation',
@@ -221,7 +221,7 @@ export default function Home(): React.JSX.Element {
       details: translate({
         id: 'homepage.platforms.linux.details',
         message:
-          'Self-contained and self-updating AppImage. Includes native Wayland support with KDE Plasma 6 KWin integration and a built-in GNOME 49/50 shell extension.',
+          'A self-updating AppImage. Works on X11 and Wayland, with support for KDE Plasma 6 and a GNOME 49/50 extension.',
         description: 'Linux platform details',
       }),
       to: '/docs/quick-translate/wayland-and-macos',
@@ -246,7 +246,7 @@ export default function Home(): React.JSX.Element {
       details: translate({
         id: 'homepage.platforms.macos.details',
         message:
-          'Self-contained .pkg installers and -Portable.zip archives with native CoreAudio speech, Keychain-sealed encryption, and Cmd shortcut ergonomics.',
+          'A .pkg installer or a portable .zip. Speech uses CoreAudio, keys are kept in the Keychain, shortcuts use Cmd.',
         description: 'macOS platform details',
       }),
       to: '/docs/getting-started/installation',
@@ -311,7 +311,7 @@ export default function Home(): React.JSX.Element {
       description={translate({
         id: 'homepage.meta.description',
         message:
-          'User guide for Hakata, a cross-platform desktop text translator powered by your own OpenAI-compatible API or local models.',
+          'User guide for Hakata, a desktop translator that uses your own OpenAI-compatible API or local models.',
         description: 'The homepage meta description',
       })}
     >
@@ -338,7 +338,7 @@ export default function Home(): React.JSX.Element {
                 </div>
                 <h1 className={styles.heroTitle}>
                   <Translate id="homepage.hero.title" description="Hero main heading">
-                    Desktop text translation on your own terms.
+                    A desktop translator for the model you choose.
                   </Translate>
                 </h1>
                 <p className={styles.heroLead}>
@@ -347,9 +347,7 @@ export default function Home(): React.JSX.Element {
                     description="Hero lead paragraph"
                     values={{endpoint: <code>/chat/completions</code>}}
                   >
-                    {
-                      'Hakata is a cross-platform desktop translator built on Avalonia UI and .NET 10. Point it at OpenAI, OpenRouter, Gemini, DeepSeek, local Ollama or LM Studio, or any OpenAI-compatible {endpoint} server — with no forced subscriptions or per-word markups.'
-                    }
+                    {'Hakata is a translator for Windows, Linux and macOS. Connect it to OpenAI, OpenRouter, Gemini, DeepSeek, Ollama, LM Studio or any OpenAI-compatible {endpoint} server. There is no subscription and no markup per word.'}
                   </Translate>
                 </p>
                 <div className={styles.ctaRow}>
@@ -377,8 +375,7 @@ export default function Home(): React.JSX.Element {
                     id="homepage.hero.meta"
                     description="Hero summary feature line"
                   >
-                    Local-first encrypted history, SecretGuard pre-send scanning, Quick Translate
-                    overlay, voice dictation, and multi-profile isolation.
+                    Encrypted history, secret checks before sending, Quick Translate, dictation and separate profiles.
                   </Translate>
                 </p>
                 <nav
@@ -496,7 +493,7 @@ export default function Home(): React.JSX.Element {
                     id="homepage.capabilities.eyebrow"
                     description="Core capabilities section eyebrow"
                   >
-                    Core Capabilities
+                    Features
                   </Translate>
                 </div>
                 <h2 className={styles.sectionTitle}>
@@ -504,7 +501,7 @@ export default function Home(): React.JSX.Element {
                     id="homepage.capabilities.title"
                     description="Core capabilities section title"
                   >
-                    Built for everyday reading, writing, and fast replies
+                    What you can do
                   </Translate>
                 </h2>
                 <p className={styles.sectionSubtitle}>
@@ -512,8 +509,7 @@ export default function Home(): React.JSX.Element {
                     id="homepage.capabilities.subtitle"
                     description="Core capabilities section subtitle"
                   >
-                    Every workflow in Hakata is designed around control over your models, tone,
-                    terminology, and local data.
+                    Each card links to its page in the docs.
                   </Translate>
                 </p>
               </div>
@@ -543,7 +539,7 @@ export default function Home(): React.JSX.Element {
                     id="homepage.platforms.eyebrow"
                     description="Cross-platform section eyebrow"
                   >
-                    Cross-Platform
+                    Downloads
                   </Translate>
                 </div>
                 <h2 className={styles.sectionTitle}>
@@ -551,7 +547,7 @@ export default function Home(): React.JSX.Element {
                     id="homepage.platforms.title"
                     description="Cross-platform section title"
                   >
-                    Self-contained builds for desktop systems
+                    Windows, Linux and macOS
                   </Translate>
                 </h2>
                 <p className={styles.sectionSubtitle}>
@@ -559,8 +555,7 @@ export default function Home(): React.JSX.Element {
                     id="homepage.platforms.subtitle"
                     description="Cross-platform section subtitle"
                   >
-                    Prebuilt packages include the runtime so you can install or run Hakata without
-                    setting up .NET separately.
+                    {"You don't need to install .NET."}
                   </Translate>
                 </p>
               </div>
@@ -588,7 +583,7 @@ export default function Home(): React.JSX.Element {
                       id="homepage.bottomCta.title"
                       description="Bottom CTA heading"
                     >
-                      Ready to set up your first provider?
+                      Getting started
                     </Translate>
                   </h2>
                   <p className={styles.bottomCtaBody}>
@@ -596,8 +591,7 @@ export default function Home(): React.JSX.Element {
                       id="homepage.bottomCta.body"
                       description="Bottom CTA description"
                     >
-                      Follow the installation guide for your OS, walk through the three-step setup
-                      wizard, or browse the complete shortcut and troubleshooting references.
+                      Install Hakata and go through the three-step setup wizard. Shortcuts and troubleshooting have their own pages.
                     </Translate>
                   </p>
                 </div>

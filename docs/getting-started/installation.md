@@ -1,119 +1,98 @@
 ---
 title: Installation
 sidebar_position: 1
-description: System requirements and installation instructions for Hakata on Windows, Linux (AppImage, X11, Wayland), and macOS.
+description: What you need and how to install Hakata on Windows, Linux and macOS.
 ---
 
 # Installation
 
-Hakata ships as self-contained desktop builds for **Windows**, **Linux**, and **macOS**. None of the prebuilt packages require you to install the .NET runtime separately.
+Download Hakata from [GitHub Releases](https://github.com/hakata-project/hakata/releases/latest). That is the only official source: there are no official `winget`, `scoop` or Homebrew packages. You don't need to install .NET.
 
-:::info[Official distribution channels]
-Prebuilt releases are published exclusively on [GitHub Releases](https://github.com/hakata-project/hakata/releases/latest). Hakata does **not** currently maintain official `winget`, `scoop`, or Homebrew formulas.
-:::
+To translate anything you also need a [provider](/docs/getting-started/providers): a cloud API such as OpenAI, OpenRouter, Gemini or DeepSeek, or a local server such as Ollama or LM Studio.
 
 ## System requirements
 
-| Platform | OS Requirement | Architecture | Audio / Desktop Notes |
+| Platform | Version | Architecture | Notes |
 | --- | --- | --- | --- |
-| **Windows** | Windows 10 or newer | `x64` | Uses native Windows audio and global hotkeys out of the box |
-| **Linux** | Modern Linux distribution | `x64` | X11 and native Wayland supported; requires `libasound2` and `libsndfile1` for speech |
-| **macOS** | macOS 15 or newer | Apple Silicon (`arm64`) & Intel (`x64`) | Native CoreAudio; ad-hoc signed builds require one-time Privacy & Security approval |
-
-You also need at least one **OpenAI-compatible `/chat/completions` endpoint** — either a cloud API (such as OpenAI, OpenRouter, Gemini, or DeepSeek) or a local server (such as Ollama or LM Studio). See [Providers](/docs/getting-started/providers) for supported presets and URL rules.
-
----
+| Windows | Windows 10 or newer | `x64` | Audio and global hotkeys work without extra setup |
+| Linux | A modern distribution | `x64` | X11 or Wayland. Speech needs `libasound2` and `libsndfile1` |
+| macOS | macOS 15 or newer | Apple Silicon (`arm64`) or Intel (`x64`) | You have to allow the app once in Privacy & Security |
 
 ## Windows
 
-1. Download one of the Windows assets from the [latest release](https://github.com/hakata-project/hakata/releases/latest):
-   - **`Hakata-win-Setup.exe`** *(recommended)* — Velopack installer that installs Hakata into your user profile with **automatic in-place updates**. No administrator privileges are required.
-   - **`Hakata-<version>-win-x64-portable.zip`** — Portable archive containing a `.portable` marker file and no `Update.exe`. Settings and history are still stored per profile unless redirected with `HAKATA_HOME`.
-2. Run `Hakata-win-Setup.exe` (or extract the portable `.zip` and launch `hakata.exe`).
+1. Download one of these files:
+   - `Hakata-win-Setup.exe` (recommended). It installs Hakata into your user profile, needs no admin rights and updates itself.
+   - `Hakata-<version>-win-x64-portable.zip`. The portable version. Settings and history are still stored per profile unless you move them with `HAKATA_HOME`.
+2. Run the installer, or unpack the archive and start `hakata.exe`.
 
-:::tip[Portable update behavior]
-Portable builds still check for new releases by default, but they cannot self-update in place. Instead, Hakata opens the release page and instructs you to verify the new archive against `SHA256SUMS.txt` before extracting it over your existing folder. See [Updates & Hakata Midnight](/docs/security-and-updates/updates-and-midnight) for details.
+:::tip[Updating the portable version]
+The portable version checks for new releases but can't install them. It opens the release page. Check the new archive against `SHA256SUMS.txt`, then unpack it over your existing folder. See [Updates](/docs/security-and-updates/updates-and-midnight).
 :::
-
----
 
 ## Linux
 
-Hakata is distributed for `x64` Linux as a self-contained **AppImage** (`Hakata.AppImage`) with support for both **X11** and **native Wayland**.
-
-1. Download `Hakata.AppImage` from the [latest release](https://github.com/hakata-project/hakata/releases/latest).
-2. Make it executable and launch it:
+1. Download `Hakata.AppImage`.
+2. Make it executable and run it:
 
    ```bash
    chmod +x Hakata.AppImage
    ./Hakata.AppImage
    ```
 
-### Speech dependencies (`libasound2` & `libsndfile1`)
+### Packages for speech
 
-For voice dictation and read-aloud playback on Linux, Hakata routes audio through ALSA to PulseAudio or PipeWire and uses `libsndfile` to decode compressed formats. Make sure both system packages are installed:
+Dictation and read-aloud need two system libraries. Sound goes through ALSA to PulseAudio or PipeWire, and `libsndfile` decodes compressed formats.
 
-- **Debian / Ubuntu / Linux Mint:**
-  ```bash
-  sudo apt update && sudo apt install -y libasound2 libsndfile1
-  ```
-- **Fedora / RHEL-based:**
-  ```bash
-  sudo dnf install alsa-lib libsndfile
-  ```
-- **Arch Linux:**
-  ```bash
-  sudo pacman -S alsa-lib libsndfile
-  ```
+Debian, Ubuntu, Linux Mint:
 
-### AppImage self-updates
+```bash
+sudo apt update && sudo apt install -y libasound2 libsndfile1
+```
 
-`Hakata.AppImage` supports automatic in-place updates when:
+Fedora and RHEL-based:
 
-- The AppImage is stored in a **writable directory** owned by your user (for example, `~/Applications/Hakata.AppImage`).
-- You do **not** run Hakata as `root`.
+```bash
+sudo dnf install alsa-lib libsndfile
+```
 
-If the AppImage is placed in a read-only location or launched as `root`, Hakata falls back to link-only update notifications pointing to GitHub Releases.
+Arch Linux:
 
-### X11 vs. Wayland notes
+```bash
+sudo pacman -S alsa-lib libsndfile
+```
 
-- **X11 sessions** (such as Linux Mint Cinnamon or standard Xorg desktops): Global hotkeys (`Ctrl+Alt+T`, `Ctrl+Alt+J`) and double `Ctrl+C` work directly.
-- **KDE Plasma 6 (Wayland):** Global hotkeys (via `org.freedesktop.portal.GlobalShortcuts`), double `Ctrl+C`, auto-paste (`org.freedesktop.portal.RemoteDesktop`), cursor-adjacent popup placement, and pinning work out of the box. Pinning the popup for the first time writes a KWin window rule (`hakata-quick-translate` in `~/.config/kwinrulesrc`) so the popup stays above fullscreen windows.
-- **GNOME 49 and 50 (Wayland):** Open **Settings → Quick Translate** (or Step 3 of the setup wizard) and click **Install integration**, then **log out and log back in**. This installs the bundled GNOME Shell bridge extension (`hakata-shell-bridge@regularentropy.github.io`) and `hakata.desktop`.
-- **Other Wayland compositors:** If your compositor does not expose the Global Shortcuts portal or clipboard `data-control`, bind a compositor shortcut directly to `hakata --quick-translate` (or the full path to your AppImage, e.g. `/path/to/Hakata.AppImage --quick-translate`, if `hakata` is not on `PATH`).
+### AppImage updates
 
-For full platform-specific behavior, permissions, and troubleshooting, read [Wayland & macOS Integration](/docs/quick-translate/wayland-and-macos).
+The AppImage updates itself if it is in a folder you can write to (for example `~/Applications/Hakata.AppImage`) and you don't run it as `root`. Otherwise Hakata only tells you about the new version and links to GitHub Releases.
 
----
+### X11 and Wayland
+
+- X11 (Linux Mint Cinnamon, plain Xorg desktops): `Ctrl+Alt+T`, `Ctrl+Alt+J` and double `Ctrl+C` work right away.
+- KDE Plasma 6 on Wayland: global hotkeys, double `Ctrl+C`, auto-paste, the popup near the cursor and pinning all work. The first time you pin the popup, Hakata adds a KWin window rule (`hakata-quick-translate` in `~/.config/kwinrulesrc`) to keep it above fullscreen windows.
+- GNOME 49 and 50 on Wayland: open **Settings → Quick Translate** (or step 3 of the setup wizard), click **Install integration**, then log out and back in. This installs the GNOME Shell extension `hakata-shell-bridge@regularentropy.github.io` and `hakata.desktop`.
+- Other Wayland compositors: if yours lacks the Global Shortcuts portal or `data-control`, add a shortcut in the compositor that runs `hakata --quick-translate`. If `hakata` is not on your `PATH`, use the full path, for example `/path/to/Hakata.AppImage --quick-translate`.
+
+More details are in [Wayland & macOS](/docs/quick-translate/wayland-and-macos).
 
 ## macOS
 
-Prebuilt macOS downloads target **macOS 15 or newer** on both **Apple Silicon** (`osx-arm64`) and **Intel** (`osx-x64`).
+1. Download the package for your Mac:
+   - Apple Silicon: `Hakata-osx-arm64-Setup.pkg` or `Hakata-osx-arm64-Portable.zip`
+   - Intel: `Hakata-osx-x64-Setup.pkg` or `Hakata-osx-x64-Portable.zip`
+2. Run the `.pkg` installer, or unpack the `.zip` and move `Hakata.app` to **Applications**.
 
-1. Download the package for your Mac from the [latest release](https://github.com/hakata-project/hakata/releases/latest):
-   - **Apple Silicon:** `Hakata-osx-arm64-Setup.pkg` (or `Hakata-osx-arm64-Portable.zip`)
-   - **Intel:** `Hakata-osx-x64-Setup.pkg` (or `Hakata-osx-x64-Portable.zip`)
-2. Run the `.pkg` installer (or extract the `-Portable.zip` archive and move `Hakata.app` to **Applications**).
+### First launch
 
-### First launch & ad-hoc code signing
+The macOS builds are ad-hoc signed, not notarized by Apple, so Gatekeeper may refuse to open the app:
 
-Hakata's macOS release binaries are **ad-hoc signed** rather than notarized with an Apple Developer ID certificate. On first launch, macOS Gatekeeper may block opening the app directly:
+1. Try to open Hakata once.
+2. Go to **System Settings → Privacy & Security**, scroll to the Security section and click **Open Anyway** next to the message about Hakata.
 
-1. Attempt to open `Hakata` once.
-2. Open **System Settings → Privacy & Security**, scroll to the Security section, and click **Open Anyway** next to the notice for Hakata.
+### Permissions
 
-### Audio & optional macOS permissions
+Sound works out of the box. Two permissions are optional:
 
-- **Audio:** Hakata uses macOS **CoreAudio** natively — no extra audio packages are needed.
-- **Accessibility (optional):** Needed only if you want Quick Translate to capture selected text automatically and paste translations directly into other apps. Without Accessibility permission, Hakata copies translations to your clipboard instead.
-- **Microphone (optional):** Required for voice dictation from the source toolbar. macOS only presents the system Microphone permission prompt when running the packaged `.app` bundle (which includes `NSMicrophoneUsageDescription` in `Info.plist`).
+- Accessibility lets Quick Translate grab the selected text and paste the translation into other apps. Without it, the translation is copied to the clipboard.
+- Microphone is needed for dictation. macOS only asks for it when you run the packaged `.app`.
 
-You can inspect or grant both permissions during Step 3 of the [First-Run Setup](/docs/getting-started/first-run-setup) wizard or later in **Settings → Quick Translate** and **Settings → Speech**.
-
----
-
-## Next steps
-
-- Complete the guided onboarding in [First-Run Setup](/docs/getting-started/first-run-setup).
-- Learn about presets, URL derivation, and local vs. cloud security in [Providers](/docs/getting-started/providers).
-- Want to compile Hakata yourself? See [Building from Source](/docs/getting-started/building-from-source).
+You can grant both in step 3 of the [setup wizard](/docs/getting-started/first-run-setup), or later in **Settings → Quick Translate** and **Settings → Speech**.

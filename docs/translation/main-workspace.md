@@ -1,96 +1,91 @@
 ---
 title: Main Workspace
 sidebar_position: 1
-description: Explore the Hakata Main Window layout, header controls, Source and Translation panes, file drop, inline editing, back-translation, and footer actions.
+description: What is where in the main window, from the header and source box to the translation toolbar and footer.
 ---
 
-# Main Workspace
-
-The **Main Window** is Hakata's full-featured workspace for translating text, refining phrasing, inspecting nuances, and reviewing history. It is organized into five areas: the top **header**, the **History sidebar** on the left, the **language and options bar**, the **dual-pane workspace** in the center, and the **footer** at the bottom.
+# Main window
 
 ![Main window with five numbered areas](/img/docs/en/main.webp)
 
 *1 header · 2 History sidebar · 3 language and options bar · 4 Source and Translation panes · 5 footer*
 
-:::note[Text-only translation]
-Hakata is a text and speech translator. There is **no** OCR or screenshot-region capture built into the application. To translate text from another app, copy or select it with [Quick Translate](/docs/quick-translate/overview-and-triggers), paste it (`Ctrl+Shift+V`), or drop a plain text file onto the window.
-:::
+Hakata translates text and speech. It can't recognize text in pictures or screenshots. To translate text from another application, copy it and paste (`Ctrl+Shift+V`), use [Quick Translate](/docs/quick-translate/overview-and-triggers), or drop a text file onto the window.
 
-## Header controls
+On macOS, use `Cmd` instead of `Ctrl` in the shortcuts below.
 
-Across the top of the Main Window, the header gives you quick access to session-level controls (using `Cmd` instead of `Ctrl` for in-app shortcuts on macOS):
+## Header
 
-- **Sidebar toggle (`Ctrl+B`):** Show or hide the [History sidebar](/docs/speech-and-history/history-and-costs) on the left. You can also drag the divider between the sidebar and the workspace to resize it between `150` and `420` px (default `210` px).
-- **Model quick-switcher:** Click the model chip to temporarily override the provider and model for the current Main Window session without modifying your saved tier settings. See [Models & Quality Tiers](/docs/translation/models-and-tiers).
-- **Profile switcher:** Displays the active [profile](/docs/speech-and-history/profiles) (such as `default`). Click it to switch profiles or jump to **Manage profiles…**.
-- **Quick Translate (`Ctrl+Shift+Q`):** Opens the [Quick Translate](/docs/quick-translate/overview-and-triggers) floating popup.
-- **Keyboard shortcuts:** Opens a quick reference popover listing the main workspace shortcuts. See [Keyboard Shortcuts](/docs/reference/keyboard-shortcuts).
-- **Appearance (Theme):** Cycles the color theme between **Light**, **Dark**, and **Follow OS** (`System`).
-- **Settings (`Ctrl+,`):** Opens the Settings window. When a newer release of Hakata is detected, this icon switches to an update indicator.
+| Control | What it does |
+| --- | --- |
+| Sidebar button (`Ctrl+B`) | Shows or hides [History](/docs/speech-and-history/history-and-costs). Drag the divider to set its width from `150` to `420` px (`210` by default) |
+| Model button | Uses [another model](/docs/translation/models-and-tiers) for now, without changing your settings |
+| Profile name | Switches [profiles](/docs/speech-and-history/profiles) or opens **Manage profiles…** |
+| Quick Translate (`Ctrl+Shift+Q`) | Opens the [popup](/docs/quick-translate/overview-and-triggers) |
+| Keyboard shortcuts | Lists the main [shortcuts](/docs/reference/keyboard-shortcuts) |
+| Theme | Switches between **Light**, **Dark** and **Follow OS** |
+| **Settings** (`Ctrl+,`) | Opens settings. The icon changes when a new version is out |
 
-## Language & options bar
+## Language and options bar
 
-Directly below the header sit the **Source** and **Target** language pickers, the **Swap** button (`Ctrl+Shift+S`), the **Basic / Standard / Best** quality tier selector, the collapsible **More options** deck, and any active **Glossary** or **Preset** badges.
+Below the header are the [source and target languages](/docs/translation/languages-and-routing), the swap button (`Ctrl+Shift+S`), the [quality tier](/docs/translation/models-and-tiers) (**Basic / Standard / Best**), [**More options**](/docs/translation/options-and-presets) and labels for the active glossary and preset.
 
-- For language selection and auto-detect rules, see [Languages & Auto-Detect Routing](/docs/translation/languages-and-routing).
-- For quality tiers and model routing, see [Models & Quality Tiers](/docs/translation/models-and-tiers).
-- For tone, audience, context, and presets, see [Translation Options & Presets](/docs/translation/options-and-presets).
-
-## Dual-pane workspace
-
-The center workspace splits **Source** (left) and **Translation** (right) with a draggable vertical splitter so you can resize either pane.
-
-### Source pane
+## Source pane
 
 ![Source pane buttons](/img/docs/en/toolbar-source.webp)
 
 *1 Paste · 2 Microphone · 3 Clear*
 
-Type or paste text directly into the **Source** editor (`Ctrl+K` focuses the source box from anywhere in the window). The Source pane header and editor include:
+`Ctrl+K` puts the cursor in the source box from anywhere in the window. Drag the divider between the two panes to resize them.
 
-- **Detected language chip:** When Source is set to **Detect Language** (or when Hakata detects a script mismatch against the chosen source language), a clickable `Detected (<Language>)` chip appears next to the **Source** title. Click it to lock that language as the explicit Source language.
-- **Paste (`Ctrl+Shift+V`):** Replaces the source text with the current clipboard text, clears any stale non-error status, and focuses the input box.
-- **Microphone (Dictation):** Click to record speech (`16 kHz`, 16-bit mono PCM WAV, up to **5 minutes** per take), then click again to transcribe it into the source box via `/audio/transcriptions`. Transcribed text is appended to any existing source text rather than overwriting it. See [Speech & Dictation](/docs/speech-and-history/speech-and-dictation).
-- **Clear (`Ctrl+N`):** Clears both the Source and Translation panes, cancels any in-flight run, resets the usage display, and focuses the source box.
-- **Drag-and-drop file loading:** Drag plain text files directly onto the Main Window to load them into the Source pane.
-  - **Size limit:** Files up to **1 MB** (`1,048,576` bytes) are accepted.
-  - **One file at a time:** If you drop multiple files, Hakata loads the first file and notes how many additional files were skipped.
-  - **Safety & format checks:** Folders, symbolic links (or files inside symlinked parent paths), empty files, and binary files containing `NUL` (`\0`) bytes are rejected with a status message. Dropping plain text directly is also supported.
-- **Source transliteration:** For non-Latin scripts within the character limit (default `400` characters), an italicized Latin-letter reading appears beneath the source text. See [Long Texts & Transliteration](/docs/translation/long-texts-and-transliteration).
-- **Phrase variants:** Highlighting a word or short phrase (up to `160` characters on a single line) reveals a floating **Variants** pill (also available from the right-click menu as **Phrase variants** or via `Ctrl+I`). See [Alternatives & Word Insights](/docs/translation/alternatives-and-insights).
-- **SecretGuard banner:** If [SecretGuard](/docs/security-and-updates/secret-guard) detects an API key, token, private key, or credential, a warning banner pauses sending and lets you **Clear**, **Mask & translate**, **Translate safely** (local placeholder round-trip), or **Translate anyway**.
+- **Paste** (`Ctrl+Shift+V`) replaces the source text with the clipboard.
+- **Microphone** records up to 5 minutes (`16 kHz`, 16-bit mono WAV). Click again to get the text, which is added after what is already in the box. See [Speech & Dictation](/docs/speech-and-history/speech-and-dictation).
+- **Clear** (`Ctrl+N`) empties both panes, stops the running request and resets the usage counter.
 
-### Translation pane
+You can drop a plain text file of up to 1 MB (`1,048,576` bytes) onto the window, or drop text itself. If you drop several files, the first is loaded and you are told how many were skipped. Folders, symbolic links (or files inside linked folders), empty files and binary files (with `NUL` bytes) are refused.
 
-As your provider responds, Hakata streams the translation live into the **Translation** pane while stripping invisible control or bidirectional override characters.
+The source box can also show:
+
+- `Detected (<Language>)` next to the title, when the language is detected or the script doesn't match the chosen language. Click it to fix that language.
+- A [Latin transliteration](/docs/translation/long-texts-and-transliteration) under text in another script, up to 400 characters by default.
+- A **Variants** button when you select a word or short phrase (one line, up to 160 characters). Also **Phrase variants** on right-click, or `Ctrl+I`. See [Alternatives & Word Insights](/docs/translation/alternatives-and-insights).
+- A [SecretGuard](/docs/security-and-updates/secret-guard) warning, if the text contains a key, token or password. You choose **Clear**, **Mask & translate**, **Translate safely** or **Translate anyway**.
+
+## Translation pane
+
+The translation appears as the model sends it. Invisible control characters and text-direction overrides are removed.
 
 ![Translation pane buttons](/img/docs/en/toolbar-translation.webp)
 
 *1 Revert to original · 2 Changes from original · 3 Copy · 4 Favorite · 5 Listen · 6 Export audio · 7 Alternative translations · 8 Key nuances · 9 Back-translation. Buttons 1 and 2 appear after you change the translation.*
 
-- **Inline editing:** Once streaming finishes (and no AI phrase rewrite is running), the Translation box becomes editable. Click directly inside the translation to adjust wording; edits are saved automatically to the current history entry when focus leaves the box or when you start another action.
-- **Revert to original & Changes from original:** As soon as you edit the translation (or apply an alternative or Word Insight variant), two toolbar buttons appear:
-  - **Revert to original:** Restores the provider's original translation (undoable with `Ctrl+Z`).
-  - **Changes from original:** Opens an inline diff card highlighting additions and removals between the original output and your current text.
-- **Copy (`Ctrl+Shift+C`):** Copies the full translation to the clipboard and briefly displays a `Copied` confirmation in the footer.
-- **Favorite:** Stars or unstars the active history entry so it appears under the **Favorites** filter in the History sidebar and retains its cached audio.
-- **Listen & Export audio:** Click the speaker button to synthesize and play the translation via `/audio/speech` (`Ctrl+Click` — or `Cmd+Click` on macOS — forces a fresh render instead of replaying from the local encrypted cache). Click the download icon to export the rendered audio as `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.aiff`, or `.webm`. See [Speech & Dictation](/docs/speech-and-history/speech-and-dictation).
-- **Alternative translations:** Requests `1–5` alternative renderings with brief explanations and an optional diff view. See [Alternatives & Word Insights](/docs/translation/alternatives-and-insights).
-- **Key nuances (Word insights):** Highlights nuanced words and phrases with inline underlines, hover previews, click-to-replace variants, AI-adjusted rewrites, and one-click Glossary rules. See [Alternatives & Word Insights](/docs/translation/alternatives-and-insights).
-- **Back-translation:** Click the translate-back icon to translate the current output literally back into the source language so you can check for omissions or drift. The card includes a **Diff vs source** toggle (enabled by default) and a **Copy** button. Back-translation clears automatically if you manually edit the translation.
-- **Outdated banner:** If you edit the source text, switch languages, change options/presets, or switch models/tiers after a translation finishes, an **Outdated - source or options changed** banner appears above the output with an **Update** button (`Ctrl+Enter`). Editing back to the exact previous source, languages, and options clears the banner automatically.
+Once the translation is finished, you can edit it right in the box. The changes are saved to history when you leave the box or start another action.
 
-## Footer bar
+| Button | What it does |
+| --- | --- |
+| **Revert to original** | Brings back the model's translation (`Ctrl+Z` undoes this) |
+| **Changes from original** | Shows what you added and removed |
+| Copy (`Ctrl+Shift+C`) | Copies the translation |
+| Favorite | Marks the history entry so it shows under **Favorites** and keeps its audio |
+| Listen | Reads the translation aloud. `Ctrl`+click generates the audio again instead of using the saved copy |
+| Export audio | Saves it as `.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.aiff` or `.webm` |
+| **Alternative translations** | Asks for 1 to 5 [other versions](/docs/translation/alternatives-and-insights) |
+| **Key nuances** | Underlines words with [other possible wordings](/docs/translation/alternatives-and-insights) |
+| Back-translation | Translates the result back so you can spot omissions. **Diff vs source** is on by default. Editing the translation removes the card |
 
-The footer tracks progress, billing, and run actions:
+If you change the text, languages, options or model after translating, you see **Outdated - source or options changed** with an **Update** button (`Ctrl+Enter`). The message goes away if you put everything back.
 
-- **Progress bar:** An indeterminate progress bar runs along the top edge of the footer during active translations, chunked passes, extras requests, dictation transcription, or audio rendering.
-- **Character count:** Displays the live character count of the Source pane.
-- **Usage / Cost chip:** Shows input (`↑`) and output (`↓`) tokens (marked `(approx.)` if the provider did not report usage) plus the estimated or provider-reported cost. Click the chip (or **Set token price**) to view or override the per-1M-token input and output rates for the active provider and model. See [History & Cost Tracking](/docs/speech-and-history/history-and-costs).
-- **Long input indicator:** Appears when the source text exceeds your configured chunk threshold (`Long input - will translate in chunks`). See [Long Texts & Transliteration](/docs/translation/long-texts-and-transliteration).
-- **Status line:** Shows run timing (for example, `Done in 1.2s`), chunk progress (`Translating (2/4)…`), or actionable errors. When a configuration issue can be fixed in Settings (such as an invalid API key or base URL), an **Open Settings** link appears right next to the status message.
-- **Action buttons:**
-  - **Retry:** Appears when a translation fails on a retryable error, letting you re-run immediately.
-  - **New:** Clears both panes and focuses the Source box (`Ctrl+N`).
-  - **Stop (`Esc`):** Shown while any request, recording, or playback is active; cancels the active task while preserving any streamed partial text (partial translations are kept in history when saved).
-  - **Translate (`Ctrl+Enter`):** Starts translating the source text. Disabled when no provider is configured in **Settings → Providers**.
+## Footer
+
+The footer shows the character count, progress and errors. For errors you can fix in settings, such as a wrong key or address, there is an **Open Settings** link.
+
+The usage label shows input (`↑`) and output (`↓`) tokens and the cost. `(approx.)` means the provider didn't report usage. Click it (or **Set token price**) to see or change the [prices](/docs/speech-and-history/history-and-costs).
+
+`Long input - will translate in chunks` means the text will be [split into parts](/docs/translation/long-texts-and-transliteration).
+
+Buttons:
+
+- **Translate** (`Ctrl+Enter`). Disabled until you add a provider.
+- **Stop** (`Esc`) stops a request, recording or playback. Text already received is kept.
+- **Retry** appears after an error that may not repeat.
+- **New** (`Ctrl+N`) clears both panes.

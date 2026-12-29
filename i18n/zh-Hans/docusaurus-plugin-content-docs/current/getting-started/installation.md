@@ -1,119 +1,98 @@
 ---
 title: 安装指南
 sidebar_position: 1
-description: Hakata 在 Windows、Linux（AppImage、X11、Wayland）和 macOS 上的系统要求与安装说明。
+description: 在 Windows、Linux 和 macOS 上安装 Hakata 需要什么、怎么装。
 ---
 
 # 安装指南
 
-Hakata 为 **Windows**、**Linux** 和 **macOS** 提供自包含的桌面端构建版本。所有预构建安装包均无需您单独安装 .NET 运行时。
+请从 [GitHub Releases](https://github.com/hakata-project/hakata/releases/latest) 下载 Hakata。这是唯一的官方来源：`winget`、`scoop` 和 Homebrew 上没有官方软件包。不需要安装 .NET。
 
-:::info[官方分发渠道]
-预构建版本仅在 [GitHub Releases](https://github.com/hakata-project/hakata/releases/latest) 发布。Hakata 目前**不**维护官方的 `winget`、`scoop` 或 Homebrew 软件源。
-:::
+要翻译内容，还需要一个[提供商](/docs/getting-started/providers)：可以是 OpenAI、OpenRouter、Gemini、DeepSeek 这样的云端 API，也可以是 Ollama 或 LM Studio 这样的本地服务。
 
 ## 系统要求
 
-| 平台 | 操作系统要求 | 架构 | 音频与桌面说明 |
+| 平台 | 版本 | 架构 | 说明 |
 | --- | --- | --- | --- |
-| **Windows** | Windows 10 或更高版本 | `x64` | 开箱即用，支持原生 Windows 音频和全局热键 |
-| **Linux** | 现代 Linux 发行版 | `x64` | 支持 X11 与原生 Wayland；语音功能需要 `libasound2` 和 `libsndfile1` |
-| **macOS** | macOS 15 或更高版本 | Apple Silicon (`arm64`) 与 Intel (`x64`) | 原生 CoreAudio；临时签名（ad-hoc）构建在首次启动时需要在“隐私与安全性”中一次性批准 |
-
-您还需要至少一个 **OpenAI 兼容的 `/chat/completions` 端点**——可以是云端 API（如 OpenAI、OpenRouter、Gemini 或 DeepSeek），也可以是本地服务（如 Ollama 或 LM Studio）。支持的预设和 URL 规则请参见[提供商](/docs/getting-started/providers)。
-
----
+| Windows | Windows 10 或更高 | `x64` | 音频和全局热键无需额外设置 |
+| Linux | 较新的发行版 | `x64` | X11 或 Wayland。语音功能需要 `libasound2` 和 `libsndfile1` |
+| macOS | macOS 15 或更高 | Apple Silicon（`arm64`）或 Intel（`x64`） | 需要在“隐私与安全性”中允许一次 |
 
 ## Windows
 
-1. 从[最新发布页面](https://github.com/hakata-project/hakata/releases/latest)下载以下任一 Windows 安装包：
-   - **`Hakata-win-Setup.exe`** *（推荐）* — 基于 Velopack 的安装程序，可将 Hakata 安装到您的用户目录并支持**自动就地更新**，无需管理员权限。
-   - **`Hakata-<version>-win-x64-portable.zip`** — 便携版压缩包，内含 `.portable` 标记文件且不含 `Update.exe`。除非通过 `HAKATA_HOME` 重定向，否则设置和历史记录仍按配置文件保存在标准位置。
-2. 运行 `Hakata-win-Setup.exe`（或解压便携版 `.zip` 后启动 `hakata.exe`）。
+1. 下载下面任意一个文件：
+   - `Hakata-win-Setup.exe`（推荐）。它把 Hakata 装到你的用户目录，不需要管理员权限，并且能自动更新。
+   - `Hakata-<version>-win-x64-portable.zip`。便携版。设置和历史记录仍按配置文件保存在默认位置，除非用 `HAKATA_HOME` 改到别处。
+2. 运行安装程序，或解压压缩包后启动 `hakata.exe`。
 
-:::tip[便携版更新行为]
-便携版默认仍会检查新版本，但无法就地自我更新。发现更新时，Hakata 会打开版本发布页面，提示您先对照 `SHA256SUMS.txt` 校验新压缩包，再解压覆盖现有文件夹。详情请参见[更新与 Hakata Midnight](/docs/security-and-updates/updates-and-midnight)。
+:::tip[更新便携版]
+便携版会检查新版本，但不能自己安装。它会打开发布页面。请用 `SHA256SUMS.txt` 校验新的压缩包，再解压覆盖现有文件夹。见[更新](/docs/security-and-updates/updates-and-midnight)。
 :::
-
----
 
 ## Linux
 
-Hakata 为 `x64` 架构的 Linux 提供自包含的 **AppImage**（`Hakata.AppImage`），同时支持 **X11** 与**原生 Wayland**。
-
-1. 从[最新发布页面](https://github.com/hakata-project/hakata/releases/latest)下载 `Hakata.AppImage`。
-2. 赋予可执行权限并启动：
+1. 下载 `Hakata.AppImage`。
+2. 加上可执行权限后运行：
 
    ```bash
    chmod +x Hakata.AppImage
    ./Hakata.AppImage
    ```
 
-### 语音依赖（`libasound2` 与 `libsndfile1`）
+### 语音功能需要的软件包
 
-在 Linux 上使用语音听写与朗读播放时，Hakata 会通过 ALSA 将音频路由到 PulseAudio 或 PipeWire，并使用 `libsndfile` 解码压缩音频格式。请确保已安装以下两个系统软件包：
+听写和朗读需要两个系统库。声音经 ALSA 送到 PulseAudio 或 PipeWire，压缩格式由 `libsndfile` 解码。
 
-- **Debian / Ubuntu / Linux Mint：**
-  ```bash
-  sudo apt update && sudo apt install -y libasound2 libsndfile1
-  ```
-- **Fedora / 基于 RHEL 的发行版：**
-  ```bash
-  sudo dnf install alsa-lib libsndfile
-  ```
-- **Arch Linux：**
-  ```bash
-  sudo pacman -S alsa-lib libsndfile
-  ```
+Debian、Ubuntu、Linux Mint：
 
-### AppImage 自动更新
+```bash
+sudo apt update && sudo apt install -y libasound2 libsndfile1
+```
 
-满足以下条件时，`Hakata.AppImage` 支持自动就地更新：
+Fedora 和 RHEL 系发行版：
 
-- AppImage 存放在归当前用户所有的**可写目录**中（例如 `~/Applications/Hakata.AppImage`）。
-- 您**未**以 `root` 身份运行 Hakata。
+```bash
+sudo dnf install alsa-lib libsndfile
+```
 
-若 AppImage 位于只读目录或以 `root` 身份启动，Hakata 会回退为仅提供指向 GitHub Releases 页面的更新通知。
+Arch Linux：
 
-### X11 与 Wayland 说明
+```bash
+sudo pacman -S alsa-lib libsndfile
+```
 
-- **X11 会话**（如 Linux Mint Cinnamon 或标准 Xorg 桌面）：全局热键（`Ctrl+Alt+T`、`Ctrl+Alt+J`）与双击 `Ctrl+C` 可直接使用。
-- **KDE Plasma 6（Wayland）：** 全局热键（通过 `org.freedesktop.portal.GlobalShortcuts`）、双击 `Ctrl+C`、自动粘贴（`org.freedesktop.portal.RemoteDesktop`）、指针旁弹窗定位及固定窗口功能均可开箱即用。首次固定弹窗时，系统会在 `~/.config/kwinrulesrc` 中写入一条 KWin 窗口规则（`hakata-quick-translate`），使弹窗保持在全屏窗口之上。
-- **GNOME 49 与 50（Wayland）：** 打开 **设置 → 快速翻译**（或配置向导第 3 步），点击 **安装桌面集成**，然后**注销并重新登录**。此操作会安装内置的 GNOME Shell 桥接扩展（`hakata-shell-bridge@regularentropy.github.io`）和 `hakata.desktop`。
-- **其他 Wayland 合成器：** 如果您的合成器未提供 Global Shortcuts 门户或剪贴板 `data-control` 协议，请直接在合成器中将快捷键绑定到 `hakata --quick-translate`（若 `hakata` 不在 `PATH` 中，请使用 AppImage 的完整路径，例如 `/path/to/Hakata.AppImage --quick-translate`）。
+### AppImage 更新
 
-有关平台专属行为、权限与故障排查的完整说明，请阅读 [Wayland 与 macOS 配置](/docs/quick-translate/wayland-and-macos)。
+如果 AppImage 放在你有写权限的文件夹里（例如 `~/Applications/Hakata.AppImage`），并且不是以 `root` 身份运行，它可以自动更新。否则 Hakata 只会提示有新版本，并给出 GitHub Releases 的链接。
 
----
+### X11 和 Wayland
+
+- X11（Linux Mint Cinnamon、普通 Xorg 桌面）：`Ctrl+Alt+T`、`Ctrl+Alt+J` 和双击 `Ctrl+C` 直接可用。
+- Wayland 上的 KDE Plasma 6：全局热键、双击 `Ctrl+C`、自动粘贴、光标旁弹窗和固定窗口都可用。首次固定弹窗时，Hakata 会添加一条 KWin 窗口规则（`~/.config/kwinrulesrc` 中的 `hakata-quick-translate`），让弹窗保持在全屏窗口之上。
+- Wayland 上的 GNOME 49 和 50：打开 **设置 → 快速翻译**（或配置向导第 3 步），点击 **安装桌面集成**，然后注销再重新登录。这会安装 GNOME Shell 扩展 `hakata-shell-bridge@regularentropy.github.io` 和 `hakata.desktop`。
+- 其他 Wayland 合成器：如果你的合成器没有 Global Shortcuts 门户或 `data-control`，请在合成器里添加一个运行 `hakata --quick-translate` 的快捷键。如果 `hakata` 不在 `PATH` 中，请写完整路径，例如 `/path/to/Hakata.AppImage --quick-translate`。
+
+更多细节见 [Wayland 与 macOS](/docs/quick-translate/wayland-and-macos)。
 
 ## macOS
 
-macOS 预构建版本支持 **macOS 15 或更高版本**，提供 **Apple Silicon**（`osx-arm64`）与 **Intel**（`osx-x64`）两种架构。
+1. 下载适合你这台 Mac 的安装包：
+   - Apple Silicon：`Hakata-osx-arm64-Setup.pkg` 或 `Hakata-osx-arm64-Portable.zip`
+   - Intel：`Hakata-osx-x64-Setup.pkg` 或 `Hakata-osx-x64-Portable.zip`
+2. 运行 `.pkg` 安装包，或者解压 `.zip` 后把 `Hakata.app` 移到**应用程序**文件夹。
 
-1. 从[最新发布页面](https://github.com/hakata-project/hakata/releases/latest)下载适用于您 Mac 的安装包：
-   - **Apple Silicon：** `Hakata-osx-arm64-Setup.pkg`（或 `Hakata-osx-arm64-Portable.zip`）
-   - **Intel：** `Hakata-osx-x64-Setup.pkg`（或 `Hakata-osx-x64-Portable.zip`）
-2. 运行 `.pkg` 安装包（或解压 `-Portable.zip` 压缩包并将 `Hakata.app` 移至**应用程序**文件夹）。
+### 首次启动
 
-### 首次启动与临时签名
+macOS 版本使用临时签名（ad-hoc），没有经过 Apple 公证，所以 Gatekeeper 可能拒绝打开应用：
 
-Hakata 的 macOS 发布二进制文件采用**临时签名（ad-hoc signed）**，未使用 Apple Developer ID 证书公证。首次启动时，macOS Gatekeeper 可能会阻止直接打开应用：
+1. 先尝试打开一次 Hakata。
+2. 进入 **系统设置 → 隐私与安全性**，滚动到“安全性”部分，点击 Hakata 提示旁边的 **仍要打开**。
 
-1. 尝试打开一次 `Hakata`。
-2. 打开 **系统设置 → 隐私与安全性**，向下滚动至“安全性”部分，点击 Hakata 提示旁的 **仍要打开**。
+### 权限
 
-### 音频与可选 macOS 权限
+声音功能开箱即用。有两项可选权限：
 
-- **音频：** Hakata 原生使用 macOS **CoreAudio**，无需额外安装音频组件。
-- **辅助功能（可选）：** 仅当您希望快速翻译自动获取选中文本并将译文直接粘贴到其他应用时才需要开启。未授予**辅助功能**权限时，Hakata 会将译文复制到剪贴板。
-- **麦克风（可选）：** 用于从原文工具栏进行语音听写。仅在运行打包后的 `.app` 应用包（其 `Info.plist` 中包含 `NSMicrophoneUsageDescription`）时，macOS 才会弹出系统麦克风权限请求。
+- 辅助功能：让快速翻译能读取选中的文本，并把译文粘贴到其他应用里。没有它时，译文会复制到剪贴板。
+- 麦克风：听写需要。只有运行打包好的 `.app` 时，macOS 才会请求这项权限。
 
-您可以在[首次配置](/docs/getting-started/first-run-setup)向导第 3 步检查或授予这两项权限，也可以稍后在 **设置 → 快速翻译** 和 **设置 → 语音** 中配置。
-
----
-
-## 下一步
-
-- 通过[首次配置](/docs/getting-started/first-run-setup)完成引导式初始化。
-- 在[提供商](/docs/getting-started/providers)中了解内置预设、URL 推导规则及本地/云端安全策略。
-- 希望自行编译 Hakata？请查看[从源码构建](/docs/getting-started/building-from-source)。
+这两项权限可以在[配置向导](/docs/getting-started/first-run-setup)第 3 步授予，也可以之后在 **设置 → 快速翻译** 和 **设置 → 语音** 中授予。
