@@ -18,7 +18,7 @@ Hakata 原生运行于 Wayland，并会自动检测当前合成器支持的能�
 - **双击 `Ctrl+C` 与选中文本捕获**在合成器支持时通过 Wayland `data-control` 协议实现。
 - **自动粘贴**通过 GNOME Shell 扩展或 `org.freedesktop.portal.RemoteDesktop` 实现。
 
-:::info Wayland 上的上下文快捷键默认值
+:::info[Wayland 上的上下文快捷键默认值]
 在原生 Wayland 会话中，**上下文快捷键**默认处于**关闭**（空）状态，因为每次注册新的全局快捷键时 Wayland 门户都会向用户弹出确认提示。准备好绑定时，请打开 **设置 → 快速翻译**，在 **上下文快捷键** 旁点击 **录制**。
 :::
 
@@ -31,7 +31,7 @@ Hakata 原生运行于 Wayland，并会自动检测当前合成器支持的能�
 - **通过 RemoteDesktop 门户自动粘贴：** 自动粘贴使用 `org.freedesktop.portal.RemoteDesktop`（`persist_mode = 2`）。在 Plasma 上**首次**粘贴到其他应用时，KDE 会显示一次权限确认对话框；授权后，Hakata 会将 `remote-desktop.token` 保存在您的配置文件目录中，后续粘贴即可静默完成。Hakata 发送的是物理按键 `V` 的键码，因此即使当前处于非拉丁键盘布局（如俄语或日语），`Ctrl+V` 也能正常生效。
 - **首次固定全屏置顶规则（Plasma 6.1+）：** KWin 通常会让“始终置顶”窗口被全屏应用遮挡。在 Plasma 6.1 及更高版本上，当您第一次**固定**快速翻译弹窗时，Hakata 会调用 `kwriteconfig6` 在 `~/.config/kwinrulesrc` 中添加一条名为 **“Hakata: Quick Translate above fullscreen windows”** 的窗口规则（`hakata-quick-translate`），使固定弹窗和状态轻提示能够保持在全屏窗口之上。您随时可以在 KDE **系统设置 → 窗口规则**中查看或删除此规则。
 
-:::tip KDE 上的门户注册
+:::tip[KDE 上的门户注册]
 如果您的桌面环境要求必须存在 `.desktop` 入口文件才能使用 `org.freedesktop.portal.GlobalShortcuts`，请打开 **设置 → 快速翻译**，在 **Wayland 桌面集成** 下点击 **安装桌面集成**。
 :::
 
@@ -54,7 +54,7 @@ Hakata 内置了 **Hakata Shell Bridge** GNOME 扩展（`hakata-shell-bridge@reg
 
 应用更新后，Hakata 会在启动时自动刷新其托管的扩展副本（除非您将其替换为用于开发的符号链接）。要卸载桌面入口和扩展，请在 **设置 → 快速翻译** 中点击 **移除**。
 
-:::note GNOME 扩展的安全权衡
+:::note[GNOME 扩展的安全权衡]
 该扩展会在您的用户会话总线上暴露一个极简 D-Bus 服务（`io.github.regularentropy.Hakata.Shell`）。其中窗口管理方法仅能操作 Hakata 自身的窗口，而读取选区和 `Ctrl+V` 粘贴调用可被以您当前用户身份运行的其他本地进程访问。如果您不在 GNOME Wayland 上使用快速翻译，可保持未安装或禁用状态。
 :::
 
@@ -94,6 +94,6 @@ Hakata 内置了 **Hakata Shell Bridge** GNOME 扩展（`hakata-shell-bridge@reg
 4. 在 macOS 辅助功能列表中勾选启用 **Hakata**。
 5. 返回 Hakata——窗口重新激活时设置页会自动刷新权限状态，您也可以点击 **macOS 权限** 标题旁的 **刷新**。
 
-:::note 语音听写权限
+:::note[语音听写权限]
 语音听写所需的麦克风权限在 **设置 → 语音** 中单独配置（且需要运行打包后的 `Hakata.app` 应用包，而非未打包二进制文件）。详情见[语音听写与朗读](/docs/speech-and-history/speech-and-dictation)。
 :::

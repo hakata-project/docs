@@ -41,6 +41,11 @@ jobs:
       - name: Build website
         run: pnpm build
 
+      # A ':::' left in a page means an admonition was not parsed, and the build does not fail on it.
+      - name: Check admonitions
+        run: |
+          ! grep -rlE ':::(note|tip|info|warning|caution|danger)' build --include='*.html'
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

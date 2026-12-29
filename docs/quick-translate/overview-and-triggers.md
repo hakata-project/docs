@@ -46,6 +46,8 @@ Opens a compact floating card near your cursor (or centered if cursor coordinate
 
 ### Translate and paste result
 
+![Status toast while translating](/img/docs/en/toast.webp)
+
 Runs headlessly without opening the full popup:
 
 1. A small status toast appears near the cursor (`Translating…`, or `Translating (with context)…` if a pinned popup currently holds context). For multi-chunk inputs, it displays chunk progress.
@@ -55,6 +57,10 @@ Runs headlessly without opening the full popup:
 If you do not have paste permissions or platform support (for example, on macOS without Accessibility or on Wayland without the GNOME extension or portal paste), Hakata copies the result to your clipboard and shows a status toast (`Translated & copied to clipboard` or `Translated & copied (enable Accessibility to auto-paste)`). If translation fails, paste fails, or **SecretGuard** pauses the request, Hakata automatically falls back to opening the popup so nothing is lost.
 
 ## Inside the Quick Translate popup
+
+![Quick Translate popup with numbered areas](/img/docs/en/quick.webp)
+
+*1 languages and window controls · 2 preset, model and quality tier · 3 source text · 4 translation · 5 action buttons*
 
 ### Header & window controls
 

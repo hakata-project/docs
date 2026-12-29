@@ -8,6 +8,8 @@ description: Hakata 设置窗口全部 11 个选项卡的完整参考，包含�
 
 从主窗口顶部栏点击**设置**，或按 `Ctrl+,`（macOS 为 `Cmd+,`）打开设置窗口。使用左侧导航栏顶部的实时 **搜索… (`Ctrl+F`)** 搜索框，可跨所有选项卡直接定位任意设置项。
 
+![设置中的提供商标签页](/img/docs/zh-Hans/settings-providers.webp)
+
 选项卡按设置窗口中显示的精确顺序列出：
 
 1. [提供商](#1-providers)

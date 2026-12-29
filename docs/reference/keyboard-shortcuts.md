@@ -27,7 +27,7 @@ Global triggers work from any application on Windows, Linux (X11 and Wayland por
 | `Ctrl+Alt+J` *(off by default on Wayland)* | `Ctrl+Option+J` | Capture selected text as **Context** for Quick Translate; if nothing is selected, continue to the next reply |
 | `Ctrl+C` twice (`80–800 ms`) | `Cmd+C` twice (`40–800 ms`) | Trigger **Quick Translate** via double-copy |
 
-:::note Wayland context shortcut default
+:::note[Wayland context shortcut default]
 On native Linux Wayland sessions, registering a global shortcut triggers a desktop confirmation prompt. Because of that, the **Context shortcut** starts empty (**Off**) on Wayland until you assign one in **Settings → Quick Translate**. On compositors without the Global Shortcuts portal, bind a desktop shortcut to `hakata --quick-translate`. See [Wayland & macOS Setup](/docs/quick-translate/wayland-and-macos).
 :::
 

@@ -32,7 +32,7 @@ dotnet run --project src/hakata -- --profile work
 
 See [CLI & Environment](/docs/reference/cli-and-environment) for all supported command-line flags and the `HAKATA_HOME` environment variable.
 
-:::note macOS Microphone permission when running from source
+:::note[macOS Microphone permission when running from source]
 On macOS, `dotnet run` launches an unbundled binary without an enclosing `.app` bundle or `Info.plist`. Triggering the macOS **Microphone** permission prompt requires running a packaged `.app` bundle containing `NSMicrophoneUsageDescription` in `Info.plist`. Text translation and read-aloud playback still work normally when running from source.
 :::
 

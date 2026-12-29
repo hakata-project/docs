@@ -27,7 +27,7 @@ Hakata 在主窗口、快速翻译弹窗、全局系统触发以及设置对话�
 | `Ctrl+Alt+J` *（Wayland 上默认关闭）* | `Ctrl+Option+J` | 将选中文本捕获为快速翻译的**上下文**；若未选中任何内容，则继续下一条回复 |
 | 连按两次 `Ctrl+C`（`80–800 ms`） | 连按两次 `Cmd+C`（`40–800 ms`） | 通过双击复制触发**快速翻译** |
 
-:::note Wayland 上下文快捷键默认值
+:::note[Wayland 上下文快捷键默认值]
 在原生 Linux Wayland 会话中，注册全局快捷键会触发桌面系统确认弹窗。因此，在您于 **设置 → 快速翻译** 中手动指定之前，Wayland 上的**上下文快捷键**默认为空（**已关闭**）。在不支持 Global Shortcuts 门户的合成器上，请将桌面快捷键直接绑定到 `hakata --quick-translate`。详情见 [Wayland 与 macOS 配置](/docs/quick-translate/wayland-and-macos)。
 :::
 

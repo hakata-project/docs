@@ -12,6 +12,8 @@ In addition to language pairs and quality tiers, Hakata lets you steer tone, aud
 
 Click **More options** in the Main Window options bar to expand or collapse the options deck. When collapsed, a numbered badge on the **More options** button shows how many options are currently set away from their defaults (hover the button for a summary tooltip). Click **Reset** inside the deck to return all tone, audience, context, and preset selections to their defaults.
 
+![More options deck](/img/docs/en/options.webp)
+
 | Option | Choices | What it does |
 | --- | --- | --- |
 | **Formality** | `Default` *(default)*, `Formal`, `Informal` | Controls polite/formal address vs. casual register. |

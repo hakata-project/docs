@@ -8,7 +8,7 @@ description: Hakata 在 Windows、Linux（AppImage、X11、Wayland）和 macOS �
 
 Hakata 为 **Windows**、**Linux** 和 **macOS** 提供自包含的桌面端构建版本。所有预构建安装包均无需您单独安装 .NET 运行时。
 
-:::info 官方分发渠道
+:::info[官方分发渠道]
 预构建版本仅在 [GitHub Releases](https://github.com/hakata-project/hakata/releases/latest) 发布。Hakata 目前**不**维护官方的 `winget`、`scoop` 或 Homebrew 软件源。
 :::
 
@@ -31,7 +31,7 @@ Hakata 为 **Windows**、**Linux** 和 **macOS** 提供自包含的桌面端构�
    - **`Hakata-<version>-win-x64-portable.zip`** — 便携版压缩包，内含 `.portable` 标记文件且不含 `Update.exe`。除非通过 `HAKATA_HOME` 重定向，否则设置和历史记录仍按配置文件保存在标准位置。
 2. 运行 `Hakata-win-Setup.exe`（或解压便携版 `.zip` 后启动 `hakata.exe`）。
 
-:::tip 便携版更新行为
+:::tip[便携版更新行为]
 便携版默认仍会检查新版本，但无法就地自我更新。发现更新时，Hakata 会打开版本发布页面，提示您先对照 `SHA256SUMS.txt` 校验新压缩包，再解压覆盖现有文件夹。详情请参见[更新与 Hakata Midnight](/docs/security-and-updates/updates-and-midnight)。
 :::
 

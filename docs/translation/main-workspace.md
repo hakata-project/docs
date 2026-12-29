@@ -6,9 +6,13 @@ description: Explore the Hakata Main Window layout, header controls, Source and 
 
 # Main Workspace
 
-The **Main Window** is Hakata's full-featured workspace for translating text, refining phrasing, inspecting nuances, and reviewing history. It is organized into four areas: the top **header**, the **History sidebar** on the left, the **language and options bar**, the **dual-pane workspace** in the center, and the **footer** at the bottom.
+The **Main Window** is Hakata's full-featured workspace for translating text, refining phrasing, inspecting nuances, and reviewing history. It is organized into five areas: the top **header**, the **History sidebar** on the left, the **language and options bar**, the **dual-pane workspace** in the center, and the **footer** at the bottom.
 
-:::note Text-only translation
+![Main window with five numbered areas](/img/docs/en/main.webp)
+
+*1 header · 2 History sidebar · 3 language and options bar · 4 Source and Translation panes · 5 footer*
+
+:::note[Text-only translation]
 Hakata is a text and speech translator. There is **no** OCR or screenshot-region capture built into the application. To translate text from another app, copy or select it with [Quick Translate](/docs/quick-translate/overview-and-triggers), paste it (`Ctrl+Shift+V`), or drop a plain text file onto the window.
 :::
 
@@ -38,6 +42,10 @@ The center workspace splits **Source** (left) and **Translation** (right) with a
 
 ### Source pane
 
+![Source pane buttons](/img/docs/en/toolbar-source.webp)
+
+*1 Paste · 2 Microphone · 3 Clear*
+
 Type or paste text directly into the **Source** editor (`Ctrl+K` focuses the source box from anywhere in the window). The Source pane header and editor include:
 
 - **Detected language chip:** When Source is set to **Detect Language** (or when Hakata detects a script mismatch against the chosen source language), a clickable `Detected (<Language>)` chip appears next to the **Source** title. Click it to lock that language as the explicit Source language.
@@ -55,6 +63,10 @@ Type or paste text directly into the **Source** editor (`Ctrl+K` focuses the sou
 ### Translation pane
 
 As your provider responds, Hakata streams the translation live into the **Translation** pane while stripping invisible control or bidirectional override characters.
+
+![Translation pane buttons](/img/docs/en/toolbar-translation.webp)
+
+*1 Revert to original · 2 Changes from original · 3 Copy · 4 Favorite · 5 Listen · 6 Export audio · 7 Alternative translations · 8 Key nuances · 9 Back-translation. Buttons 1 and 2 appear after you change the translation.*
 
 - **Inline editing:** Once streaming finishes (and no AI phrase rewrite is running), the Translation box becomes editable. Click directly inside the translation to adjust wording; edits are saved automatically to the current history entry when focus leaves the box or when you start another action.
 - **Revert to original & Changes from original:** As soon as you edit the translation (or apply an alternative or Word Insight variant), two toolbar buttons appear:

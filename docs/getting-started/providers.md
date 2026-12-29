@@ -10,6 +10,8 @@ Hakata does not lock you into a single vendor. It connects directly to any **Ope
 
 Manage your connections in **Settings → Providers** (`Ctrl+,` on Windows/Linux, `Cmd+,` on macOS).
 
+![Providers tab in Settings](/img/docs/en/settings-providers.webp)
+
 ---
 
 ## Built-in presets
@@ -55,7 +57,7 @@ Hakata derives chat, model-listing, and audio URLs consistently from the **Base 
 
 Hakata enforces a strict transport guard (`CredentialGuardedHandler`) on every provider request before a connection is opened:
 
-:::warning Hard block on credentials over plain HTTP or private/LAN IPs
+:::warning[Hard block on credentials over plain HTTP or private/LAN IPs]
 Hakata **refuses** to send any request carrying credentials (`Authorization` / API key, `X-Api-Key`, `Api-Key`, `Cookie`, or `X-Auth-Token`) to:
 - Any plain **`http://`** URL
 - Any **loopback, private, link-local, CGNAT, or reserved LAN address**

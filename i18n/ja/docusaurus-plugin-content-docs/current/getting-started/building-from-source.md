@@ -32,7 +32,7 @@ dotnet run --project src/hakata -- --profile work
 
 対応しているコマンドラインフラグと `HAKATA_HOME` 環境変数の詳細は [CLI・環境変数・ファイルの場所](/docs/reference/cli-and-environment) を参照してください。
 
-:::note macOS でソースから実行する際のマイク権限
+:::note[macOS でソースから実行する際のマイク権限]
 macOS では、`dotnet run` は `.app` バンドルや `Info.plist` を持たない単体バイナリとして起動します。macOS の **マイク** 権限プロンプトを表示するには、`Info.plist` に `NSMicrophoneUsageDescription` を含むパッケージ化された `.app` バンドルから実行する必要があります。テキスト翻訳と読み上げ再生はソースからの実行でも通常どおり動作します。
 :::
 

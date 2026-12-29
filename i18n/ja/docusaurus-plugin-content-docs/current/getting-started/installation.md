@@ -8,7 +8,7 @@ description: Windows、Linux（AppImage、X11、Wayland）、macOS における 
 
 Hakata は **Windows**、**Linux**、**macOS** 向けの自己完結型デスクトップビルドとして配布されています。いずれのビルド済みパッケージも、別途 .NET ランタイムをインストールする必要はありません。
 
-:::info 公式配布チャネル
+:::info[公式配布チャネル]
 ビルド済みリリースは [GitHub Releases](https://github.com/hakata-project/hakata/releases/latest) でのみ公開されています。現時点では、公式の `winget`、`scoop`、Homebrew フォーミュラは提供していません。
 :::
 
@@ -31,7 +31,7 @@ Hakata は **Windows**、**Linux**、**macOS** 向けの自己完結型デスク
    - **`Hakata-<version>-win-x64-portable.zip`** — `.portable` マーカーファイルを含み、`Update.exe` を含まないポータブルアーカイブです。`HAKATA_HOME` でリダイレクトしない限り、設定と履歴は通常のプロファイルごとに保存されます。
 2. `Hakata-win-Setup.exe` を実行します（ポータブル版の場合は `.zip` を展開して `hakata.exe` を起動します）。
 
-:::tip ポータブル版のアップデート動作
+:::tip[ポータブル版のアップデート動作]
 ポータブルビルドでも既定では新しいリリースの確認を行いますが、その場での自動更新はできません。代わりに Hakata がリリースページを開くので、新しいアーカイブを `SHA256SUMS.txt` で検証してから既存のフォルダーへ上書き展開してください。詳細は [アップデートと Hakata Midnight](/docs/security-and-updates/updates-and-midnight) を参照してください。
 :::
 

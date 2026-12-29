@@ -14,6 +14,8 @@ You can also reopen the wizard at any time later via **Settings → Providers �
 
 ## Step 1 of 3 — Welcome & Appearance
 
+![Setup wizard, step 1](/img/docs/en/setup-1.webp)
+
 The first step introduces Hakata's core principles (bring-your-own API key or local model, Quick Translate from any app, local encryption, and SecretGuard) and lets you configure the look of the interface live:
 
 - **Interface language:** Choose **Follow OS** or pick any of the 7 built-in UI languages (**English**, **日本語**, **简体中文**, **Español**, **Deutsch**, **Français**, **Русский**). Changes apply immediately.
@@ -26,6 +28,8 @@ Click **Get started** to move to Step 2.
 ---
 
 ## Step 2 of 3 — Connect a provider
+
+![Setup wizard, step 2](/img/docs/en/setup-2.webp)
 
 Step 2 lets you connect one or more OpenAI-compatible endpoints.
 
@@ -62,6 +66,8 @@ Click **Continue** to proceed to Step 3.
 
 ## Step 3 of 3 — Tailor your defaults
 
+![Setup wizard, step 3](/img/docs/en/setup-3.webp)
+
 Step 3 sets your default translation and Quick Translate behavior:
 
 1. **Default target language:** Choose the language Hakata translates into by default.
@@ -76,7 +82,7 @@ Step 3 sets your default translation and Quick Translate behavior:
 
 Click **Start translating** to save your configuration and open the Main Window.
 
-:::note Dismissing the wizard early
+:::note[Dismissing the wizard early]
 If you close the onboarding window before clicking **Start translating** on a first run, Hakata saves any language/theme choice you selected and marks onboarding as completed so the wizard does not interrupt your next launch. You can add or edit providers anytime in **Settings → Providers** or reopen the wizard with **Setup wizard**.
 :::
 

@@ -25,10 +25,12 @@ In the Main Window options bar, select one of the three tiers:
 
 Click the **Model** button in the top-right header of the Main Window to switch models on the fly for the **current session** without modifying your saved tier settings:
 
+![Model quick-switcher](/img/docs/en/models.webp)
+
 - Lists the default model and any **Additional models** from every configured provider (labeled `<Provider> · <Model>` when multiple providers are configured), plus any models assigned to tiers.
 - Picking a model creates a **session override**—all Main Window translations, detection, transliteration, alternatives, and back-translations use that override until you either pick another model or click any **Basic / Standard / Best** tier pill (which clears the session override and returns to saved tier routing).
 
-:::tip Adding unlisted models to the switcher
+:::tip[Adding unlisted models to the switcher]
 If your provider's `/models` endpoint omits a model ID (or you want quick access to a custom alias), add it under **Settings → Providers → Additional models**. It will immediately appear in the header quick-switcher and tier model pickers.
 :::
 
@@ -43,7 +45,7 @@ Open **Settings → Models** (`Ctrl+,`) to configure persistent routing:
    - **Effort:** Optional per-tier `reasoning_effort` override (when supported by the provider/model, such as OpenRouter `reasoning.supported_efforts` or standard effort levels). Leave empty to inherit **Default reasoning effort**.
 3. **Default reasoning effort (`All tiers`):** Sets the base `reasoning_effort` sent on any tier that does not specify its own per-tier effort. Leave empty to omit `reasoning_effort` and let the provider decide.
 
-:::info Reasoning effort and temperature
+:::info[Reasoning effort and temperature]
 Reasoning models reject custom `temperature` values. Whenever a tier (or session override) sends a non-empty `reasoning_effort`, Hakata automatically omits `temperature` from the API payload and lets the provider use its default.
 :::
 

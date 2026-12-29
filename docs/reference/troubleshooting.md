@@ -170,6 +170,6 @@ Open **Settings → About → Diagnostics** to adjust logging or open the active
 - **`requests.log` (sensitive — handle carefully):** Written **only** when **Log level** is set to **Maximum, with requests to models**. It records raw chat requests and model responses (no audio) **unencrypted on disk**, even if the profile is password-protected, and remains in `logs/` after you lower the log level. Delete `requests.log` manually once you finish troubleshooting.
 - **Rotation:** Whenever `hakata.log` or `requests.log` exceeds **5 MB**, Hakata renames it once to `.old` (`hakata.log.old` / `requests.log.old`) and starts a fresh file.
 
-:::tip Reporting a bug
+:::tip[Reporting a bug]
 When opening an issue on [GitHub](https://github.com/hakata-project/hakata), include your OS/desktop environment, provider, model, language pair, and `hakata.log`. Check that you did not leave **Maximum** logging on if attaching files from `logs/`.
 :::

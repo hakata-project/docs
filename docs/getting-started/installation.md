@@ -8,7 +8,7 @@ description: System requirements and installation instructions for Hakata on Win
 
 Hakata ships as self-contained desktop builds for **Windows**, **Linux**, and **macOS**. None of the prebuilt packages require you to install the .NET runtime separately.
 
-:::info Official distribution channels
+:::info[Official distribution channels]
 Prebuilt releases are published exclusively on [GitHub Releases](https://github.com/hakata-project/hakata/releases/latest). Hakata does **not** currently maintain official `winget`, `scoop`, or Homebrew formulas.
 :::
 
@@ -31,7 +31,7 @@ You also need at least one **OpenAI-compatible `/chat/completions` endpoint** â€
    - **`Hakata-<version>-win-x64-portable.zip`** â€” Portable archive containing a `.portable` marker file and no `Update.exe`. Settings and history are still stored per profile unless redirected with `HAKATA_HOME`.
 2. Run `Hakata-win-Setup.exe` (or extract the portable `.zip` and launch `hakata.exe`).
 
-:::tip Portable update behavior
+:::tip[Portable update behavior]
 Portable builds still check for new releases by default, but they cannot self-update in place. Instead, Hakata opens the release page and instructs you to verify the new archive against `SHA256SUMS.txt` before extracting it over your existing folder. See [Updates & Hakata Midnight](/docs/security-and-updates/updates-and-midnight) for details.
 :::
 

@@ -10,6 +10,8 @@ Hakata 不会将您锁定在单一供应商。它可直接连接任意 **OpenAI 
 
 请在 **设置 → 提供商**（Windows/Linux 为 `Ctrl+,`，macOS 为 `Cmd+,`）中管理您的连接。
 
+![设置中的提供商标签页](/img/docs/zh-Hans/settings-providers.webp)
+
 ---
 
 ## 内置预设
@@ -55,7 +57,7 @@ Hakata 会根据您输入的**基础 URL** 一致地推导出聊天、模型列�
 
 Hakata 在建立任何连接前，都会通过 `CredentialGuardedHandler` 对每个提供商请求执行严格的传输安全检查：
 
-:::warning 严禁通过明文 HTTP 或向私有/局域网 IP 发送凭据
+:::warning[严禁通过明文 HTTP 或向私有/局域网 IP 发送凭据]
 Hakata **拒绝**将携带凭据（`Authorization` / API 密钥、`X-Api-Key`、`Api-Key`、`Cookie` 或 `X-Auth-Token`）的请求发送至：
 - 任何明文 **`http://`** 地址
 - 任何**回环、私有、链路本地、CGNAT 或保留的局域网地址**

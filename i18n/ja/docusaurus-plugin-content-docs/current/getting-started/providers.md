@@ -10,6 +10,8 @@ Hakata は特定のベンダーに依存しません。クラウドプロバイ�
 
 接続先は **設定 → プロバイダー**（Windows/Linux では `Ctrl+,`、macOS では `Cmd+,`）で管理します。
 
+![設定のプロバイダータブ](/img/docs/ja/settings-providers.webp)
+
 ---
 
 ## 組み込みプリセット
@@ -55,7 +57,7 @@ Hakata は、入力された **ベース URL** からチャット、モデル一
 
 Hakata はすべてのプロバイダーリクエストに対し、接続を開く前に厳格なトランスポートガード（`CredentialGuardedHandler`）を適用します。
 
-:::warning 平文 HTTP やプライベート／LAN IP への認証情報送信の強制ブロック
+:::warning[平文 HTTP やプライベート／LAN IP への認証情報送信の強制ブロック]
 Hakata は、認証情報（`Authorization` / API キー、`X-Api-Key`、`Api-Key`、`Cookie`、`X-Auth-Token`）を含むリクエストを次の宛先へ送信することを**拒否**します。
 - すべての平文 **`http://`** URL
 - すべての**ループバック、プライベート、リンクローカル、CGNAT、または予約済み LAN アドレス**

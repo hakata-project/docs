@@ -43,6 +43,8 @@ If you try to translate when Source and Target resolve to the same language:
 
 **Auto-detect language routing rules** let you define automatic target languages based on what language Hakata detects—for example, *"Whenever the input is Japanese, translate to English; whenever it is any other language, translate to Japanese."*
 
+![Language routing rules in Settings](/img/docs/en/settings-routing.webp)
+
 Configure them in **Settings → Translation → Language routing rules**:
 
 1. Toggle **Apply in Quick Translate** and/or **Apply in main window** depending on where you want rules to run (both are enabled by default).
@@ -58,6 +60,6 @@ When Source is set to **Detect Language** (or auto-switched on script mismatch) 
 2. **Language family match** — a generic base code such as `zh`, `en`, `pt`, or `no` matches regional variants (`zh_cn`, `en_gb`, `pt_br`, `nb`/`nn`), while distinct variant-to-variant pairs (such as `zh_cn` → `zh_tw`) remain allowed.
 3. **Wildcard (`*` Any other language)** — applies when no specific rule matches, as long as the detected source language is not already in the rule's target language family.
 
-:::tip Overriding a rule for one translation
+:::tip[Overriding a rule for one translation]
 In the Main Window, if you manually pick a different **Target** language (or swap languages) for the text currently in the Source box, Hakata respects your manual choice for that text instead of re-applying the routing rule.
 :::

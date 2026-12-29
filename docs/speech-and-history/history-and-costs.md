@@ -14,6 +14,8 @@ Hakata records recent translations locally per [profile](/docs/speech-and-histor
 
 Toggle the History sidebar from the menu button in the main window header or by pressing **`Ctrl+B`** (`Cmd+B` on macOS).
 
+![History sidebar](/img/docs/en/history.webp)
+
 ### Resizing the sidebar
 
 - Drag the vertical splitter between the History sidebar and the main workspace, **or**
@@ -62,6 +64,10 @@ After a translation finishes, the main window footer displays the **Usage / Cost
    - **Settings → Providers**, under the provider card's **Price per 1M tokens** section (includes a **View pricing ↗** link when available for that preset).
    - **Main footer Usage / Cost chip:** Click the chip (or **Set token price** when no price is configured) to open the **Price per 1M tokens** flyout for the active provider and model. Updating prices there immediately recalculates the cost shown for the current live run.
 4. **Speech pricing:** Configure manual fallback rates for **Price per minute** (Speech to text) and **Price per 1M characters** (Text to sound) in **Settings → Speech**.
+
+![Price per 1M tokens flyout](/img/docs/en/price.webp)
+
+*The token price flyout that opens from the footer chip (item 3 above).*
 
 :::tip
 Setting both input and output prices to `0` keeps token counts visible in the footer while hiding zero-dollar cost labels.

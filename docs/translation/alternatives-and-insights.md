@@ -12,6 +12,8 @@ After a translation finishes, Hakata gives you two extra ways to explore wording
 
 Click the **Alternative translations** button in the Translation pane toolbar to request distinct phrasings of the entire text (requires a finished, non-outdated translation).
 
+![Alternative translations card](/img/docs/en/alternatives.webp)
+
 - **Count (`1–5`, default `3`):** Set how many alternatives to request each time in **Settings → Translation → Alternatives count**.
 - **Source style note & explanations:** The card summarizes the style of the source text and gives a brief explanation of what changed in each alternative.
 - **Diff toggle:** Turn on **Diff** in the card header to highlight words added or removed relative to the original translation.
@@ -30,6 +32,8 @@ Click the **Alternative translations** button in the Translation pane toolbar to
 
 ### Working with underlined phrases & the popover
 
+![Popover with variants for one word](/img/docs/en/word-popover.webp)
+
 When Word Insights are loaded, key phrases in the Translation pane are underlined:
 
 - **Hover preview:** Rest the pointer over an underlined phrase (`260 ms` delay) to open the floating nuance popover. Moving away closes it after `400 ms`, unless you move onto the card or interact with it.
@@ -47,7 +51,7 @@ Want alternatives for a specific word or phrase that wasn't underlined?
 2. Click the floating **`Variants`** pill that appears under your selection, right-click and choose **Phrase variants**, or press `Ctrl+I` (`Cmd+I` on macOS).
 3. If the phrase is already cached in loaded insights, the pill shows `Variants (N)` and opens instantaneously at `0` extra tokens; otherwise Hakata queries your insights model for that exact span.
 
-:::note Same-pane selection vs. `Ctrl+I`
+:::note[Same-pane selection vs. `Ctrl+I`]
 Pressing `Ctrl+I` with your caret inside an already-underlined phrase opens that phrase's popover at `0` extra tokens. Pressing `Ctrl+I` with a custom selection inspects that selection. Pressing `Ctrl+I` elsewhere toggles the **Key nuances** overview card.
 :::
 
@@ -63,6 +67,8 @@ Click **`⋯`** in the top-right corner of the nuance popover for deeper actions
 - **All nuances (`N`) / Refresh:** Switch to the full **Key nuances** overview card or re-scan the translation.
 
 ### Key nuances overview card
+
+![Key nuances overview card](/img/docs/en/nuances.webp)
 
 When open at the bottom of the Translation pane, the **Key nuances** card lists every analyzed word with its source term, original vs. current wording, nuance category badge, glossary badge, contextual note, and clickable variant chips:
 

@@ -36,7 +36,7 @@ Because Windows DPAPI and macOS Keychain keys are tied to a single machine, copy
 - **Brute-force lockout**: Each profile allows **10 failed unlock attempts** per app run. After 10 wrong passwords, unlocking that profile is blocked until you restart Hakata (other profiles are unaffected).
 - **No recovery**: Forgotten passwords cannot be recovered. If you lose a profile's password, use **Reset profile…** in **Settings → Profiles** to erase its encrypted data and start fresh.
 
-:::tip Cloning profiles
+:::tip[Cloning profiles]
 Using **Clone…** in **Settings → Profiles** copies settings and API keys into a new profile with a fresh encryption key, and never copies translation history or passwords.
 :::
 
@@ -66,6 +66,6 @@ Log settings live in **Settings → About → Diagnostics**. Logs are stored in 
 - **`hakata.log`**: Written at **Errors only**, **Errors and warnings**, **Normal** *(default)*, and **Maximum, with requests to models**. Never records your translated texts, and automatically scrubs API keys, URL credentials/query strings, SecretGuard matches, and exception messages that quote model output. Safe to attach to bug reports.
 - **`requests.log`**: Written **only** when **Log level** is set to **Maximum, with requests to models**. Stores raw model requests and responses (excluding binary audio) **unencrypted on disk**, even in a password-protected profile. It stays on disk after you lower the log level until you delete it manually.
 
-:::warning Threat-model boundary
+:::warning[Threat-model boundary]
 Encryption at rest and `0600`/`0700` file permissions protect your data when the app is locked or files are copied, but they cannot defend against malicious software already running under your own unlocked OS user session. Use full-disk encryption (BitLocker, FileVault, or LUKS) to protect your live desktop environment.
 :::

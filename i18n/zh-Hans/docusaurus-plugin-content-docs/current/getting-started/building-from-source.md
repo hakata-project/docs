@@ -32,7 +32,7 @@ dotnet run --project src/hakata -- --profile work
 
 有关所有支持的命令行参数及 `HAKATA_HOME` 环境变量，请参见[命令行参数、环境变量与文件位置](/docs/reference/cli-and-environment)。
 
-:::note 从源码运行时的 macOS 麦克风权限说明
+:::note[从源码运行时的 macOS 麦克风权限说明]
 在 macOS 上，`dotnet run` 启动的是未打包的独立二进制文件，没有外层的 `.app` 应用包及 `Info.plist`。只有运行在 `Info.plist` 中包含 `NSMicrophoneUsageDescription` 的打包 `.app` 应用包时，才能触发 macOS 的**麦克风**权限请求弹窗。从源码运行时，文本翻译与朗读播放仍可正常工作。
 :::
 

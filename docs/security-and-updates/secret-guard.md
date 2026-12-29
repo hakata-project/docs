@@ -36,6 +36,8 @@ To reduce false alarms in technical documentation or example snippets, SecretGua
 
 When SecretGuard matches a secret in the Main Window or Quick Translate popup, automatic and manual translation pause and a warning banner appears showing the category and a redacted preview (for example, `sk-p…7890` or `••••` for passwords, cards, and private keys).
 
+![SecretGuard warning with its four buttons](/img/docs/en/secret.webp)
+
 You have four actions:
 
 | Action | Behavior | Saved to history? |
@@ -45,7 +47,7 @@ You have four actions:
 | **Mask & translate** | Permanently replaces detected secrets in the source box with `[REDACTED]`, then runs a normal translation on the redacted text. | Yes *(secrets already removed)* |
 | **Translate anyway** | Unblocks the current exact text for this run and sends it unmasked to the provider. | **Never** |
 
-:::info When masking actions are unavailable
+:::info[When masking actions are unavailable]
 **Translate safely** and **Mask & translate** require translatable text outside the detected secrets. If your input consists *only* of secrets—or if a scan could not finish (for example, input longer than 262,144 characters or a rule timeout)—only **Clear** and **Translate anyway** are shown.
 :::
 

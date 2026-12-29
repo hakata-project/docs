@@ -70,6 +70,6 @@ You can leave the beta channel at any time in **Settings → About**:
    - **Wait for the next stable release**: Keep using your current version until the next stable build with a higher version number arrives as a standard update.
    - **Return to the stable version**: Click **Return to the stable version** (shown whenever you are on a Midnight build with the beta toggle turned off) to look up the latest older stable release and downgrade immediately.
 
-:::warning Back up your profile folder before downgrading
+:::warning[Back up your profile folder before downgrading]
 An older stable release does not include Midnight-only features and may be unable to read newer settings fields—in which case it starts with default settings and requires re-entering providers and API keys. **Back up your profile data folder** before clicking **Return to the stable version** (see [Profiles](/docs/speech-and-history/profiles) for folder locations).
 :::

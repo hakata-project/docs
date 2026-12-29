@@ -18,7 +18,7 @@ Hakata runs natively on Wayland and detects your compositor's capabilities autom
 - **Double `Ctrl+C` and selection capture** use the Wayland `data-control` protocol where supported by the compositor.
 - **Auto-paste** uses either the GNOME Shell extension or `org.freedesktop.portal.RemoteDesktop`.
 
-:::info Context hotkey default on Wayland
+:::info[Context hotkey default on Wayland]
 On native Wayland sessions, the **Context hotkey** starts **Off** (empty) by default because Wayland portals prompt the user whenever a new global shortcut is registered. Open **Settings → Quick Translate** and click **Record** on **Context shortcut** when you are ready to bind it.
 :::
 
@@ -31,7 +31,7 @@ On **KDE Plasma 6** (Wayland), core triggers work out of the box and Hakata ship
 - **Auto-paste via RemoteDesktop portal:** Auto-paste uses `org.freedesktop.portal.RemoteDesktop` (`persist_mode = 2`). The **first time** you paste into another app on Plasma, KDE displays a one-time permission dialog; once granted, Hakata stores the `remote-desktop.token` in your profile folder and subsequent pastes run silently. Hakata sends the physical keycode for `V`, so `Ctrl+V` works even when a non-Latin keyboard layout (such as Russian or Japanese) is active.
 - **First-pin fullscreen rule (Plasma 6.1+):** KWin normally keeps "always on top" windows underneath active fullscreen apps. On Plasma 6.1 and later, the first time you **pin** the Quick Translate popup, Hakata uses `kwriteconfig6` to add a window rule (`hakata-quick-translate` in `~/.config/kwinrulesrc`) titled **"Hakata: Quick Translate above fullscreen windows"** so both the pinned popup and the status toast remain visible above fullscreen windows. You can review or delete this rule anytime in KDE **System Settings → Window Rules**.
 
-:::tip Portal registration on KDE
+:::tip[Portal registration on KDE]
 If your desktop environment requires a `.desktop` entry for `org.freedesktop.portal.GlobalShortcuts`, open **Settings → Quick Translate** and click **Install integration** under **Wayland desktop integration**.
 :::
 
@@ -54,7 +54,7 @@ Once enabled, the extension provides:
 
 Hakata automatically refreshes its managed copy of the extension on startup after app updates (unless you replaced it with a symlink for development). To uninstall both the desktop entry and the extension, click **Remove** in **Settings → Quick Translate**.
 
-:::note Security trade-off of the GNOME extension
+:::note[Security trade-off of the GNOME extension]
 The extension exposes a minimal D-Bus service (`io.github.regularentropy.Hakata.Shell`) on your user session bus. Window-management methods can only affect Hakata's own windows, while selection-reading and `Ctrl+V` paste calls are accessible to other local processes running as your user. If you do not use Quick Translate on GNOME Wayland, leave the integration uninstalled or disabled.
 :::
 
@@ -94,6 +94,6 @@ You can grant Accessibility during Step 3 of the onboarding wizard or anytime la
 4. Enable **Hakata** in the macOS Accessibility list.
 5. Return to Hakata—Settings refreshes permissions automatically when the window re-activates, or you can click **Refresh** in the **macOS permissions** header.
 
-:::note Voice dictation permission
+:::note[Voice dictation permission]
 Microphone access for voice dictation is configured separately in **Settings → Speech** (and requires running the packaged `Hakata.app` bundle rather than an unpackaged binary). See [Speech & Dictation](/docs/speech-and-history/speech-and-dictation).
 :::

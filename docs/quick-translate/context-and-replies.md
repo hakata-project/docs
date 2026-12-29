@@ -42,11 +42,15 @@ You can also manage context completely inside the Quick Translate popup—no glo
 | **More context actions (`…`)** | Opens a menu with **Replace context with this text**, **Add translation to context**, **Undo** (restores the previous context), and **Translate context again**. |
 | **Clear (`×`)** | Removes the Context text. If the popup was auto-pinned only because Context opened, clearing Context also unpins the popup. |
 
-:::tip Undo after clearing
+:::tip[Undo after clearing]
 If you clear Context by mistake, click **Undo** in the footer status bar (or open the **`…`** menu → **Undo**) to restore the previous context text and language state.
 :::
 
 ## Cross-language reply workflow
+
+![Quick Translate with Context filled in and a reply being typed](/img/docs/en/context.webp)
+
+*The context is in German, so the badge under your text shows that the reply will be translated into German.*
 
 When **Context** is populated, Quick Translate switches into a reply-friendly mode designed for back-and-forth conversations:
 

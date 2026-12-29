@@ -170,6 +170,6 @@ sudo apt install libasound2 libsndfile1
 - **`requests.log`（敏感文件——请谨慎处理）：** **仅**当 **日志级别** 设为 **最详细（包含对模型的请求）** 时写入。它会在磁盘上**未加密**地记录原始聊天请求与模型响应（不含音频），即使配置文件受密码保护也是如此，且在您调低日志级别后仍会保留在 `logs/` 中。排查完毕后请手动删除 `requests.log`。
 - **轮转：** 每当 `hakata.log` 或 `requests.log` 超过 **5 MB** 时，Hakata 会将其重命名为 `.old`（`hakata.log.old` / `requests.log.old`）一次并创建新文件。
 
-:::tip 提交问题反馈
+:::tip[提交问题反馈]
 在 [GitHub](https://github.com/hakata-project/hakata) 提交 Issue 时，请附带您的操作系统/桌面环境、提供商、模型、语言对以及 `hakata.log`。如从 `logs/` 目录附加文件，请确认您未遗留开启 **最详细** 日志级别。
 :::

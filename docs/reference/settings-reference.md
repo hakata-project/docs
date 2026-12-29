@@ -8,6 +8,8 @@ description: Complete reference of all 11 tabs in Hakata Settings, including exa
 
 Open Settings from the Main Window header (**Settings**) or with `Ctrl+,` (`Cmd+,` on macOS). Use the live **Search… (`Ctrl+F`)** box at the top of the left navigation rail to jump directly to any setting across all tabs.
 
+![Providers tab in Settings](/img/docs/en/settings-providers.webp)
+
 Tabs appear in the exact order shown in the Settings window:
 
 1. [Providers](#1-providers)
