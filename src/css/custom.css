@@ -57,10 +57,27 @@
   --docusaurus-highlighted-code-line-bg: rgba(245, 197, 24, 0.12);
 }
 
+/* Keep backdrop-filter off .navbar itself so position: fixed descendants
+   (.navbar-sidebar and its backdrop) are sized against the viewport. */
 .navbar {
-  backdrop-filter: blur(12px);
+  background-color: transparent;
   border-bottom: 1px solid var(--hakata-border);
   box-shadow: none;
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--ifm-navbar-background-color);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.navbar-sidebar {
+  background-color: var(--ifm-background-surface-color);
 }
 
 .navbar__title {
